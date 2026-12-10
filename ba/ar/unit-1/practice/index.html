@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحانات الوحدة الأولى — إدارة الأعمال · المنهج العربي — في الجيب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#ffffff,#0f1b3d);--ink:light-dark(#0d1530,#e8ecf7);
+--mute:light-dark(#55607a,#9aa6c4);--line:light-dark(#d9deea,#22305a);--band:#0b1f4b;--acc:#e0115f;
+--ok:light-dark(#0a7d4f,#3ddc97);--bad:light-dark(#c81e3a,#ff6b81);--soft:light-dark(#e4e9f5,#131f45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text","IBM Plex Sans Arabic",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px)}
+.band{background:var(--band);color:#fff;padding:30px 0 24px}
+.band .sub{font-size:15px;color:#9fb0de;margin-bottom:6px}
+.band h1{font-family:"Red Hat Display","IBM Plex Sans Arabic",sans-serif;font-size:clamp(24px,5vw,34px);font-weight:800;margin:0;line-height:1.25}
+.band .chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:14.5px;color:#fff;margin-top:12px}
+.card{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;color:var(--ink);text-decoration:none}
+.card .num{font:800 20px "Red Hat Display";color:var(--acc);min-width:44px}
+.card small{display:block;color:var(--mute)}
+.card .go{margin-inline-start:auto;color:var(--acc);font-size:22px}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.q{font-weight:600;margin-bottom:12px;font-size:17.5px}
+.meta{color:var(--mute);font-size:13.5px;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+button.opt{font:inherit;text-align:start;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;min-height:44px}
+button.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+button.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
+button.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.btn2{font:700 16px "Red Hat Text","IBM Plex Sans Arabic";padding:12px 26px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer;min-height:48px}
+.btn2:disabled{opacity:.45;cursor:default}
+.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.ms{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.ms li{margin:4px 0}
+.score{font:800 44px "Red Hat Display";color:var(--acc)}
+.review .qcard .q{margin-bottom:6px}
+.corr{color:var(--ok);font-weight:600}
+.yours{color:var(--bad);font-weight:600}
+.sec{font:800 15px "Red Hat Display";color:var(--mute);margin:22px 0 6px;text-transform:none}
+.backlink{display:inline-block;margin:16px 0 0;color:var(--acc);text-decoration:none;font-weight:700}
+.center{text-align:center;padding:30px 0 50px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="sub">إدارة الأعمال · المنهج العربي</div><h1>امتحانات الوحدة الأولى</h1></div></header>
+<main><div class="wrap" style="padding:22px 0 40px">
+<a class="card" href="exam-1/"><span class="num">📝</span><span><b>امتحان 1</b><small>53 سؤالًا · 20 مصحّحة</small></span><span class="go">‹</span></a>
+<a class="card" href="exam-2/"><span class="num">📝</span><span><b>امتحان 2</b><small>49 سؤالًا · 18 مصحّحة</small></span><span class="go">‹</span></a>
+
+<p><a class="backlink" href="../">كل دروس الوحدة</a></p>
+</div></main>
+</body>
+</html>
