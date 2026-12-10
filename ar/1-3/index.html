@@ -1707,9 +1707,9 @@ function home(){
 }
 
 function topbar(t,links){
-  return `<div class="top"><div class="wrap"><button class="btn" id="back">${T.back}</button><div class="ttl">${t}</div><a class="btn" href="#" id="homebtn" style="text-decoration:none">${T.all}</a></div>${links?`<nav class="secnav">${links}</nav>`:""}</div>`;
+  return `<div class="top"><div class="wrap"><button class="btn" id="back">${T.back}</button><div class="ttl">${t}</div><a class="btn" href="../unit-1/" id="homebtn" style="text-decoration:none">${T.all}</a></div>${links?`<nav class="secnav">${links}</nav>`:""}</div>`;
 }
-function bindBack(){document.getElementById("back").onclick=()=>{location.hash="";};}
+function bindBack(){document.getElementById("back").onclick=()=>{location.href="../unit-1/";};}
 
 function guide(){
   app.innerHTML=topbar(T.guideBtn)+`<div class="wrap"><div class="lhead"><h1>${T.guideH}</h1></div>${CFG.guide}</div>`;
@@ -1783,7 +1783,7 @@ function route(){
   else{home();}
 }
 window.addEventListener("hashchange",route);
-if(!location.hash)location.hash="lesson-1-3";
+if(!location.hash)location.replace("#lesson-1-3");
 route();
 }
 </script>
