@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تدريبات الوحدة الأولى — البرمجة والذكاء الاصطناعي — في الجيب</title>
+<title>امتحانات الوحدة الأولى — البرمجة والذكاء الاصطناعي · المنهج العربي — في الجيب</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -16,104 +16,43 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Tex
 .band{background:var(--band);color:#fff;padding:30px 0 24px}
 .band .sub{font-size:15px;color:#9fb0de;margin-bottom:6px}
 .band h1{font-family:"Red Hat Display","IBM Plex Sans Arabic",sans-serif;font-size:clamp(24px,5vw,34px);font-weight:800;margin:0;line-height:1.25}
-.chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:14.5px;color:#fff;margin-top:12px}
-.backlink{display:inline-block;margin:16px 0 0;color:var(--acc);text-decoration:none;font-weight:700}
-.lesson{margin-top:26px}
-.lesson h2{font-family:"Red Hat Display","IBM Plex Sans Arabic",sans-serif;font-size:20px;margin:0 0 4px}
-.lesson .num{color:var(--acc)}
-.qcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.qcard .q{font-weight:600;margin-bottom:10px}
-.tag{display:inline-block;font:700 12px "Red Hat Display";padding:2px 8px;border-radius:6px;background:var(--line);color:var(--ink);margin-inline-end:8px;vertical-align:2px}
+.band .chip{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:5px 14px;font-size:14.5px;color:#fff;margin-top:12px}
+.card{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;color:var(--ink);text-decoration:none}
+.card .num{font:800 20px "Red Hat Display";color:var(--acc);min-width:44px}
+.card small{display:block;color:var(--mute)}
+.card .go{margin-inline-start:auto;color:var(--acc);font-size:22px}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.q{font-weight:600;margin-bottom:12px;font-size:17.5px}
+.meta{color:var(--mute);font-size:13.5px;margin-bottom:8px}
 .opts{display:grid;gap:8px}
 button.opt{font:inherit;text-align:start;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;min-height:44px}
+button.opt.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 button.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--panel))}
 button.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--panel))}
-.fb{display:none;margin-top:10px;font-size:15px;padding:10px 12px;border-radius:10px;border:1px dashed var(--line);color:var(--mute)}
-.fb.on{display:block}
-button.reveal{font:600 14.5px inherit;margin-top:4px;padding:8px 14px;border-radius:10px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer;min-height:40px}
-.ans{display:none;margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 13px;font-size:15px}
-.ans.on{display:block}
-.foot{color:var(--mute);font-size:14px;text-align:center;padding:26px 0 40px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.prog{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.btn2{font:700 16px "Red Hat Text","IBM Plex Sans Arabic";padding:12px 26px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer;min-height:48px}
+.btn2:disabled{opacity:.45;cursor:default}
+.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.ms{background:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.ms li{margin:4px 0}
+.score{font:800 44px "Red Hat Display";color:var(--acc)}
+.review .qcard .q{margin-bottom:6px}
+.corr{color:var(--ok);font-weight:600}
+.yours{color:var(--bad);font-weight:600}
+.sec{font:800 15px "Red Hat Display";color:var(--mute);margin:22px 0 6px;text-transform:none}
+.backlink{display:inline-block;margin:16px 0 0;color:var(--acc);text-decoration:none;font-weight:700}
+.center{text-align:center;padding:30px 0 50px}
 </style>
 </head>
 <body>
-<div class="band"><div class="wrap"><div class="sub">«في الجيب» · البرمجة والذكاء الاصطناعي</div><h1>تدريبات الوحدة الأولى: تكنولوجيا المعلومات والمجتمع</h1><span class="chip" id="score">النتيجة: 0 من 0</span></div></div>
-<div class="wrap"><a class="backlink" href="../">‹ كل دروس الوحدة</a>
-<div class="lesson"><h2><span class="num">1-1</span> الدرس 1 · تطور تكنولوجيا المعلومات والتحول الاجتماعي</h2>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>E-commerce means buying goods at physical stores using cash.</div>
-<div class="opts"><button class="opt" data-ok="0">○ صح</button><button class="opt" data-ok="1">× خطأ</button></div>
-<div class="fb" data-exp="E-commerce is buying and selling through the Internet." dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>Moore's Law has been said to be approaching a physical limit in recent years.</div>
-<div class="opts"><button class="opt" data-ok="1">○ صح</button><button class="opt" data-ok="0">× خطأ</button></div>
-<div class="fb" data-exp="Miniaturisation faces quantum tunnelling and leakage current." dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">MCQ</span>Which is NOT a correct description of an emerging technology?</div>
-<div class="opts"><button class="opt" data-ok="0" dir="ltr"><b>A.</b> Autonomous driving uses AI to drive without human operation</button><button class="opt" data-ok="0" dir="ltr"><b>B.</b> AR overlays digital information on real-world images</button><button class="opt" data-ok="1" dir="ltr"><b>C.</b> VR dramatically improves the processing speed of a computer</button><button class="opt" data-ok="0" dir="ltr"><b>D.</b> Quantum computing may speed up calculations hard for classical computers</button></div>
-<div class="fb" data-exp="VR immerses users in a virtual space; it is not about processing speed." dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">MCQ</span>“Taking classes through online learning” is most closely related to:</div>
-<div class="opts"><button class="opt" data-ok="0" dir="ltr"><b>A.</b> Changes in daily life</button><button class="opt" data-ok="0" dir="ltr"><b>B.</b> Changes in industry and the economy</button><button class="opt" data-ok="1" dir="ltr"><b>C.</b> Changes in healthcare and education</button></div>
-<div class="fb" data-exp="Online learning is a change in education." dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">إجابة قصيرة</span>Which technology spread from the 2010s onward and supports large-scale data analysis and AI?</div>
-<button class="reveal" data-show="عرض الإجابة" data-hide="إخفاء الإجابة">عرض الإجابة</button>
-<div class="ans" dir="ltr"><b>Cloud computing</b> (IT provided as a service over the Internet).</div></div>
-</div>
-<div class="lesson"><h2><span class="num">1-2</span> الدرس 2 · كيف يعمل الذكاء الاصطناعي</h2>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>Generative AI is a technology that uses deep learning to generate new data.</div>
-<div class="opts"><button class="opt" data-ok="1">○ صح</button><button class="opt" data-ok="0">× خطأ</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>A spam filter is a good example of generative AI.</div>
-<div class="opts"><button class="opt" data-ok="0">○ صح</button><button class="opt" data-ok="1">× خطأ</button></div>
-<div class="fb" data-exp="A spam filter classifies; it is machine learning, not generative." dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">MCQ</span>The advanced technology within machine learning that uses neural networks is:</div>
-<div class="opts"><button class="opt" data-ok="0" dir="ltr"><b>A.</b> Generative AI</button><button class="opt" data-ok="1" dir="ltr"><b>B.</b> Deep learning</button><button class="opt" data-ok="0" dir="ltr"><b>C.</b> Machine translation</button><button class="opt" data-ok="0" dir="ltr"><b>D.</b> Cloud computing</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">إجابة قصيرة</span>Why is it dangerous to copy generative-AI output directly into a school report?</div>
-<button class="reveal" data-show="عرض الإجابة" data-hide="إخفاء الإجابة">عرض الإجابة</button>
-<div class="ans" dir="ltr">It may contain a <b>hallucination</b> — plausible but factually wrong content. Learners must verify facts with reliable sources before using it.</div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">إجابة قصيرة</span>Why might a deep-learning model struggle with something it has rarely seen?</div>
-<button class="reveal" data-show="عرض الإجابة" data-hide="إخفاء الإجابة">عرض الإجابة</button>
-<div class="ans" dir="ltr">DL learns patterns from <b>large-scale data</b>; with few examples of a case, it has not learned that pattern, so its judgment may be wrong.</div></div>
-</div>
-<div class="lesson"><h2><span class="num">1-3</span> الدرس 3 · الذكاء الاصطناعي في الحياة اليومية والصناعة</h2>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">MCQ</span>Optimising delivery routes is most closely related to which industry?</div>
-<div class="opts"><button class="opt" data-ok="0" dir="ltr"><b>A.</b> Healthcare</button><button class="opt" data-ok="0" dir="ltr"><b>B.</b> Agriculture</button><button class="opt" data-ok="0" dir="ltr"><b>C.</b> Manufacturing</button><button class="opt" data-ok="1" dir="ltr"><b>D.</b> Logistics</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">MCQ</span>Which does NOT belong to “what requires caution when using AI”?</div>
-<div class="opts"><button class="opt" data-ok="0" dir="ltr"><b>A.</b> Ethical judgments</button><button class="opt" data-ok="1" dir="ltr"><b>B.</b> Finding and classifying patterns</button><button class="opt" data-ok="0" dir="ltr"><b>C.</b> Judgments involving privacy</button><button class="opt" data-ok="0" dir="ltr"><b>D.</b> Final decision-making</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>Predictive maintenance in manufacturing predicts product failures in advance.</div>
-<div class="opts"><button class="opt" data-ok="1">○ صح</button><button class="opt" data-ok="0">× خطأ</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">إجابة قصيرة</span>Name two things AI is good at and two things that require caution.</div>
-<button class="reveal" data-show="عرض الإجابة" data-hide="إخفاء الإجابة">عرض الإجابة</button>
-<div class="ans" dir="ltr">Good at: finding/classifying patterns; recognising/generating images, audio, text; probabilistic prediction. Caution: ethics, privacy, final decision-making, biased data, hallucination, copyright, black box.</div></div>
-</div>
-<div class="lesson"><h2><span class="num">1-4</span> الدرس 4 · القضايا الأخلاقية للذكاء الاصطناعي</h2>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">MCQ</span>Which is NOT a cause of algorithmic bias?</div>
-<div class="opts"><button class="opt" data-ok="0" dir="ltr"><b>A.</b> Training data is biased</button><button class="opt" data-ok="0" dir="ltr"><b>B.</b> Past discriminatory tendencies are reflected in data</button><button class="opt" data-ok="1" dir="ltr"><b>C.</b> The processing speed of the computer is slow</button><button class="opt" data-ok="0" dir="ltr"><b>D.</b> Insufficient data on certain attributes</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>Mass collection and analysis of online behaviour data is a privacy issue associated with AI.</div>
-<div class="opts"><button class="opt" data-ok="1">○ صح</button><button class="opt" data-ok="0">× خطأ</button></div>
-<div class="fb" data-exp="" dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">صح / خطأ</span>Explainable AI (XAI) is a technology that makes AI faster.</div>
-<div class="opts"><button class="opt" data-ok="0">○ صح</button><button class="opt" data-ok="1">× خطأ</button></div>
-<div class="fb" data-exp="XAI makes the reason for a judgment understandable." dir="ltr"></div></div>
-<div class="qcard"><div class="q" dir="ltr"><span class="tag">إجابة قصيرة</span>Give the three-letter abbreviation for explainable AI and say what problem it addresses.</div>
-<button class="reveal" data-show="عرض الإجابة" data-hide="إخفاء الإجابة">عرض الإجابة</button>
-<div class="ans" dir="ltr"><b>XAI</b>; it addresses the <b>black-box problem</b> (unclear reasoning).</div></div>
-</div>
-<p class="foot">«في الجيب» — امسح كود أي درس عشان تفتح صفحته مباشرة</p></div>
-<script>
-let total=13, done=0, score=0;
-const chip=document.getElementById('score');
-function upd(){chip.textContent="\u0627\u0644\u0646\u062a\u064a\u062c\u0629: {s} \u0645\u0646 {t}".replace('{s}',score).replace('{t}',total)}
-function grade(btn,ok,exp){
-  const card=btn.closest('.qcard'); if(card.dataset.g)return; card.dataset.g=1; done++;
-  if(ok){score++;btn.classList.add('right')} else {btn.classList.add('wrong');
-    card.querySelectorAll('button.opt').forEach(b=>{if(b.dataset.ok==='1')b.classList.add('right')})}
-  if(exp){const f=card.querySelector('.fb');f.textContent=exp;f.classList.add('on')}
-  upd();
-}
-upd();
-document.querySelectorAll('button.opt').forEach(b=>b.onclick=()=>grade(b,b.dataset.ok==='1',b.closest('.qcard').querySelector('.fb')?.dataset.exp));
-document.querySelectorAll('button.reveal').forEach(b=>b.onclick=()=>{const a=b.parentElement.querySelector('.ans');a.classList.toggle('on');b.textContent=a.classList.contains('on')?b.dataset.hide:b.dataset.show});
-</script></body></html>
+<header class="band"><div class="wrap"><div class="sub">البرمجة والذكاء الاصطناعي · المنهج العربي</div><h1>امتحانات الوحدة الأولى</h1></div></header>
+<main><div class="wrap" style="padding:22px 0 40px">
+<a class="card" href="exam-1/"><span class="num">📝</span><span><b>امتحان 1</b><small>95 سؤالًا · 52 مصحّحة</small></span><span class="go">‹</span></a>
+<a class="card" href="exam-2/"><span class="num">📝</span><span><b>امتحان 2</b><small>88 سؤالًا · 48 مصحّحة</small></span><span class="go">‹</span></a>
+
+<p><a class="backlink" href="../">كل دروس الوحدة</a></p>
+</div></main>
+</body>
+</html>
