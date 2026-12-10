@@ -300,7 +300,7 @@ function marking(){const ess=allIds().filter(i=>D.items[i].t==='essay');if(!ess.
   return `<section class="sect"><div class="wrap"><h2>${T.markH}</h2><p>${T.markP}</p>${ess.map(i=>{const q=D.items[i],a=S.ans[i],has=!!(a&&a.trim());
    return `<div class="mark"><div class="qh"><span class="qn">${num(allIds().indexOf(i)+1)}</span><div class="qt">${esc(q.q)}</div><span class="got" id="g-${i}">${num(scoreOf(i))}/${num(q.m)}</span></div>
    <div class="mine${has?'':' empty'}"><b>${T.yours}</b> ${has?esc(a):T.noAns}</div>
-   ${has?`<b>${T.ms}</b>${q.ms.map((p,j)=>`<label class="pt"><input type="checkbox" data-q="${i}" data-p="${j}"${(S.ticks[i]||[])[j]?' checked':''}><span>${esc(p)}</span></label>`).join('')}`:''}</div>`}).join('')}</div></section>`}
+   <b>${T.ms}</b>${q.ms.map((p,j)=>has?`<label class="pt"><input type="checkbox" data-q="${i}" data-p="${j}"${(S.ticks[i]||[])[j]?' checked':''}><span>${esc(p)}</span></label>`:`<div class="pt">• ${esc(p)}</div>`).join('')}</div>`}).join('')}</div></section>`}
 
 function stTag(i){const q=D.items[i],a=S.ans[i],s=scoreOf(i);
   if(q.t==='essay')return ['e',`${num(s)}/${num(q.m)}`];
