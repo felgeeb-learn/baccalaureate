@@ -132,7 +132,7 @@ function num(s){s=String(s==null?'':s).trim();if(!s)return NaN;
   s=s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.').replace(/\s/g,'').replace(/[−–]/g,'-');
   s=s.replace(/[x×*]10\^?/i,'e').replace(/⁻/g,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c));
   return Number(s)}
-function okNum(v,a){const x=num(v);if(isNaN(x))return false;return Math.abs(x-a)<=Math.max(Math.abs(a)*0.03,1e-12)}
+function okNum(v,a){const x=num(v);if(isNaN(x))return false;const d=Math.abs(x-a);return a===0?d<=1e-9:d<=Math.abs(a)*0.005}
 function score(x,a){a=a||{};
   if(x.t==='mcq')return{got:a.c===x.a?1:0,max:1,done:a.c!=null};
   if(x.t==='calc'){let g=0;x.parts.forEach((p,i)=>{const v=(a.v||[])[i];if(okNum(v,p.a))g+=p.m;else if(a.mm&&a.mm[i]&&p.m>1)g+=p.m-1});return{got:g,max:x.m,done:!!a.chk}}
