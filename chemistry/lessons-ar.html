@@ -151,7 +151,7 @@ footer{color:var(--mute);font-size:13.5px;padding:40px 0 60px;text-align:center}
 .done-row{display:flex;align-items:center;gap:10px;justify-content:center;margin:8px 0}
 @media (max-width:640px){.hero{grid-template-columns:1fr}.ringbox{flex-direction:row}.bars div{grid-template-columns:96px minmax(0,1fr) 50px}.bar .ttl{font-size:14px}}
 @media print{.bar,.nav,.row,.btn{display:none!important}.sec{break-inside:avoid}}
-.quantity{display:inline-block;white-space:nowrap;max-width:100%;unicode-bidi:isolate}</style>
+.quantity{display:inline-block;white-space:nowrap;max-width:100%;unicode-bidi:isolate}.bank-link{display:inline-flex;align-items:center;min-height:40px;color:inherit;text-decoration:none;background:#1f625b;padding:5px 12px;border-radius:999px;margin:4px 0 8px;font-weight:700;white-space:nowrap}.nav .bank-link{min-height:30px;margin:0}.bank-link:focus-visible{outline:2px solid #ffc061}</style>
 </head>
 <body class="ar">
 <div id="app"></div>
@@ -180,7 +180,7 @@ function home(filter=''){
   const done=LESSONS.filter(l=>S[l.id]&&(S[l.id].done||S[l.id].best!=null)).length;
   const scored=LESSONS.filter(l=>S[l.id]&&S[l.id].best!=null);
   const avg=scored.length?Math.round(scored.reduce((a,l)=>a+S[l.id].best,0)/scored.length):null;
-  let h=`<header class="band"><div class="wrap hero"><div><h1>${UI.title}</h1><p>${UI.sub}</p><div class="chips"><span class="chip">${LESSONS.length} ${UI.lessons}</span><span class="chip">${UI.chips}</span>${avg!=null?`<span class="chip">${UI.avg}: ${avg}%</span>`:''}</div></div><div class="ringbox">${ring(done/LESSONS.length)}<span>${done}/${LESSONS.length} ${UI.progress}</span></div></div></header><main class="wrap"><div class="tools"><input type="search" id="srch" placeholder="${UI.search}" value="${esc(filter)}" aria-label="${UI.search}"><button class="tbtn" onclick="toggleTheme()">☾ ${UI.theme}</button></div>`;
+  let h=`<header class="band"><div class="wrap hero"><div><h1>${UI.title}</h1><p>${UI.sub}</p><a class="bank-link" href="bank-ar.html">بنك الأسئلة والامتحانات</a><div class="chips"><span class="chip">${LESSONS.length} ${UI.lessons}</span><span class="chip">${UI.chips}</span>${avg!=null?`<span class="chip">${UI.avg}: ${avg}%</span>`:''}</div></div><div class="ringbox">${ring(done/LESSONS.length)}<span>${done}/${LESSONS.length} ${UI.progress}</span></div></div></header><main class="wrap"><div class="tools"><input type="search" id="srch" placeholder="${UI.search}" value="${esc(filter)}" aria-label="${UI.search}"><button class="tbtn" onclick="toggleTheme()">☾ ${UI.theme}</button></div>`;
   let part=0,any=false;
   for(const c of CHAPS){
     const ls=LESSONS.filter(l=>l.part===c.part&&l.ch===c.ch&&(!f||(l.no+' '+T(l.t)+' '+T(l.q)+' '+(l.kw||'')).toLowerCase().includes(f)));
@@ -203,7 +203,7 @@ function lesson(id){
   const k=LESSONS.findIndex(l=>l.id===id);if(k<0){location.hash='#/';return}
   const l=LESSONS[k],prev=LESSONS[k-1],next=LESSONS[k+1];
   const secs=[['idea',UI.s_idea],['keys',UI.s_keys],['eqs',UI.s_eqs],['tips',UI.s_tips],['ex',UI.s_ex],['pr',UI.s_pr],['quiz',UI.s_quiz]];
-  let h=`<div class="bar"><div class="wrap"><a class="back" href="#/" onclick="goHome(event)">${LANG==='ar'?'→':'←'} ${UI.back}</a><span class="ttl"><bdi dir="ltr">${l.no}</bdi> · ${T(l.t)}</span><button class="thm" onclick="toggleTheme()" aria-label="${UI.theme}">☾</button></div><nav class="nav">${secs.map(s=>`<a href="#${s[0]}" onclick="jump(event,'${s[0]}')">${s[1]}</a>`).join('')}</nav></div>`;
+  let h=`<div class="bar"><div class="wrap"><a class="back" href="#/" onclick="goHome(event)">${LANG==='ar'?'→':'←'} ${UI.back}</a><span class="ttl"><bdi dir="ltr">${l.no}</bdi> · ${T(l.t)}</span><button class="thm" onclick="toggleTheme()" aria-label="${UI.theme}">☾</button></div><nav class="nav"><a class="bank-link" href="bank-ar.html">بنك الأسئلة والامتحانات</a>${secs.map(s=>`<a href="#${s[0]}" onclick="jump(event,'${s[0]}')">${s[1]}</a>`).join('')}</nav></div>`;
   h+=`<header class="lhead"><div class="wrap"><div class="no">${UI.part} ${l.part} · ${UI.lesson} <bdi dir="ltr">${l.no}</bdi></div><h1>${T(l.t)}</h1>${MIX?`<div style="color:#a8ecdf;font-family:'IBM Plex Sans Arabic';margin-top:4px">${A(l.t)}</div>`:''}<div class="lq"><small>❓ ${UI.lq}</small>${T(l.q)}${MIX?`<div style="direction:rtl;text-align:right;color:#c4f1e8;font-family:'IBM Plex Sans Arabic';margin-top:6px">${A(l.q)}</div>`:''}</div></div></header><main class="wrap">`;
   h+=`<section class="sec" id="idea"><h2><span class="ic">💡</span>${UI.s_idea}</h2><div class="idea">${T(l.idea)}</div>${note(l.idea)}<h3 style="font-size:16px;margin-top:16px">${UI.obj}</h3><ol class="obj">${l.obj.map(o=>`<li>${T(o)}</li>`).join('')}</ol></section>`;
   h+=`<section class="sec" id="keys"><h2><span class="ic">📌</span>${UI.s_keys}</h2><div class="keys">${l.keys.map((x,i)=>`<div class="key"><h3><span class="n">${String(i+1).padStart(2,'0')}</span>${T(x.h)}${MIX&&x.h.a!==x.h.e?`<span class="gl">${x.h.a}</span>`:''}</h3><p>${T(x.b)}</p>${note(x.b)}</div>`).join('')}</div></section>`;
