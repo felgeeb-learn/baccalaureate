@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming & AI Interactive Explainer - Sec 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fc,#0b1020);--ink:light-dark(#152036,#e8edf7);--mut:light-dark(#56627a,#9aa7c0);
+--card:light-dark(#ffffff,#121a30);--line:light-dark(#dde3ef,#253154);
+--pri:light-dark(#3b4fd8,#7b8cff);--pri2:light-dark(#eef0ff,#1b2350);--acc:light-dark(#0f9d8a,#3fd8c0);--acc2:light-dark(#e3f7f3,#10302c);
+--warn:light-dark(#b86e00,#ffbf5a);--warn2:light-dark(#fff4e0,#33260f);
+--ok:light-dark(#18804a,#62d68f);--ok2:light-dark(#e5f6ec,#123222);--bad:light-dark(#c0362c,#ff8a80);--bad2:light-dark(#fdeceb,#3a1716);
+--hero1:#1b2559;--hero2:#3b4fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.3;margin:0 0 .4em}
+code,.mono{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:42px;padding:8px 16px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{background:var(--pri);color:#fff;font-weight:700}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:15px}
+.muted{color:var(--mut)}
+b,strong{color:light-dark(#2a3bb5,#a9b4ff)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.top .brand{font-family:sans-serif;font-weight:700;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);min-width:42px;padding:6px 10px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4.6vw,46px)}
+.hero p{max-width:40em;opacity:.95;margin:.3em 0}
+.hero b{color:#ffd27a}
+.hero .bits{position:absolute;inset:0;opacity:.09;font:14px/1.4 "JetBrains Mono",monospace;white-space:pre;overflow:hidden;pointer-events:none;direction:ltr}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative}
+.stat{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 16px}
+.stat strong{display:block;font-size:24px;color:#fff;font-family:sans-serif;line-height:1.2}
+.pbar{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:14px;max-width:420px}
+.pbar i{display:block;height:100%;background:#ffd27a;border-radius:9px;transition:width .4s}
+/* home list */
+.search{display:flex;gap:10px;margin:22px 0 8px}
+.search input{flex:1;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.unit{margin:26px 0}
+.unit h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.unit h2 .tag{background:var(--pri2);color:var(--pri);border-radius:10px;padding:2px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);transition:transform .15s,box-shadow .15s;position:relative}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(30,40,120,.45);border-color:var(--pri)}
+.lcard .num{font:700 14px "JetBrains Mono",monospace;color:var(--pri);background:var(--pri2);border-radius:8px;padding:1px 9px;align-self:flex-start}
+.lcard h3{font-size:18px;margin:2px 0 0}
+.lcard p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.6}
+.lcard .badge{position:absolute;top:12px;inset-inline-end:12px;font-size:13px;border-radius:9px;padding:1px 9px;font-weight:700}
+.badge.done{background:var(--ok2);color:var(--ok)}.badge.seen{background:var(--warn2);color:var(--warn)}
+/* lesson */
+.lhead{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:26px 0 22px}
+.lhead .crumb{opacity:.85;font-size:15px}
+.lhead h1{font-size:clamp(24px,4vw,38px);margin:.2em 0}
+.lhead p{margin:0;max-width:44em;opacity:.95}
+.subnav{position:sticky;top:58px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.subnav a:hover{border-color:var(--pri);color:var(--pri)}
+section.blk{margin:30px 0;scroll-margin-top:130px}
+section.blk>h2{font-size:24px;display:flex;align-items:center;gap:10px}
+section.blk>h2 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--pri2);color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;animation:pop .35s ease}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace}
+.step h3{font-size:19px;margin-bottom:.25em}
+.step p{margin:.3em 0}
+.step ul,.card ul{margin:.3em 0;padding-inline-start:1.3em}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:.5em 0;font-size:15.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--pri2);color:var(--pri)}
+.scroll{overflow-x:auto}
+/* key points */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.key{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:12px;padding:12px 16px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.flip{perspective:900px;height:150px;cursor:pointer;background:none;padding:0;border-radius:14px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:grid;place-items:center;text-align:center;overflow:auto}
+.flip .f{background:var(--pri);color:#fff;font:700 18px sans-serif}
+.flip .b{background:var(--card);border:2px solid var(--pri);color:var(--ink);transform:rotateY(180deg);font-size:14.5px;line-height:1.55}
+/* tips */
+.tips{display:grid;gap:12px}
+.tip{background:var(--warn2);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.tip .i{font-size:20px}
+.tip.trap{background:var(--bad2);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+/* examples */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.ex .q{font-weight:700}
+.ex .sol{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--acc2);border:1px dashed var(--acc)}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:14px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.qgh{font:700 19px sans-serif;color:var(--pri);margin:10px 0 -4px;border-bottom:2px solid var(--pri2);padding-bottom:4px}
+.qq .qt{font-weight:700;margin-bottom:8px;display:flex;gap:8px}
+.qq .qt .qn{flex:none;background:var(--pri2);color:var(--pri);border-radius:8px;padding:0 9px;font:700 15px "JetBrains Mono",monospace;height:28px;display:grid;place-items:center}
+.qq .kind{font-size:13px;color:var(--mut);font-weight:500;display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--ink);min-height:44px}
+.opt:hover{border-color:var(--pri)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:700}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.ok{border-color:var(--ok);background:var(--ok2)}
+.opt.no{border-color:var(--bad);background:var(--bad2)}
+.tf{display:flex;gap:10px}
+.tf .opt{flex:1;justify-content:center;font-weight:700}
+.fillin{display:flex;gap:8px;flex-wrap:wrap}
+.fillin input{flex:1;min-width:160px;padding:9px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fillin input.ok{border-color:var(--ok);background:var(--ok2)}.fillin input.no{border-color:var(--bad);background:var(--bad2)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:6px 0}
+.mrow select{padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.mrow select.ok{border-color:var(--ok)}.mrow select.no{border-color:var(--bad)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:11px;font-size:15.5px}
+.fb.ok{background:var(--ok2);color:var(--ok)}.fb.no{background:var(--bad2);color:var(--bad)}
+.fb .ex2{display:block;color:var(--ink);margin-top:3px}
+.qctl{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+/* exam */
+.examhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--pri2);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.result{background:var(--card);border:2px solid var(--pri);border-radius:18px;padding:20px;margin-top:16px;animation:pop .4s}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace}
+.rtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border-radius:999px;padding:2px 12px;font-size:14px;background:var(--pri2);color:var(--pri)}
+/* lab */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.lab input,.lab select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:"JetBrains Mono",monospace;direction:ltr;max-width:220px}
+.lab .out{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;border:1px dashed var(--line)}
+.bitrow{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:center;margin:8px 0}
+.bitbox{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bitbox button{width:44px;height:48px;padding:0;font:700 22px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.bitbox button.on{background:var(--acc);color:#fff}
+.bitbox small{font:12px "JetBrains Mono",monospace;color:var(--mut)}
+.gate{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}
+.led{width:64px;height:64px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace;transition:.2s}
+.led.on{background:#ffcc33;color:#3a2a00;box-shadow:0 0 22px #ffcc33}
+.tog{width:64px;height:64px;font:700 24px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.tog.on{background:var(--acc);color:#fff}
+.pixgrid{display:grid;gap:2px;direction:ltr;width:max-content;margin:8px auto}
+.pixgrid i{width:22px;height:22px;display:block;border-radius:3px}
+.calcrow{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:center;white-space:pre;line-height:1.5;font-size:19px;overflow-x:auto}
+/* footer nav */
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:34px 0 50px}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+main{padding-bottom:70px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:640px){body{font-size:16px}.mrow{grid-template-columns:1fr}.step{grid-template-columns:1fr}.step .n{width:36px;height:36px}}
+@media print{.top,.subnav,.fab,.stepctl,.qctl{display:none!important}.hidden{display:block!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <button class="iconbtn hidden" id="backBtn" aria-label="back"></button>
+  <div class="brand" id="brand"></div>
+  <button class="iconbtn" id="themeBtn" aria-label="theme">🌓</button>
+</div></div>
+<main id="app"></main>
+<button class="btn fab hidden" id="fab"></button>
+<script>
+const T={lang:'en',title:'Programming & AI Interactive Explainer | Sec 1 Term 1 (Languages)',brand:'💻 Programming & AI · Sec 1 (Languages)',brandShort:'Programming & AI Explainer',
+letters:['A','B','C','D','E','F','G','H'],
+heroTitle:'Programming & AI<br>Step-by-Step Interactive Explainer',
+heroSub:'<b>First Secondary</b>, Term 1, <b>Languages curriculum</b> (منهج اللغات). Pick any lesson from the list: you get a step-by-step explanation, key points, <b>Tips & Tricks</b>, solved examples, an interactive lab, instant practice, and an end-of-lesson exam in the Thanaweya style with a mark scheme and a result report. Key terms come with their Arabic meaning (المعنى بالعربي) to help you.',
+sLessons:'lessons',sUnits:'chapters',sQuestions:'questions & drills',sDone:'lessons tested',
+search:'Search lessons… (e.g. binary, password, logic gates)',howto:'Tap a lesson to open its page. The «Back» button at the top brings you back to this list.',noRes:'No lessons match your search.',seen:'opened',
+footer:'Based on the Ministry book «Programming and Artificial Intelligence» for First Secondary 2025/2026 and the question styles of external books and assessments. Your progress is saved on this device.',
+back:'← Back',backList:'☰ Lessons list',prev:'← Previous',next:'Next →',
+secSteps:'Step-by-step',secKeys:'Key points',secTips:'Tips & Tricks',secEx:'Solved examples',secLab:'Interactive lab',secPrac:'Practice',secExam:'Lesson exam',
+nextStep:'Next step →',allSteps:'Show all steps',stepOf:'Step {a} of {b}',
+flash:'Term flashcards',flashHint:'Tap a card to flip it and see the definition (with the Arabic meaning).',
+example:'Example',showSol:'Show solution',hideSol:'Hide solution',
+pracHint:'Answer, then press «Check» to see instantly if you are right, with an explanation.',
+check:'Check',retry:'Try again',pickFirst:'Choose an answer first.',
+kinds:{mcq:'Choose the correct answer',tf:'Put (✓) or (✗)',fill:'Complete / Write the term',match:'Match column (A) with column (B)'},
+marks:'marks',qOrd:['Question 1','Question 2','Question 3','Question 4','Question 5'],true:'True',false:'False',typeAns:'Type your answer here',choose:'— choose —',
+correct:'Correct ✔',wrong:'Wrong ✘',partial:'Partly correct',rightIs:'Model answer',
+examTitle:'Lesson exam (Thanaweya style)',examInfo:'{n} questions · total {m} marks · ordered like a real exam paper: MCQ, true/false, complete, match.',bestScore:'Your best score',
+submit:'Submit & mark',submitAnyway:'Submit anyway',newTry:'New attempt',unanswered:'{n} question(s) still unanswered. Press «Submit anyway» to mark as is.',
+yourScore:'Your score',time:'Time',g1:'Excellent! 🌟 You have mastered this lesson',g2:'Very good 👍 just a bit more revision',g3:'Pass, but revise the lesson again',g4:'Study the lesson again from the start and retake the exam',
+weakAt:'Weak areas:',reviewAdvice:'Revise the «Key points» and «Tips» and redo the practice.',allGood:'Balanced performance in all question types. Move on to the next lesson.',
+markScheme:'The mark scheme is shown under each question in green, with an explanation.',
+w:{unitsT:'How many possibilities can n bits represent?',nbits:'Number of bits (n):',possib:'Possibilities',convT:'Data unit converter',
+binT:'Bit board: tap any box to flip it between 0 and 1',binHint:'Each position has a weight = 2 to the power of its place. Decimal value = sum of the weights of the 1s.',
+d2bT:'Decimal → binary by repeated division by 2',convert:'Convert',num:'Number',quot:'Quotient',rem:'Remainder',readUp:'Read the remainders <b>from bottom to top</b> (last remainder first):',
+hexT:'Converter: binary ↔ hexadecimal ↔ decimal',fromHex:'From hexadecimal',fromBin:'From binary',fromDec:'From decimal',invalid:'This value does not fit the chosen system.',tooBig:'Try a smaller number (up to 65535).',group:'4-bit groups',
+asciiT:'Type any English word and see its ASCII codes',ch:'Character',notAscii:'Some characters (like Arabic letters) are not in ASCII, so they use Unicode.',asciiTip:'Notice: capital A = 41 and small a = 61 (difference 20 in hex = 32 in decimal).',
+addT:'Binary addition & subtraction machine',calc:'Calculate',carry:'Carry',check:'Decimal check',negNote:'The result is negative; in the syllabus we subtract the smaller from the larger or use complements.',borrowTip:'When a digit is not enough, borrow 1 from the next digit, which becomes (10)₂ = 2.',
+compT:"1's and 2's complement",orig:'Original',invert:'Invert bits',plus1:'Add 1',subT:"Subtraction using 2's complement",ignore:'ignore the extra leftmost digit',negNote2:'negative result, shown in complement form.',tenT:"9's and 10's complement (decimal)",
+imgT:'Image size calculator',w:'Width (pixels):',h:'Height (pixels):',bpp:'Bits per pixel:',levels:'Number of gradation levels (colors)',
+pixT:'See how resolution and gradation change an image',res:'Resolution:',grad:'Gradation:',pixHint:'Higher resolution and gradation give a smoother image, but the data size increases.',rgbT:'Additive colour mixing (RGB) – 24-bit',
+gateT:'Logic gate simulator: tap the inputs',gateTip:{AND:'AND is like multiplication: output 1 only if all inputs are 1.',OR:'OR: output 1 if at least one input is 1.',NOT:'NOT inverts: 0 → 1 and 1 → 0.',HA:'Half adder: C (carry) = A AND B, S (sum) = 1 when exactly one input is 1.'},
+sortHint:'Classify each item into the correct group.',sortDone:'Done! Your score:',nextQ:'Next →',invalidBin:'Type a binary number (only 0 and 1, up to 12 digits).'}};
+const UNITS=[{id:'u1',tag:'Chapter 1',name:'What is Information? (ما هي المعلومات؟)'},{id:'u2',tag:'Chapter 2',name:'Regulations and Rights in the Information Society'},{id:'u3',tag:'Chapter 3',name:'Information Security (أمن المعلومات)'},{id:'u6',tag:'Chapter 6',name:'Information Design (تصميم المعلومات)'},{id:'u7',tag:'Chapter 7',name:'Computers (الكمبيوتر)'}];
+const LESSONS=[
+// ===== Chapters 1 & 2 (EN) =====
+{id:'1-1',unit:'u1',title:'Information and Media',en:'المعلومات والوسائط',
+sum:'Data, information and knowledge, the characteristics of information, primary vs secondary information, and types of media.',
+intro:'In this lesson we separate data, information and knowledge (البيانات والمعلومات والمعرفة), learn the 3 characteristics of information, how to judge a source, and the types of media.',
+steps:[
+{h:'Data (البيانات): the raw material',b:`<p><b>Data:</b> facts or matters represented using <b>numbers, characters, or symbols</b>. On its own it has no clear meaning.</p><p>Example: <code>38</code>, <code>75%</code>, a list of student names.</p>`},
+{h:'Information (المعلومات): data with meaning',b:`<p><b>Information:</b> something that <b>holds meaning or value for the recipient</b> and serves as a <b>basis for decision-making</b>.</p><p>Example: «Today’s temperature is 38°, so it is hot» → you decide to wear light clothes.</p><p>⚠️ Unlike objects, information <b>has no form</b> (ليس لها شكل مادي).</p>`},
+{h:'Knowledge (المعرفة): analysed, systematised information',b:`<p><b>Knowledge:</b> information that has been <b>analysed and systematised to aid in problem-solving</b>.</p><div class="scroll"><table class="tbl"><tr><th>Data</th><th>Information</th><th>Knowledge</th></tr><tr><td>Temperature and humidity values</td><td>Weather forecast</td><td>Analysis results of temperature over the past 10 years</td></tr><tr><td>Scores on a mock exam</td><td>Results on the mock exam</td><td>Analysis results for admission to the desired school</td></tr></table></div>`},
+{h:'The 3 characteristics of information',b:`<ul><li><b>Persistence (الاستمرارية):</b> once created, information cannot be completely erased (rumours stay).</li><li><b>Reproducibility (قابلية التكرار):</b> it can easily be copied in large quantities (copying a music CD).</li><li><b>Propagation (الانتشار):</b> it is easy to convey and spread, e.g. through <b>mass media</b> and the internet (an email reaches abroad instantly).</li></ul>`},
+{h:'Primary vs secondary information & cross-checking',b:`<ul><li><b>Primary information (أولية):</b> obtained through your own direct experience, research or experiments. e.g. experimental reports, survey results, questionnaire tabulations.</li><li><b>Secondary information (ثانوية):</b> acquired through a <b>third party</b>. e.g. books, newspapers, TV, websites.</li></ul><p>Secondary information may differ from the original or have interpretations added, so we compare it with other sources to judge its accuracy and reliability. This is <b>cross-checking (التحقق المتبادل)</b>.</p>`},
+{h:'Media (الوسائط) and its types',b:`<div class="scroll"><table class="tbl"><tr><th>Type</th><th>Content</th><th>Examples</th></tr><tr><td>Expression media (تعبير)</td><td>A means of expressing information</td><td>Text, images, audio, video</td></tr><tr><td>Propagation / Transmission media (نقل)</td><td>An intermediary for transmitting and communicating information</td><td>TV, radio, newspapers, books, telephone, internet</td></tr><tr><td>Recording media (تسجيل)</td><td>Recording and storing information</td><td>Paper, USB drives, DVDs, cloud storage</td></tr></table></div><p><b>Media literacy (الثقافة الإعلامية):</b> the ability to accurately interpret information obtained from media.</p>`}
+],
+keys:['<b>Data</b>: numbers/characters/symbols. <b>Information</b>: meaningful, supports decisions. <b>Knowledge</b>: analysed + systematised to solve problems.','Information has <b>no form</b>, and its value <b>changes depending on the recipient</b>.','Characteristics: <b>Persistence – Reproducibility – Propagation</b>.','<b>Primary</b> = from yourself. <b>Secondary</b> = through a third party.','<b>Cross-checking</b> = comparing with multiple sources to check accuracy.','Media types: <b>Expression</b> (text/image/audio/video) – <b>Transmission</b> (TV/radio/internet/books) – <b>Recording</b> (paper/USB/DVD/cloud).'],
+terms:[['Data','Facts or matters represented using numbers, characters, or symbols. (البيانات)'],['Information','Something that holds meaning or value for the recipient and is a basis for decision-making. (المعلومات)'],['Knowledge','Information analysed and systematised to aid in problem-solving. (المعرفة)'],['Persistence','Once created, information cannot be completely erased. (الاستمرارية)'],['Reproducibility','Information can be easily copied in large quantities. (قابلية التكرار)'],['Propagation','Information is easy to convey and spread. (الانتشار)'],['Cross-checking','Comparing information from multiple perspectives to judge its accuracy. (التحقق المتبادل)'],['Media literacy','The ability to accurately interpret information obtained from media. (الثقافة الإعلامية)']],
+tips:['Ask yourself: «Does it have meaning?» No → <b>data</b>. Meaning that helps a decision → <b>information</b>. Analysis over years / many results → <b>knowledge</b>.','Keyword trick: <b>copy</b> → Reproducibility, <b>instantly / overseas / spreads</b> → Propagation, <b>never disappears</b> → Persistence.','!Trap: a <b>book</b> is <b>Propagation/Transmission</b> media, not recording. Text and photos are <b>Expression</b>. Paper and USB are <b>Recording</b>.','!Trap: statistics published on the Statistics Bureau website = <b>secondary</b> information (you didn’t collect it yourself).','يعني باختصار: Internet, TV, radio, telephone = كلهم وسائط نقل (Transmission).'],
+examples:[
+{q:'Classify as 1) Data, 2) Information, 3) Knowledge: a) temperature and humidity values b) analysis of temperature and humidity over the past 10 years c) weather forecast.',a:'a: <b>1</b> (raw values) · b: <b>3</b> (systematic analysis) · c: <b>2</b> (meaningful, supports decisions).'},
+{q:'Which characteristic? «A person copied a commercially available music CD and distributed it to friends.»',a:'<b>Reproducibility</b>.'},
+{q:'Classify: Television – Cloud storage – Photograph – Internet – Text character – Book.',a:'TV: transmission · Cloud: recording · Photo: expression · Internet: transmission · Text: expression · Book: transmission.'}],
+lab:'sort',sort:{title:'Sorting game: type of media',cats:['Expression media','Propagation/Transmission media','Recording media'],items:[['Television',1],['USB drive',2],['Audio',0],['Radio',1],['DVD',2],['Video',0],['Telephone',1],['Cloud storage',2],['Text character',0],['Book',1,'In the book, a book is transmission media.'],['Paper',2]]},
+practice:[
+{t:'mcq',q:'Choose the statement that is <b>NOT</b> a characteristic of information:',o:['It has a form just like an object.','Its meaning or value changes depending on the recipient.','It has persistence.','It has propagation.'],a:0,e:'Information has no form.'},
+{t:'tf',q:'Information found by a person on a website is primary information.',a:false,e:'It came through a third party → secondary.'},
+{t:'fill',q:'The ability to accurately interpret information obtained from media is ……',a:['media literacy','الثقافة الإعلامية']},
+{t:'mcq',q:'«Rumors about people persist and never completely disappear» relates to:',o:['Reproducibility','Propagation','Persistence','Cross-checking'],a:2},
+{t:'match',q:'Match each medium with its type:',pairs:[['USB drive','Recording media'],['Radio','Transmission media'],['Video','Expression media']],m:3}],
+quiz:[
+{t:'mcq',q:'Facts or matters represented using numbers, characters, or symbols are called:',o:['Information','Data','Knowledge','Media'],a:1},
+{t:'mcq',q:'«Analysis results for admission to the desired school» is an example of:',o:['Data','Information','Knowledge','Media'],a:2},
+{t:'mcq',q:'«Emails can be sent instantly overseas» relates to:',o:['Persistence','Propagation','Reproducibility','Reliability'],a:1},
+{t:'mcq',q:'Which of the following is Propagation/Transmission media?',o:['USB drive','DVD','Radio','Audio'],a:2},
+{t:'mcq',q:'Comparing information with other sources to determine its accuracy is called:',o:['Media literacy','Cross-checking','Knowledge','Propagation'],a:1},
+{t:'tf',q:'Secondary information is obtained through one’s own personal experience.',a:false,e:'That is primary information.'},
+{t:'tf',q:'Books, newspapers and television are sources of secondary information.',a:true},
+{t:'tf',q:'Experimental reports and survey results are examples of primary information.',a:true},
+{t:'fill',q:'Information that has been analysed and systematised to aid in problem-solving is ……',a:['knowledge','المعرفة']},
+{t:'fill',q:'Information can be easily copied in large quantities. This characteristic is ……',a:['reproducibility','قابلية التكرار'],bank:['Persistence','Reproducibility','Propagation']},
+{t:'match',q:'Match:',pairs:[['Text and images','Expression media'],['TV and internet','Transmission media'],['Paper and cloud storage','Recording media']],m:3}]},
+
+{id:'1-2',unit:'u1',title:'Information Ethics',en:'أخلاقيات المعلومات',
+sum:'Responsible behaviour online, geotags, disinformation, and problems with smartphones and social media.',
+intro:'How do you behave safely and respectfully in the information society? We learn information ethics (أخلاقيات المعلومات) and what to check before posting anything.',
+steps:[
+{h:'What is information ethics?',b:`<p><b>Information ethics:</b> the foundational concepts and attitudes necessary for conducting appropriate activities in the information society, <b>regardless of the presence or absence of laws</b>.</p><p>يعني: even if no law forbids it, if it’s wrong, don’t do it.</p>`},
+{h:'Characteristics of information on the internet',b:`<p>Information is easily <b>spread</b> and, once disseminated, it tends <b>not to disappear</b>. So think before you post!</p>`},
+{h:'Do not infringe others’ rights',b:`<ul><li>Don’t share images/videos with others’ <b>copyright</b> without permission.</li><li>Don’t leak another person’s <b>personal information</b>.</li><li>Don’t infringe others’ <b>privacy</b>.</li><li>Don’t post defamatory comments or engage in <b>online bullying</b> (التنمر الإلكتروني).</li></ul>`},
+{h:'Geotags and disinformation',b:`<p><b>Geotag (العلامة الجغرافية):</b> latitude and longitude embedded in photos and videos taken with smartphones. Risk: someone can <b>pinpoint your home</b>.</p><p><b>Disinformation and rumors:</b> false information deliberately spread or baseless rumours (شائعات).</p>`},
+{h:'Social media and its problems',b:`<p><b>Social media:</b> services that provide platforms where individuals connect with each other on the internet. It is a useful tool if used properly.</p><ul><li><b>Internet addiction:</b> excessive immersion that interferes with daily life.</li><li><b>Using smartphone while walking.</b></li><li><b>Cybercrime:</b> misuse of computers and networks for criminal activities.</li><li><b>Identity theft (انتحال الشخصية):</b> pretending to be someone to steal IDs or passwords.</li><li><b>Leakage of personal information:</b> confidential personal info disclosed to a third party.</li></ul>`}
+],
+keys:['Information ethics applies <b>regardless of laws</b>.','Online information <b>spreads easily</b> and <b>does not disappear</b>.','<b>Geotag</b> = latitude & longitude in photos → home can be identified.','Disinformation = deliberate false info or baseless rumours.','Problems: internet addiction, smartphone while walking, cybercrime, identity theft, leakage of personal info.','Even on <b>anonymous</b> boards: no defamation or rumours.'],
+terms:[['Information ethics','Foundational concepts and attitudes for appropriate activities in the information society, regardless of laws. (أخلاقيات المعلومات)'],['Geotag','Latitude and longitude embedded in photos/videos taken with phones. (العلامة الجغرافية)'],['Disinformation','False information deliberately spread, or baseless rumors. (معلومات مضللة)'],['Social media','Platforms where individuals connect with each other online. (وسائل التواصل)'],['Internet addiction','Excessive immersion in the internet that interferes with daily life. (إدمان الإنترنت)'],['Cybercrime','Misuse of computers and networks for criminal activities. (الجريمة الإلكترونية)'],['Identity theft','Pretending to be someone to steal IDs or passwords. (انتحال الشخصية)']],
+tips:['«I photographed a celebrity in a public place and posted it» → <b>×</b> (privacy/image rights).','!Trap: «Websites are legally required to always provide accurate information» → <b>×</b>. «Social media is nothing more than a dangerous tool» → <b>×</b>.','!Trap: «If you live disconnected from the internet, you won’t be a victim of cybercrime» → <b>×</b>.','Good etiquette: turning off your phone in cinemas/museums. Bad: using the phone while driving.','Golden sentence: «There are real people on the other side of the internet» → always ○.'],
+examples:[
+{q:'Mark ○ or ×: «You can write whatever you want on an anonymous bulletin board because no one can know who wrote it.»',a:'<b>×</b>: never post defamatory content or rumours, even anonymously.'},
+{q:'What is the danger of geotags?',a:'They store the latitude and longitude of where the photo was taken, so your <b>home address could be identified</b>.'},
+{q:'Choose the appropriate etiquette: A) phone while driving B) turned off the phone in a movie theatre C) negative comments about others D) sent my photo to a stranger.',a:'<b>B</b>.'}],
+practice:[
+{t:'tf',q:'There is a risk that your home address could be identified from geotags in photos.',a:true},
+{t:'tf',q:'Social media is nothing more than a dangerous tool that causes trouble.',a:false,e:'It is a useful tool when used properly.'},
+{t:'fill',q:'The collective term for crimes involving the misuse of computers and networks is ……',a:['cybercrime','cyber crime','الجريمة الإلكترونية']},
+{t:'mcq',q:'The general term for services that provide platforms for individuals to connect online:',o:['Social engineering','Social networking service','Social marketing','Social network system'],a:1}],
+quiz:[
+{t:'mcq',q:'The foundational concepts and attitudes necessary for appropriate activities in the information society:',o:['Information etiquette','Information ethics','Information law','Information security'],a:1},
+{t:'mcq',q:'Latitude and longitude information embedded in phone photos is called:',o:['Geotag','Cookie','Spyware','Font'],a:0},
+{t:'mcq',q:'A third party pretending to be someone to steal IDs or passwords:',o:['Internet addiction','Leakage of information','Identity theft','Online bullying'],a:2},
+{t:'mcq',q:'Choose the correct statement:',o:['It is acceptable to copy a CD and post it on social media without permission.','When disseminating information, ensure it does not infringe on the privacy of others.','If you live disconnected from the internet, you won’t be a victim of cybercrime.','Websites are legally required to always provide accurate information.'],a:1},
+{t:'tf',q:'Information on the internet is easily spread and, once disseminated, tends not to disappear.',a:true},
+{t:'tf',q:'Information ethics only matters when there is a law forbidding the behaviour.',a:false,e:'Regardless of the presence or absence of laws.'},
+{t:'tf',q:'You must be careful with others’ personal information, not only your own.',a:true},
+{t:'fill',q:'A state in which a person prioritises internet usage over studies, work and health and cannot control it is ……',a:['internet addiction','إدمان الإنترنت']},
+{t:'fill',q:'False information that is deliberately spread or baseless rumors is called ……',a:['disinformation and rumors','disinformation','rumors','rumours']},
+{t:'match',q:'Match:',pairs:[['Cybercrime','الجريمة الإلكترونية'],['Identity theft','انتحال الشخصية'],['Social media','وسائل التواصل الاجتماعي']],m:3}]},
+
+{id:'2-1',unit:'u2',title:'Personal Information',en:'البيانات الشخصية',
+sum:'What personal information is, its types, the protection act, privacy, image and publicity rights, and approval systems.',
+intro:'Your personal information (بياناتك الشخصية) is valuable and protected by law. We learn its types, when it can be shared without consent, and the rights of privacy and image.',
+steps:[
+{h:'Definition of personal information',b:`<p><b>Personal information:</b> any data or information related to a natural person who can be <b>identified directly or indirectly</b> by linking it with other data.</p><p>Examples: name, address, date of birth, gender, phone number, national ID, passport number, driving licence, fingerprint, iris.</p><p>⚠️ Information about <b>deceased</b> individuals is <b>not</b> personal information (it is about <b>living</b> individuals).</p>`},
+{h:'Categories of personal information',b:`<ul><li><b>Four Basic Items:</b> name, address, date of birth, gender.</li><li><b>Personal Identification Codes:</b> numbers on passports, driver’s licences, National IDs. Just digits, but they identify a person.</li><li><b>Special Care-Required Personal Information (البيانات الحساسة):</b> race, creed, social status, medical history, criminal record… needs careful handling to prevent prejudice.</li></ul>`},
+{h:'Act on the Protection of Personal Information',b:`<p>A law that stipulates the proper handling of personal information. Rule: personal info <b>cannot be provided to a third party without the individual’s consent</b>.</p><p>Exceptions (allowed without consent):</p><ol><li>Based on laws and regulations.</li><li>Protection of national security or public interest.</li><li>Protection of human life, body, or property.</li><li>Public health or healthy development of children.</li><li>Cooperating with national or local governments.</li></ol>`},
+{h:'Privacy, image rights and publicity rights',b:`<ul><li><b>Right to Privacy:</b> protecting personal information you don’t want others to know.</li><li><b>Image Rights (حق الصورة):</b> preventing others from photographing or using your face or appearance without permission.</li><li><b>Publicity Rights (حق الدعاية):</b> protects the <b>economic interests</b> of celebrities in their likeness.</li></ul>`},
+{h:'Protection in companies and organisations',b:`<ul><li><b>Privacy policy:</b> how a company manages personal information.</li><li><b>Personal Data Protection Center License:</b> licence obtained from the regulator to ensure compliance with the law.</li><li><b>Prior Approval System:</b> no data collection or service <b>unless prior consent</b> is given.</li><li><b>Objection System:</b> service continues <b>until the user requests</b> it to stop.</li></ul>`}
+],
+keys:['Personal info = identifies a <b>living</b> person, directly or by linking with other data.','<b>Four Basic Items</b>: name, address, date of birth, gender.','Passport / licence / National ID numbers = <b>Personal Identification Codes</b>.','Criminal record, medical history, creed = <b>Special Care-Required</b>.','Image rights → everyone. <b>Publicity rights</b> → celebrities’ <b>economic</b> interests.','<b>Prior approval</b>: no service before consent. <b>Objection</b>: service until you object.'],
+terms:[['Personal information','Data related to a natural person who can be identified directly or by linking with other data. (البيانات الشخصية)'],['Four Basic Items','Name, address, date of birth and gender. (البيانات الأساسية)'],['Personal Identification Codes','Numbers on passports, driver’s licences and National IDs. (أرقام الهوية)'],['Special Care-Required','Race, creed, medical history, criminal record… (بيانات حساسة)'],['Image Rights','Right to prevent others photographing or using your face without permission. (حق الصورة)'],['Publicity Rights','Protects the economic interests of celebrities in their likeness. (حق الدعاية)'],['Prior Approval System','No data collection or service unless prior consent is given.'],['Objection System','Service continues until the user asks the provider to stop.']],
+tips:['Quick test: «Can this lead to one specific person?» Yes → personal information (even if it’s just digits or a fingerprint).','!Trap: «Names already published in newspapers are not personal information» → <b>×</b>.','!Trap: «Personal information is protected until 50 years after death» → <b>×</b> (50 years is for copyright!).','Weather and air temperature → <b>not</b> personal info. Biometric data (iris, fingerprints) → personal info.','Uploading a group photo of friends (even family) without permission → violates <b>image rights</b>.','Printing a celebrity’s photo on T-shirts to sell → violates <b>publicity rights</b>.'],
+examples:[
+{q:'Which are personal information? A) email address B) fingerprint data C) address of a deceased person D) passport number.',a:'<b>A, B and D</b>. A deceased person’s information is not personal information.'},
+{q:'Mark ○ or ×: «A driver’s license number is merely digits, so it is not personal information.»',a:'<b>×</b>: it is a Personal Identification Code and identifies the individual when combined with other info.'},
+{q:'A newsletter keeps arriving until you click «Unsubscribe». Which system?',a:'<b>Objection System</b>.'}],
+lab:'sort',sort:{title:'Classify the data',cats:['Four Basic Items','Personal Identification Code','Special Care-Required','Not personal information'],items:[['Name',0],['Date of birth',0],['National ID number',1],['Passport number',1],['Criminal record',2],['Medical history',2],['Air temperature',3],['Gender',0],['Driver’s licence number',1],['Creed (religion)',2]]},
+practice:[
+{t:'fill',q:'Name, address, date of birth and gender are called the ……',a:['four basic items','basic items','البيانات الأساسية']},
+{t:'mcq',q:'A right that protects the economic interests of celebrities in their likeness:',o:['Right to privacy','Image rights','Publicity rights','Copyrights'],a:2},
+{t:'tf',q:'If everyone in a photo is your family member, you can upload it to social media without permission.',a:false,e:'It violates image rights.'},
+{t:'mcq',q:'The system where services are not provided without prior consent:',o:['Objection System','Prior Approval System','Privacy policy','License'],a:1}],
+quiz:[
+{t:'mcq',q:'Which is <b>NOT</b> personal information?',o:['Iris data','A nickname that identifies the person','Weather conditions','Phone number'],a:2},
+{t:'mcq',q:'Criminal record and medical history are:',o:['Four Basic Items','Personal Identification Codes','Special Care-Required Personal Information','Public data'],a:2},
+{t:'mcq',q:'The right to prevent others from photographing or using your face without permission:',o:['Publicity rights','Image rights','Right to privacy','Neighboring rights'],a:1},
+{t:'mcq',q:'A policy that stipulates how companies manage personal information:',o:['Information security policy','Privacy policy','Objection System','Trade licence'],a:1},
+{t:'tf',q:'Personal information can be provided without consent when necessary to protect human life.',a:true},
+{t:'tf',q:'Posting personal information of a rumored criminal on social media to aid the investigation is not a violation.',a:false},
+{t:'tf',q:'Personal information is protected until 50 years after the individual’s death.',a:false,e:'Deceased persons’ info is not personal information.'},
+{t:'fill',q:'Numbers such as those on passports, driver’s licences or National IDs are known as ……',a:['personal identification codes','personal identification code','أرقام الهوية الشخصية']},
+{t:'fill',q:'The system where a service continues until the user requests the provider to stop is the …… system.',a:['objection','objection system']},
+{t:'match',q:'Match:',pairs:[['Right to Privacy','Protects info you don’t want others to know'],['Image Rights','Prevents being photographed without permission'],['Publicity Rights','Economic interests of celebrities']],m:3}]},
+
+{id:'2-2',unit:'u2',title:'Intellectual Property Rights',en:'حقوق الملكية الفكرية',
+sum:'Industrial property rights (patent, utility model, design, trademark), copyrights, moral rights and neighboring rights.',
+intro:'Every invention or creative work has rights. We split intellectual property into two types, memorise the protection periods, and compare the Formality and Non-Formality principles.',
+steps:[
+{h:'Intellectual property and its two types',b:`<p><b>Intellectual Property Rights:</b> rights that protect creations and ideas generated by human intellectual activities. Mainly divided into:</p><ol><li><b>Industrial Property Rights</b> (الملكية الصناعية)</li><li><b>Copyrights</b> (حقوق المؤلف)</li></ol>`},
+{h:'Industrial property & the Formality principle',b:`<p>Rights come into effect once an application is <b>filed with and registered by</b> the <b>Egypt Patent Office</b>. This is the <b>Formality Principle (مبدأ الشكلية)</b>.</p>`},
+{h:'Types of industrial property and protection periods',b:`<div class="scroll"><table class="tbl"><tr><th>Name</th><th>Subject</th><th>Protection period</th></tr><tr><td>Patent Rights</td><td>Advanced technological ideas and inventions</td><td><b>20 years</b> from application</td></tr><tr><td>Utility Model Rights</td><td>Shape or structure of a product</td><td><b>7 years</b> from application</td></tr><tr><td>Design Rights</td><td>Design: shape and patterns of a product</td><td><b>10 years</b> from application (renewed every 5 years)</td></tr><tr><td>Trademark Rights</td><td>Product names, logos, text, sound</td><td><b>10 years</b> from <u>registration</u> (updated)</td></tr></table></div>`},
+{h:'Copyrights & the Non-Formality principle',b:`<p><b>Copyrights:</b> creative works such as novels, movies, paintings, photographs, music and <b>computer programs</b>.</p><p><b>Non-Formality Principle (مبدأ عدم الشكلية):</b> rights are established <b>the moment the work is created</b>, no registration, even if the creator is an amateur or a minor.</p>`},
+{h:'Creator rights, neighboring rights, protection period',b:`<ul><li><b>Moral rights of creator:</b> protect the <b>personal</b> interests of the creator.</li><li><b>Copyrights (property rights):</b> protect the <b>economic</b> interests.</li><li><b>Neighboring Rights (الحقوق المجاورة):</b> for those who communicate works: singers, actors, directors, record companies, broadcasters.</li></ul><p>Protection period: <b>lifetime of the creator + 50 years</b>. Using a work without <b>permission</b> = <b>copyright infringement</b>.</p>`}
+],
+keys:['IP rights = <b>Industrial property</b> + <b>Copyrights</b>.','Industrial: registration needed → <b>Formality</b>. Copyright: automatic → <b>Non-Formality</b>.','Patent 20 – Utility model 7 – Design 10 (renew every 5) – Trademark 10 from registration.','Copyright protects <b>computer programs</b> too.','Moral rights = personal. Property rights = economic.','Copyright lasts <b>life + 50 years</b>.'],
+terms:[['Formality Principle','Rights start after filing and registration (industrial property). (مبدأ الشكلية)'],['Non-Formality Principle','Rights start the moment the work is created (copyright). (مبدأ عدم الشكلية)'],['Patent Rights','Advanced technological inventions – 20 years. (براءة الاختراع)'],['Utility Model Rights','Shape or structure of a product – 7 years. (نموذج المنفعة)'],['Trademark Rights','Product names, logos, sound – 10 years from registration. (العلامة التجارية)'],['Moral rights','Protect the personal interests of the creator. (الحقوق المعنوية)'],['Neighboring Rights','Rights of performers, record companies and broadcasters. (الحقوق المجاورة)']],
+tips:['Memorise the periods as <b>20 – 7 – 10 – 10</b> (Patent – Utility – Design – Trademark).','!Trap: Trademark 10 years counts from <b>registration</b>; the others from the <b>application</b>.','!Trap: «A minor has no copyright on a drawing» → <b>×</b>: rights start at creation.','A singer performing someone else’s song → <b>neighboring rights</b>.','A company logo or a jingle sound → <b>trademark</b>. The special shape of a bottle → <b>design</b>.'],
+examples:[
+{q:'A company invents a new battery technology. Which right and for how long?',a:'<b>Patent rights</b>, <b>20 years</b> from the application; registration required (Formality).'},
+{q:'A student writes a story on a blog. Must it be registered to be protected?',a:'No. Copyright follows the <b>Non-Formality Principle</b>.'},
+{q:'An author died in 2000. When do the economic rights end?',a:'2000 + 50 = <b>2050</b>.'}],
+lab:'sort',sort:{title:'Which right is it?',cats:['Patent','Utility model','Design','Trademark','Copyright'],items:[['A new advanced phone-charging technology',0],['A small improvement to the structure of a ruler',1],['Shape and patterns of a perfume bottle',2],['A company logo',3],['A novel',4],['A computer program',4],['A distinctive product name',3],['A photograph',4]]},
+practice:[
+{t:'mcq',q:'Protection period of patent rights:',o:['7 years','10 years','20 years','50 years'],a:2},
+{t:'fill',q:'The principle under which copyright is established at the moment of creation is the …… principle.',a:['non-formality','nonformality','non formality']},
+{t:'tf',q:'Industrial property rights require registration with the Egypt Patent Office.',a:true},
+{t:'mcq',q:'Rights granted to singers, actors and record companies:',o:['Moral rights','Neighboring rights','Publicity rights','Patent rights'],a:1}],
+quiz:[
+{t:'mcq',q:'Rights to the shape or structure of a product, protected for 7 years:',o:['Patent','Utility model','Design','Trademark'],a:1},
+{t:'mcq',q:'Copyright protection period:',o:['20 years from creation','Lifetime of the creator + 50 years','10 years from registration','Lifetime only'],a:1},
+{t:'mcq',q:'Rights that protect the economic interests of the creator:',o:['Moral rights','Copyrights (property rights)','Neighboring rights','Image rights'],a:1},
+{t:'mcq',q:'Which is protected by copyright?',o:['A company logo','Computer programs','A technical invention','A product shape'],a:1},
+{t:'tf',q:'Trademark rights are protected for 10 years from registration.',a:true},
+{t:'tf',q:'Design rights protect advanced technological ideas.',a:false,e:'That is patents; design protects shape and patterns.'},
+{t:'tf',q:'A minor does not have copyright over their work.',a:false},
+{t:'fill',q:'Rights come into effect once an application is filed and registered. This is the …… principle.',a:['formality']},
+{t:'fill',q:'Using a work without permission constitutes copyright ……',a:['infringement','copyright infringement']},
+{t:'match',q:'Match each right with its period:',pairs:[['Patent','20 years'],['Utility model','7 years'],['Copyright','Life + 50 years'],['Design','10 years (renewed every 5)']],m:4}]},
+
+{id:'2-3',unit:'u2',title:'Utilization and Disclosure of Information',en:'استخدام المعلومات والكشف عنها',
+sum:'The purpose of copyright, exceptions, quotation rules, and Creative Commons (CC) licences.',
+intro:'When can you use someone else’s work without permission? How do you quote correctly? And what do the CC marks on photos and videos mean?',
+steps:[
+{h:'Purpose of copyright',b:`<p>Contribute to cultural development by ensuring the <b>fair use</b> of copyrighted works and the <b>protection of rights</b>.</p>`},
+{h:'Exceptions',b:`<p>Use is allowed <b>without permission</b> in cases such as:</p><ul><li>Reproduction for private use.</li><li>Reproduction within educational institutions.</li><li>Non-profit performances.</li></ul>`},
+{h:'Quotation (الاقتباس) and its rules',b:`<p>Using a <b>portion</b> of another person’s work in your own work. Allowed without permission if:</p><ol><li>Your work is the <b>main</b> part; the quoted work is <b>subordinate</b>.</li><li>There is a <b>necessity</b> to quote.</li><li>The quote is <b>clearly identifiable</b> (in quotation marks).</li><li>The <b>source is clearly specified</b>.</li><li>The quoted material is <b>not altered</b>.</li></ol>`},
+{h:'Duration of protection',b:`<p>The economic rights of the author expire <b>50 years</b> after the creator’s death.</p>`},
+{h:'Creative Commons licences (CC)',b:`<div class="scroll"><table class="tbl"><tr><th>Mark</th><th>Condition</th><th>Content</th></tr><tr><td><code>BY</code></td><td>Credit to creator</td><td>Display the title and the creator’s name</td></tr><tr><td><code>NC</code></td><td>Non-commercial</td><td>Do not use for commercial purposes</td></tr><tr><td><code>ND</code></td><td>No derivatives</td><td>Do not alter the original work</td></tr><tr><td><code>SA</code></td><td>Same terms for adaptations</td><td>Publish under the same licences as the original</td></tr></table></div>`}
+],
+keys:['Copyright purpose: <b>fair use</b> + <b>protection of rights</b>.','Exceptions: private use, educational institutions, non-profit performances.','Quotation: your work is main, necessity, quotation marks, source, no alteration.','CC: <b>BY</b> credit – <b>NC</b> non-commercial – <b>ND</b> no changes – <b>SA</b> same terms.','Economic rights expire <b>50 years</b> after death.'],
+terms:[['Fair use','Fair use of copyrighted works to support cultural development. (الاستخدام العادل)'],['Quotation','Using a portion of another’s work in your own work. (الاقتباس)'],['CC License','A mark indicating the conditions for using copyrighted works. (المشاع الإبداعي)'],['BY','Display the title of the work and the creator’s name.'],['NC','Do not use for commercial purposes.'],['ND','Do not alter the original work.'],['SA','Publish adaptations under the same licence.']],
+tips:['Memory trick: <b>BY</b> = by whom? – <b>NC</b> = No Cash – <b>ND</b> = No Doing changes – <b>SA</b> = Same As.','!Trap: in quotation the quoted part is <b>subordinate</b>, not the main part.','!Trap: correct quotation does <b>not</b> need the author’s permission, but it needs the source.','You want to edit a photo marked ND → not allowed.'],
+examples:[
+{q:'A photo is licensed <code>CC BY-NC</code>. Can you use it in a shop advertisement?',a:'No: <b>NC</b> = non-commercial. You can use it in a school project with credit (BY).'},
+{q:'A student copied a paragraph into a report, in quotation marks, unchanged, with the book and author named. Correct?',a:'Yes, it meets the quotation rules (as long as the report is the main work).'}],
+practice:[
+{t:'mcq',q:'The mark meaning «do not use for commercial purposes»:',o:['BY','NC','ND','SA'],a:1},
+{t:'tf',q:'In quotation, the quoted work must be the main part.',a:false,e:'Your own work is the main part.'},
+{t:'fill',q:'Using a portion of another person’s copyrighted work in your own work is called ……',a:['quotation','الاقتباس']},
+{t:'match',q:'Match:',pairs:[['BY','Credit to creator'],['ND','No derivatives'],['SA','Same terms for adaptations']],m:3}],
+quiz:[
+{t:'mcq',q:'Copyright aims to contribute to cultural development by ensuring:',o:['Profit only','Fair use and protection of rights','Banning all copies','Registration'],a:1},
+{t:'mcq',q:'An exception where a work can be used without permission:',o:['Commercial sale','Reproduction within educational institutions','Posting on a profit website','Altering the work and claiming it'],a:1},
+{t:'mcq',q:'ND in Creative Commons means:',o:['Credit to creator','Non-commercial','Do not alter the original work','Same terms'],a:2},
+{t:'mcq',q:'Which is <b>NOT</b> a quotation rule?',o:['Specify the source','There is a necessity','Alter the quoted material','Use quotation marks'],a:2},
+{t:'tf',q:'The economic rights of the author expire 50 years after the creator’s death.',a:true},
+{t:'tf',q:'SA means publishing adaptations under the same licence as the original.',a:true},
+{t:'tf',q:'Quotation always requires the author’s permission.',a:false},
+{t:'fill',q:'A mark indicating the conditions for using copyrighted works is the …… License.',a:['creative commons','cc','creative commons license']},
+{t:'fill',q:'The CC mark …… means display the title of the work and the creator’s name.',a:['BY'],bank:['BY','NC','ND','SA']},
+{t:'match',q:'Match:',pairs:[['NC','Non-commercial'],['BY','Credit to creator'],['ND','No derivatives'],['SA','Same terms for adaptations']],m:4}]},
+
+// ===== Chapter 3 (EN) =====
+{id:'3-1',unit:'u3',title:'Threats and Countermeasures in Information Security [1]',en:'تهديدات أمن المعلومات 1',
+sum:'The three elements of information security (CIA), unauthorized access, cracking, malware types, and cybercrime.',
+intro:'Information security (أمن المعلومات) means keeping information safe. We learn the 3 essential elements and the most famous malware types and how to tell them apart.',
+steps:[
+{h:'Information security & the 3 elements (CIA)',b:`<p><b>Information security:</b> properly managing information and keeping it safe.</p><div class="scroll"><table class="tbl"><tr><th>Element</th><th>Meaning</th><th>Violation example</th></tr><tr><td><b>Confidentiality</b> (السرية)</td><td>Only authorized individuals can access the information</td><td>A stranger sees your grades</td></tr><tr><td><b>Integrity</b> (السلامة)</td><td>Information is not destroyed, tampered with, or erased</td><td>Someone changes your grades</td></tr><tr><td><b>Availability</b> (التوافرية)</td><td>Information can be accessed whenever needed</td><td>Results website is down on result day</td></tr></table></div>`},
+{h:'Unauthorized access & cracking',b:`<ul><li><b>Unauthorized access:</b> someone without permission gains access to a computer system.</li><li><b>Cracking:</b> unlawfully accessing a system to <b>tamper with, erase, or steal</b> data. The person is a <b>cracker</b> (المخترق).</li></ul>`},
+{h:'Malware (البرمجيات الخبيثة)',b:`<p>General term for malicious programs. Infection via websites, email attachments, USB drives, networks.</p><ul><li><b>Computer virus:</b> intentionally causes harm, e.g. destroying data or programs.</li><li><b>Trojan horse:</b> <u>disguised</u> as a legitimate program; infiltrates and quietly attacks.</li><li><b>Worm:</b> <u>replicates itself</u> and spreads across the internet.</li><li><b>Spyware:</b> collects personal info <u>without the user’s knowledge</u> and sends it to third parties. Includes <b>Keylogger</b> (records keystrokes) and <b>Adware</b> (unwanted ads).</li><li><b>Ransomware:</b> makes data inaccessible and demands a <u>ransom</u> (فدية).</li></ul>`},
+{h:'Cybercrime',b:`<ol><li><b>Violation of the Unauthorized Computer Access Law:</b> using someone else’s user ID or password.</li><li><b>Crimes involving computers or electronic records:</b> tampering with stored data or devices.</li><li><b>Network-based crimes:</b> fraud, defamation, copyright infringement over networks.</li></ol>`}
+],
+keys:['CIA: <b>Confidentiality</b> (who sees) – <b>Integrity</b> (no tampering) – <b>Availability</b> (accessible when needed).','Cracking = unlawful access to tamper/erase/steal; the person = cracker.','Malware = general term for harmful programs.','Trojan = <b>disguised</b>. Worm = <b>self-replicating</b>. Spyware = <b>secret collection</b>. Ransomware = <b>ransom</b>.','Keylogger and Adware fall under Spyware.','Infection routes: websites, email attachments, USB, networks.'],
+terms:[['Confidentiality','Only authorized individuals can access the information. (السرية)'],['Integrity','Information is not destroyed, tampered with, or erased. (السلامة)'],['Availability','Information can be accessed at any time when needed. (التوافرية)'],['Cracking','Unlawfully accessing a system to tamper with, erase or steal data. (الاختراق)'],['Trojan horse','A program disguised as a legitimate one that quietly initiates attacks. (حصان طروادة)'],['Worm','A program that replicates itself and spreads across the internet. (الدودة)'],['Keylogger','Software that monitors and records keystrokes.'],['Ransomware','Renders data inaccessible and demands a ransom. (برنامج الفدية)']],
+tips:['Name hints: <b>Trojan</b> = the wooden horse hiding soldiers (disguise). <b>Worm</b> = multiplies. <b>Ransom</b> = pay to get it back.','!Trap: someone <b>saw</b> data → Confidentiality. Someone <b>changed</b> data → Integrity.','«Website is down / can’t access» → <b>Availability</b>.','!Trap: in the Ministry book, Keylogger and Adware are listed under <b>Spyware</b>.'],
+examples:[
+{q:'A hacker changed students’ grades on the school site. Which element was violated?',a:'<b>Integrity</b> (data was tampered with).'},
+{q:'A «free game» you installed starts quietly stealing files. Type?',a:'<b>Trojan horse</b>.'},
+{q:'«Your files are encrypted. Pay $100 to get them back.» Type?',a:'<b>Ransomware</b>.'}],
+lab:'sort',sort:{title:'Identify the malware',cats:['Computer virus','Trojan horse','Worm','Spyware','Ransomware'],items:[['Locks your files and demands money',4],['Copies itself and spreads across the network',2],['Disguised as a useful program',1],['Records every key you type',3,'That is a keylogger, a kind of spyware.'],['Intentionally destroys data and programs',0],['Secretly collects your data and sends it to third parties',3]]},
+practice:[
+{t:'mcq',q:'A state in which information can be accessed at any time when needed:',o:['Confidentiality','Integrity','Availability','Cracking'],a:2},
+{t:'fill',q:'Software that monitors and records keystrokes is a ……',a:['keylogger','key logger']},
+{t:'tf',q:'A worm replicates itself and spreads across the internet.',a:true},
+{t:'mcq',q:'A person who unlawfully accesses systems to steal data is called:',o:['an ethical hacker','a cracker','an admin','a user'],a:1}],
+quiz:[
+{t:'mcq',q:'The element meaning information is not destroyed or tampered with:',o:['Confidentiality','Integrity','Availability','Authentication'],a:1},
+{t:'mcq',q:'A general term for malicious programs designed to harm computers:',o:['Malware','Firmware','Freeware','Hardware'],a:0},
+{t:'mcq',q:'A program that displays unwanted advertisements without consent:',o:['Adware','Worm','Ransomware','Trojan'],a:0},
+{t:'mcq',q:'Illegally accessing a computer using someone else’s password is:',o:['A network-based crime','Violation of the Unauthorized Computer Access Law','Cross-checking','Backup'],a:1},
+{t:'tf',q:'Spyware collects personal information with the user’s knowledge and consent.',a:false},
+{t:'tf',q:'Malware infection can occur through email attachments and USB drives.',a:true},
+{t:'tf',q:'Fraud and defamation over networks are network-based crimes.',a:true},
+{t:'fill',q:'A program disguised as a legitimate one that infiltrates a system and quietly initiates attacks is a ……',a:['trojan horse','trojan']},
+{t:'fill',q:'A program that renders data inaccessible and demands a ransom is ……',a:['ransomware']},
+{t:'match',q:'Match:',pairs:[['Confidentiality','Access for authorized people only'],['Integrity','No tampering with information'],['Availability','Accessible when needed']],m:3}]},
+
+{id:'3-2',unit:'u3',title:'Threats and Countermeasures in Information Security [2]',en:'تهديدات أمن المعلومات 2 كلمات المرور والمصادقة',
+sum:'Strong passwords, types of authentication, two-factor vs two-step, access control, firewalls and anti-virus measures.',
+intro:'How do you protect your accounts? We learn to make a strong password, compare authentication types (أنواع المصادقة), and know tools like firewalls and antivirus.',
+steps:[
+{h:'Passwords and how to create them',b:`<p><b>Password:</b> a string of characters that verifies you are the legitimate account holder.</p><ul><li>As <b>long</b> as possible.</li><li><b>Combine</b> uppercase, lowercase, numbers and symbols.</li><li>No personal info (birthday, email, user ID).</li><li>Don’t reuse passwords from other services.</li></ul><p><b>One-time password (OTP):</b> changes at regular intervals and can be used only once.</p>`},
+{h:'Authentication and its types',b:`<p><b>Authentication:</b> verifying the identity of a user.</p><div class="scroll"><table class="tbl"><tr><th>Type</th><th>Based on</th><th>Examples</th></tr><tr><td><b>Knowledge-based</b></td><td>Something you <b>know</b></td><td>User ID & password, PIN</td></tr><tr><td><b>Biometric</b></td><td>Physical/behavioural traits (<b>you</b>)</td><td>Fingerprint, iris, vein pattern, handwriting</td></tr><tr><td><b>Possession-based</b></td><td>Something you <b>have</b></td><td>IC card, OTP, SMS verification</td></tr></table></div>`},
+{h:'Two-factor vs two-step',b:`<ul><li><b>Two-factor authentication:</b> combines <b>two different types</b> of factors. e.g. PIN (knowledge) + SMS code (possession).</li><li><b>Two-step authentication:</b> two steps using the <b>same type</b> of factor. e.g. password + secret question (both knowledge).</li></ul>`},
+{h:'Security measures',b:`<ul><li><b>Access control:</b> only specific users, verified by authentication, can use the system/data.</li><li><b>Firewall (جدار الحماية):</b> at network entry points, prevents <b>unauthorized access from outside</b> and <b>data leaks from within</b>.</li></ul>`},
+{h:'Countermeasures against viruses',b:`<ol><li>Install <b>antivirus software</b> and keep virus definitions up to date.</li><li>Keep the OS and apps <b>updated</b> to fix <b>security holes</b> (vulnerabilities).</li><li>Make regular <b>backups</b>.</li></ol>`}
+],
+keys:['Strong password = long + mixed (Aa1#) + no personal info + not reused.','OTP = one-time password, changes regularly.','Authentication: <b>knowledge</b> (know) – <b>biometric</b> (are) – <b>possession</b> (have).','Two-factor = two <b>different</b> types. Two-step = same type twice.','Firewall: blocks unauthorized access from outside + data leaks from inside.','Against viruses: updated antivirus + updates + backups.'],
+terms:[['OTP','A password that changes at regular intervals and can only be used once.'],['Authentication','Verifying the identity of a user on a computer or network. (المصادقة)'],['Biometric authentication','Using physical or behavioural characteristics. (بيومترية)'],['Possession-based authentication','Using an item the individual possesses. (الحيازة)'],['Two-factor authentication','Combines two different types of factors. (المصادقة الثنائية)'],['Two-step authentication','Two steps using the same type of factor. (بخطوتين)'],['Access control','Limiting access so only authenticated users can use systems. (التحكم في الوصول)'],['Firewall','Prevents unauthorized access from outside and data leaks from within. (جدار الحماية)']],
+tips:['<b>Know – Are – Have</b>: know → knowledge, are (your body) → biometric, have → possession.','!Trap: OTP and SMS codes = <b>possession</b> (they’re on the phone you have).','!Trap: password + secret question = <b>two-step</b>, not two-factor.','Handwriting (signature) = <b>biometric</b> (behavioural).','Strongest password in MCQs: the longest mix of cases, digits and symbols, like <code>K9#mPz!4wQ</code>.'],
+examples:[
+{q:'Which password is strongest? A) <code>ahmed2009</code> B) <code>12345678</code> C) <code>Tq7#vL!29xB</code> D) <code>password</code>',a:'<b>C</b>: long, mixed, not personal.'},
+{q:'You log in to your bank with a password, then receive a code by SMS. Which type?',a:'<b>Two-factor</b>: knowledge + possession.'},
+{q:'Unlocking your phone with face recognition is:',a:'<b>Biometric</b> authentication.'}],
+lab:'sort',sort:{title:'Which authentication type?',cats:['Knowledge-based','Biometric','Possession-based'],items:[['PIN code',0],['Fingerprint',1],['IC card',2],['Iris',1],['Password',0],['SMS code',2],['One-time password',2],['Handwriting',1],['Vein pattern',1]]},
+practice:[
+{t:'mcq',q:'Fingerprint and iris are examples of:',o:['Knowledge-based','Biometric','Possession-based','Two-step'],a:1},
+{t:'tf',q:'Using your birthday in a password is recommended because it is easy to remember.',a:false},
+{t:'fill',q:'A system installed at network entry points to prevent unauthorized access is a ……',a:['firewall','fire wall']},
+{t:'mcq',q:'Password + secret question is:',o:['Two-factor','Two-step','Biometric','Possession'],a:1}],
+quiz:[
+{t:'mcq',q:'A password that changes at regular intervals and is used only once:',o:['PIN','OTP','ID','SMS'],a:1},
+{t:'mcq',q:'An IC card is an example of:',o:['Knowledge-based','Biometric','Possession-based','Behavioural'],a:2},
+{t:'mcq',q:'Entering a PIN then a code received by SMS is:',o:['Two-step','Two-factor','Access control','Biometric'],a:1},
+{t:'mcq',q:'A countermeasure against computer viruses:',o:['Stop OS updates','Regularly create backups','Reuse passwords','Open all attachments'],a:1},
+{t:'tf',q:'A firewall prevents unauthorized access from outside and data leaks from within.',a:true},
+{t:'tf',q:'Two-step authentication uses two different types of factors.',a:false,e:'That is two-factor.'},
+{t:'tf',q:'Updating the OS helps prevent security holes.',a:true},
+{t:'fill',q:'The process of verifying the identity of a user on a computer or network is ……',a:['authentication','authentification']},
+{t:'fill',q:'Limiting access so only specific authenticated users can use the system is called ……',a:['access control']},
+{t:'match',q:'Match:',pairs:[['Password','Knowledge-based'],['Fingerprint','Biometric'],['OTP','Possession-based']],m:3}]},
+
+{id:'3-3',unit:'u3',title:'Threats and Countermeasures in Information Security [3]',en:'تهديدات أمن المعلومات 3 التصيد الهندسة الاجتماعية',
+sum:'Fraudulent billing, one-click fraud, phishing, social engineering techniques, skimming, and information security policy.',
+intro:'Not every attack is a program; sometimes the attacker tricks the human. We learn the most famous online scams (النصب الإلكتروني) and how organisations protect themselves.',
+steps:[
+{h:'Fraudulent billing & one-click fraud',b:`<ul><li><b>Fraudulent billing:</b> billed for a <b>fictitious</b> service you never used.</li><li><b>One-click fraud:</b> clicking a URL triggers a message pretending a <b>contract was concluded</b>, followed by an exorbitant payment demand.</li></ul>`},
+{h:'Phishing (التصيّد)',b:`<p>A scam using <b>fake websites</b> disguised as banks or public agencies to steal personal info like PINs or account details.</p>`},
+{h:'Social engineering (الهندسة الاجتماعية)',b:`<p>Obtaining information by exploiting <b>human psychology, carelessness, or lack of awareness</b>:</p><ul><li><b>Impersonation:</b> pretending to be someone else, e.g. a phone call in their name.</li><li><b>Shoulder surfing:</b> peeking over someone’s shoulder to steal passwords or PINs.</li><li><b>Dumpster diving:</b> rummaging through trash for discarded confidential info.</li></ul>`},
+{h:'Skimming',b:`<p>Illegally extracting data from a credit/debit card (e.g. a hidden device on an ATM) to create a <b>counterfeit card</b>.</p>`},
+{h:'Information security policy',b:`<p>A set of fundamental rules and guidelines established by an organisation to protect information security. Three levels:</p><ol><li><b>Basic Policy:</b> fundamental principles and declarations.</li><li><b>Security Standards:</b> rules for putting the basic policy into practice.</li><li><b>Implementation Procedures and Operational Rules:</b> detailed procedures based on audience and use.</li></ol>`}
+],
+keys:['Fraudulent billing = <b>fictitious</b> service. One-click = <b>URL</b> → «contract» → pay.','Phishing = <b>fake website</b> copying a bank/agency.','Social engineering = exploiting <b>humans</b>: impersonation – shoulder surfing – dumpster diving.','Skimming = copying card data → counterfeit card.','Security policy: Basic Policy → Security Standards → Implementation Procedures.'],
+terms:[['Fraudulent billing','Billing for a fictitious service never used. (فاتورة احتيالية)'],['One-click fraud','Clicking a URL shows a fake contract message, then a payment demand.'],['Phishing','Fake websites disguised as financial institutions to steal info. (التصيد)'],['Social engineering','Fraudulently obtaining info by exploiting human psychology. (الهندسة الاجتماعية)'],['Shoulder surfing','Peeking over someone’s shoulder to steal passwords or PINs.'],['Dumpster diving','Rummaging through trash for discarded confidential info.'],['Skimming','Illegally extracting card data to make a counterfeit card.']],
+tips:['Shoulder = كتف → looking over your shoulder. Dumpster = big trash bin → searching the trash.','!Trap: Phishing uses a <b>fake website</b>. «Someone called saying he’s from the bank» = <b>impersonation</b>.','Protection: shred confidential papers, cover the keypad when typing your PIN, check URLs.','!Trap: «I shredded the score list and threw it away» → <b>appropriate</b> (○).'],
+examples:[
+{q:'An email links to a site that looks exactly like your bank and asks for your card number. What is it?',a:'<b>Phishing</b>.'},
+{q:'Someone behind you at the ATM watches you type your PIN. Which technique?',a:'<b>Shoulder surfing</b> (social engineering).'},
+{q:'Order the levels of an information security policy from general to specific.',a:'Basic Policy → Security Standards → Implementation Procedures and Operational Rules.'}],
+lab:'sort',sort:{title:'Spot the scam',cats:['Phishing','One-click fraud','Impersonation','Shoulder surfing','Dumpster diving','Skimming'],items:[['Fake bank-looking site asking for your PIN',0],['Clicked a link: «Subscribed! Pay 5000 EGP»',1],['Call: «I’m from technical support, send me your password»',2],['Someone reading your screen on the metro',3],['Someone searching a company’s trash for papers',4],['Hidden device on an ATM copying card data',5]]},
+practice:[
+{t:'mcq',q:'Peeking over someone’s shoulder to steal passwords:',o:['Dumpster diving','Shoulder surfing','Skimming','Phishing'],a:1},
+{t:'tf',q:'Social engineering exploits human psychology and carelessness.',a:true},
+{t:'fill',q:'Illegally extracting data from a credit card to create a counterfeit card is ……',a:['skimming']},
+{t:'mcq',q:'Billing a person for a fictitious service:',o:['One-click fraud','Fraudulent billing','Phishing','Impersonation'],a:1}],
+quiz:[
+{t:'mcq',q:'A scam using fake websites disguised as financial institutions:',o:['Phishing','Worm','Skimming','Firewall'],a:0},
+{t:'mcq',q:'Rummaging through trash to obtain confidential information:',o:['Shoulder surfing','Dumpster diving','Impersonation','Cracking'],a:1},
+{t:'mcq',q:'A set of fundamental rules established by an organisation to protect information security:',o:['Privacy policy','Information Security Policy','Access control','Protection act'],a:1},
+{t:'mcq',q:'Pretending to be someone else by phone to obtain information:',o:['Impersonation','Phishing','Worm','Ransomware'],a:0},
+{t:'tf',q:'In one-click fraud, clicking a URL shows a message that a contract was concluded, then a big payment is demanded.',a:true},
+{t:'tf',q:'Shredding the list of test scores before throwing it away is inappropriate.',a:false},
+{t:'tf',q:'Security Standards set out the rules for putting the basic policy into practice.',a:true},
+{t:'fill',q:'Fraudulently obtaining information by exploiting human psychology or carelessness is ……',a:['social engineering']},
+{t:'fill',q:'Peeking over someone’s shoulder to steal passwords or PINs is ……',a:['shoulder surfing']},
+{t:'match',q:'Match:',pairs:[['Phishing','Fake websites'],['Skimming','Counterfeit card'],['Dumpster diving','Searching trash'],['Fraudulent billing','Bill for a fictitious service']],m:4}]},
+
+// ===== Chapter 6 (EN) =====
+{id:'6-2',unit:'u6',title:'Binary and Amount of Information',en:'النظام الثنائي وكمية البيانات bits bytes',
+sum:'Bits, bytes and data units; decimal and binary; converting between them.',
+intro:'A computer only understands 0 and 1. We learn bits and bytes, and how to convert decimal ↔ binary with easy steps (خطوة بخطوة).',
+steps:[
+{h:'The bit: the smallest unit',b:`<p><b>Bit:</b> the smallest unit of information, only two states: <code>0</code> or <code>1</code> (switch on/off – voltage high/low – magnet north/south).</p><p>Golden rule: <b>n bits represent 2<sup>n</sup> possibilities</b>.</p><div class="scroll"><table class="tbl"><tr><th>Bits</th><th>Possibilities</th><th>Values</th></tr><tr><td>1</td><td>2<sup>1</sup>=2</td><td class="mono">0, 1</td></tr><tr><td>2</td><td>2<sup>2</sup>=4</td><td class="mono">00, 01, 10, 11</td></tr><tr><td>3</td><td>2<sup>3</sup>=8</td><td class="mono">000 … 111</td></tr><tr><td>8</td><td>2<sup>8</sup>=256</td><td>one byte</td></tr></table></div>`},
+{h:'Bytes and data units',b:`<p><b>Byte (B):</b> 8 bits, represents <b>256</b> possibilities.</p><p>The unit changes every <b>2<sup>10</sup> = 1,024</b> times:</p><div class="calcrow">1 KB = 1024 B
+1 MB = 1024 KB
+1 GB = 1024 MB
+1 TB = 1024 GB</div><p>Bigger → smaller: <b>multiply</b> × 1024. Smaller → bigger: <b>divide</b> ÷ 1024. B → bit: × 8.</p>`},
+{h:'Decimal and binary',b:`<ul><li><b>Decimal:</b> ten digits 0–9.</li><li><b>Binary:</b> two digits 0 and 1, written with a subscript (2), e.g. <code>1011<sub>(2)</sub></code>.</li></ul><p>Each binary place has a <b>weight</b>: from the right 1, 2, 4, 8, 16, 32, 64, 128 (2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup>…).</p>`},
+{h:'Binary → decimal',b:`<p>Starting from the rightmost digit, multiply each digit by 1, 2<sup>1</sup>, 2<sup>2</sup>, 2<sup>3</sup>… and add:</p><div class="calcrow">1011<sub>(2)</sub> = 1×2⁰ + 1×2¹ + 0×2² + 1×2³
+       = 1 + 2 + 0 + 8 = <b>11</b></div><p>Shortcut: add the weights of the 1s only.</p>`},
+{h:'Decimal → binary',b:`<p>Keep dividing by 2 and write the remainders; then read them <b>from bottom to top</b>:</p><div class="calcrow">6 ÷ 2 = 3  r 0
+3 ÷ 2 = 1  r 1
+1 ÷ 2 = 0  r 1   ↑ read up
+6 = <b>110<sub>(2)</sub></b></div><p>Fast method (weights): 6 = 4 + 2 → 4s place = 1, 2s place = 1, 1s place = 0 → 110.</p>`}
+],
+keys:['bit = smallest unit (0/1). <b>n bits → 2<sup>n</sup> possibilities</b>.','1 Byte = 8 bits = 256 possibilities.','KB → MB → GB → TB: each = 1024 of the previous.','Binary → decimal: add the weights of the 1s.','Decimal → binary: repeated ÷2, read remainders bottom to top.','A binary number ending in 1 is <b>odd</b>; ending in 0 is <b>even</b>.'],
+terms:[['Bit','The smallest unit of information, two states: 0 and 1.'],['Byte','8 bits, symbol B, 256 possibilities. (البايت)'],['KB','1024 B'],['MB','1024 KB'],['GB','1024 MB'],['TB','1024 GB'],['Binary','A number system using only 0 and 1. (النظام الثنائي)']],
+tips:['Memorise powers of 2: <code>1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024</code>.','Bits needed for N items: smallest n with 2<sup>n</sup> ≥ N. 26 letters → 5 bits (32).','Largest number with n bits = 2<sup>n</sup> − 1 (8 bits → 255).','!Trap: 1 KB = <b>1024</b> B, not 1000, in your book.','!Trap: reading remainders top to bottom gives a reversed answer.','Always check: convert your answer back to decimal.'],
+examples:[
+{q:'Convert <code>10111<sub>(2)</sub></code> to decimal.',a:`<div class="calcrow">16 + 0 + 4 + 2 + 1 = <b>23</b></div>`},
+{q:'Convert 45 to binary.',a:`<div class="calcrow">45÷2=22 r1
+22÷2=11 r0
+11÷2=5  r1
+5÷2=2   r1
+2÷2=1   r0
+1÷2=0   r1
+45 = <b>101101<sub>(2)</sub></b></div>Check: 32+8+4+1 = 45 ✔`},
+{q:'How many possibilities with 3 bits? How many bits for 100 different values?',a:'2<sup>3</sup> = <b>8</b>. 2<sup>6</sup>=64 is not enough, 2<sup>7</sup>=128 is → <b>7 bits</b>.'},
+{q:'2 MB = ? KB = ? B',a:'2 × 1024 = <b>2048 KB</b>; 2048 × 1024 = <b>2,097,152 B</b>.'}],
+lab:['bin','units'],
+practice:[
+{t:'fill',q:'Convert <code>1011<sub>(2)</sub></code> to decimal = ……',a:['11']},
+{t:'fill',q:'Convert 6 to binary = ……',a:['110','0110','00000110']},
+{t:'mcq',q:'1 Byte can represent …… possibilities.',o:['8','16','128','256'],a:3},
+{t:'mcq',q:'3 GB = …… MB',o:['3000','3072','1024','300'],a:1,e:'3 × 1024 = 3072'},
+{t:'tf',q:'2 bits can represent 4 possibilities.',a:true}],
+quiz:[
+{t:'mcq',q:'The smallest unit of information:',o:['Byte','Bit','KB','Pixel'],a:1},
+{t:'mcq',q:'<code>11001<sub>(2)</sub></code> in decimal:',o:['19','25','24','29'],a:1,e:'16+8+1 = 25'},
+{t:'mcq',q:'Decimal 12 in binary:',o:['1010','1100','1110','1001'],a:1},
+{t:'mcq',q:'Possibilities with 4 bits:',o:['4','8','16','32'],a:2},
+{t:'mcq',q:'1 TB equals:',o:['1024 MB','1024 GB','1000 GB','1024 KB'],a:1},
+{t:'tf',q:'A byte consists of 8 bits.',a:true},
+{t:'tf',q:'In decimal → binary we read the remainders from the first to the last.',a:false,e:'From last to first (bottom to top).'},
+{t:'tf',q:'1 KB = 1000 bytes.',a:false},
+{t:'fill',q:'Convert decimal 23 to binary = ……',a:['10111','00010111'],m:2},
+{t:'fill',q:'4 KB = …… bytes',a:['4096'],m:2},
+{t:'match',q:'Match:',pairs:[['1 bit','2 possibilities'],['3 bits','8 possibilities'],['8 bits','256 possibilities']],m:3}]},
+
+{id:'6-3',unit:'u6',title:'Hexadecimal',en:'النظام السادس عشر',
+sum:'Hex digits 0–9 and A–F; converting between binary, hexadecimal and decimal.',
+intro:'Binary numbers get very long, so we shorten them with hexadecimal (السادس عشر). We learn the golden table and 4-bit grouping.',
+steps:[
+{h:'What is hexadecimal?',b:`<p>Uses <b>16 symbols</b>: digits 0–9 and letters A–F, written with subscript (16), e.g. <code>9A<sub>(16)</sub></code>.</p><div class="calcrow">A=10  B=11  C=12  D=13  E=14  F=15</div>`},
+{h:'The golden table',b:`<div class="scroll"><table class="tbl mono"><tr><th>Dec</th><th>Bin</th><th>Hex</th><th>Dec</th><th>Bin</th><th>Hex</th></tr><tr><td>0</td><td>0000</td><td>0</td><td>8</td><td>1000</td><td>8</td></tr><tr><td>1</td><td>0001</td><td>1</td><td>9</td><td>1001</td><td>9</td></tr><tr><td>2</td><td>0010</td><td>2</td><td>10</td><td>1010</td><td><b>A</b></td></tr><tr><td>3</td><td>0011</td><td>3</td><td>11</td><td>1011</td><td><b>B</b></td></tr><tr><td>4</td><td>0100</td><td>4</td><td>12</td><td>1100</td><td><b>C</b></td></tr><tr><td>5</td><td>0101</td><td>5</td><td>13</td><td>1101</td><td><b>D</b></td></tr><tr><td>6</td><td>0110</td><td>6</td><td>14</td><td>1110</td><td><b>E</b></td></tr><tr><td>7</td><td>0111</td><td>7</td><td>15</td><td>1111</td><td><b>F</b></td></tr></table></div><p>And 16 = <code>10000<sub>(2)</sub></code> = <code>10<sub>(16)</sub></code>.</p>`},
+{h:'Binary → hexadecimal',b:`<p>Separate into groups of <b>4 digits starting from the least significant bit</b> (the right), convert each group:</p><div class="calcrow">10011010<sub>(2)</sub> → 1001 | 1010
+            →  9   |  A   = <b>9A<sub>(16)</sub></b></div><p>If the leftmost group is short, pad it with zeros on the left.</p>`},
+{h:'Hexadecimal → binary',b:`<p>Convert each hex digit into <b>4 bits</b>:</p><div class="calcrow">A4<sub>(16)</sub> → A=1010 , 4=0100 → <b>10100100<sub>(2)</sub></b></div>`},
+{h:'Hexadecimal → decimal',b:`<p>Book method: hex → binary → decimal.</p><div class="calcrow">C6<sub>(16)</sub> → 1100 0110<sub>(2)</sub>
+= 128+64+4+2 = <b>198</b></div><p>Faster: left digit × 16 + right digit → 12×16 + 6 = 198 ✔</p>`}
+],
+keys:['Hex = 16 symbols: 0–9 then A(10) B(11) C(12) D(13) E(14) F(15).','Each hex digit = exactly <b>4 bits</b>.','Binary → hex: groups of 4 <b>from the right</b>.','Hex → binary: each digit → 4 bits.','Hex → decimal: via binary, or (left × 16) + right.'],
+terms:[['Hexadecimal','Representing numbers with 0–9 and A–F. (السادس عشر)'],['A','10 = 1010'],['B','11 = 1011'],['C','12 = 1100'],['D','13 = 1101'],['E','14 = 1110'],['F','15 = 1111']],
+tips:['4-bit weights: <code>8 4 2 1</code> → 1101 = 8+4+1 = 13 = D.','!Trap: grouping starts from the <b>right</b>. <code>111101</code> → <code>0011 1101</code> = 3D.','<code>FF</code> = 255 = largest byte. <code>10<sub>(16)</sub></code> = 16, not ten!','MCQ shortcut: match the last hex digit with the last 4 bits.'],
+examples:[
+{q:'Convert <code>111101<sub>(2)</sub></code> to hex.',a:`<div class="calcrow">0011 | 1101 → 3 | D = <b>3D<sub>(16)</sub></b></div>`},
+{q:'Convert <code>2F<sub>(16)</sub></code> to binary and decimal.',a:`<div class="calcrow">2=0010 , F=1111 → 00101111<sub>(2)</sub>
+= 32+8+4+2+1 = <b>47</b>  (or 2×16+15)</div>`},
+{q:'Convert decimal 200 to hex.',a:`<div class="calcrow">200 = 128+64+8 → 11001000<sub>(2)</sub>
+1100 | 1000 → <b>C8<sub>(16)</sub></b></div>`}],
+lab:'hex',
+practice:[
+{t:'fill',q:'Convert <code>10011010<sub>(2)</sub></code> to hexadecimal = ……',a:['9A']},
+{t:'fill',q:'Convert <code>A4<sub>(16)</sub></code> to binary = ……',a:['10100100']},
+{t:'mcq',q:'The hex digit D equals:',o:['11','12','13','14'],a:2},
+{t:'mcq',q:'<code>C6<sub>(16)</sub></code> in decimal:',o:['186','198','206','192'],a:1}],
+quiz:[
+{t:'mcq',q:'<code>1111<sub>(2)</sub></code> in hexadecimal:',o:['E','F','15','1F'],a:1},
+{t:'mcq',q:'<code>10011010<sub>(2)</sub></code> is equivalent in hexadecimal to:',o:['A9','91','9A','19'],a:2},
+{t:'mcq',q:'Converting <code>A4<sub>(16)</sub></code> to binary gives:',o:['10011010','11100011','11001001','10100100'],a:3},
+{t:'mcq',q:'<code>10<sub>(16)</sub></code> in decimal:',o:['10','16','2','8'],a:1},
+{t:'tf',q:'Each hexadecimal digit is represented by 4 bits.',a:true},
+{t:'tf',q:'Binary → hex: separate into groups of 4 starting from the left.',a:false,e:'Start from the least significant bit (right).'},
+{t:'tf',q:'<code>FF<sub>(16)</sub></code> = 255.',a:true},
+{t:'fill',q:'Convert <code>2F<sub>(16)</sub></code> to decimal = ……',a:['47'],m:2},
+{t:'fill',q:'Convert <code>11000110<sub>(2)</sub></code> to hexadecimal = ……',a:['C6'],m:2},
+{t:'match',q:'Match:',pairs:[['A','1010'],['C','1100'],['E','1110'],['B','1011']],m:4}]},
+
+{id:'6-4',unit:'u6',title:'Digital Representation of Characters',en:'التمثيل الرقمي للأحرف ASCII Unicode',
+sum:'Character codes, character code systems, ASCII and Unicode, encoding/decoding, character corruption, and fonts.',
+intro:'How does a computer store the letter A or the word Hello? Every character has a number! We learn to read the ASCII table and convert words into codes.',
+steps:[
+{h:'Character code & character code system',b:`<ul><li><b>Character code:</b> a unique numerical value assigned to each character or symbol.</li><li><b>Character code system:</b> a table of characters and their codes.</li></ul>`},
+{h:'ASCII and Unicode',b:`<ul><li><b>ASCII code:</b> only alphanumeric characters (A–Z, a–z, 0–9), symbols and control characters. <b>No other languages</b> (e.g. Arabic).</li><li><b>Unicode:</b> consolidates characters from around the world into a single standard; variations like <b>UTF-8</b> and <b>UTF-16</b>.</li></ul>`},
+{h:'Reading the ASCII table',b:`<p>Code = <b>most significant 4 bits (column)</b> + <b>least significant 4 bits (row)</b>.</p><div class="scroll"><table class="tbl mono"><tr><th>Range</th><th>Upper 4 bits</th><th>First char</th></tr><tr><td>0–9</td><td>3 = 0011</td><td>'0' = 30</td></tr><tr><td>A–O</td><td>4 = 0100</td><td>'A' = 41</td></tr><tr><td>P–Z</td><td>5 = 0101</td><td>'P' = 50</td></tr><tr><td>a–o</td><td>6 = 0110</td><td>'a' = 61</td></tr><tr><td>p–z</td><td>7 = 0111</td><td>'p' = 70</td></tr></table></div><p>Space SP = 20.</p>`},
+{h:'Book example: Hello',b:`<div class="scroll"><table class="tbl mono"><tr><th>Char</th><td>H</td><td>e</td><td>l</td><td>l</td><td>o</td></tr><tr><th>Binary</th><td>01001000</td><td>01100101</td><td>01101100</td><td>01101100</td><td>01101111</td></tr><tr><th>Hex</th><td>48</td><td>65</td><td>6C</td><td>6C</td><td>6F</td></tr></table></div>`},
+{h:'Encoding, decoding, corruption, fonts',b:`<ul><li><b>Encoding:</b> representing a string with character codes. The opposite is <b>decoding</b>.</li><li><b>Character corruption:</b> garbled text caused by <b>mismatched</b> encoding and decoding methods.</li><li><b>Font:</b> the <b>shape data</b> of characters (Serif, Sans-serif…).</li></ul><p>To display characters you need two elements: <b>character code + font</b>.</p>`}
+],
+keys:['Each character has a unique <b>character code</b>.','ASCII: English letters + digits + symbols + control characters only.','Unicode: all world languages (UTF-8, UTF-16).','ASCII code = upper 4 bits (column) + lower 4 bits (row).','Encoding: text → code. Decoding: code → text. Mismatch → <b>character corruption</b>.','Display = character code + font.'],
+terms:[['Character code','A unique numerical value assigned to each character. (رمز الحرف)'],['ASCII','Alphanumerics, symbols and control characters only.'],['Unicode','A standard that consolidates world characters into one code.'],['Encoding','Representing a string with character codes. (الترميز)'],['Decoding','The opposite of encoding. (فك الترميز)'],['Character corruption','Garbling due to mismatched encoding/decoding. (تلف الأحرف)'],['Font','Shape data of characters. (الخط)']],
+tips:['Remember 3 codes: <code>A=41</code>, <code>a=61</code>, <code>0=30</code>, then count. B=42 … I=49, J=4A.','Capital vs small differ by <code>20<sub>(16)</sub></code>.','Binary code? Convert each hex digit to 4 bits (4A = 0100 1010).','!Trap: ASCII does <b>not</b> support Arabic → Unicode.','!Trap: the font decides the <b>shape</b>, not the code.'],
+examples:[
+{q:'Write the ASCII codes (hex and binary) of <code>CAT</code>.',a:`<div class="calcrow">C → 43 → 0100 0011
+A → 41 → 0100 0001
+T → 54 → 0101 0100</div>`},
+{q:'Which character is <code>01001010</code>?',a:'0100 = 4, 1010 = A → 4A → <b>J</b>.'},
+{q:'An Arabic file opens as strange symbols like Ø§Ù„. Why?',a:'<b>Character corruption</b>: the file was encoded one way (e.g. UTF-8) and decoded another way.'}],
+lab:'ascii',
+practice:[
+{t:'mcq',q:'ASCII code of e in hex:',o:['45','65','6E','56'],a:1},
+{t:'tf',q:'ASCII code supports Arabic letters.',a:false},
+{t:'fill',q:'Representing a string with character codes is called ……',a:['encoding']},
+{t:'mcq',q:'To display characters on screen we need:',o:['Character code only','Font only','Character code and font','Unicode only'],a:2}],
+quiz:[
+{t:'mcq',q:'A standard that consolidates characters from around the world into a single code:',o:['ASCII','Unicode','Font','Binary'],a:1},
+{t:'mcq',q:'A phenomenon caused by mismatched encoding and decoding:',o:['Encoding','Decoding','Character corruption','Compression'],a:2},
+{t:'mcq',q:'Binary code of H:',o:['01001000','01101000','01000100','01001001'],a:0},
+{t:'mcq',q:'The shape data of characters corresponding to character codes:',o:['Character code','Font','Unicode','Pixel'],a:1},
+{t:'tf',q:'UTF-8 and UTF-16 are variations of Unicode.',a:true},
+{t:'tf',q:'Decoding is representing a string with character codes.',a:false,e:'That is encoding.'},
+{t:'tf',q:'The hex code of A is 41.',a:true},
+{t:'fill',q:'ASCII hex code of the letter l = ……',a:['6C'],m:2},
+{t:'fill',q:'A unique numerical value assigned to each character is a ……',a:['character code']},
+{t:'match',q:'Match each character with its hex code:',pairs:[['H','48'],['o','6F'],['e','65']],m:3}]},
+
+{id:'6-5',unit:'u6',title:'Numerical Calculations [1]',en:'العمليات الحسابية 1 جمع وطرح ثنائي',
+sum:'Binary addition and subtraction with carry and borrow.',
+intro:'Binary addition and subtraction work digit by digit like decimal, but we carry when the sum reaches 2. Let’s learn the 4 rules and apply them.',
+steps:[
+{h:'Binary addition rules',b:`<div class="calcrow">0 + 0 = 0
+0 + 1 = 1
+1 + 1 = 10   (write 0, carry 1)
+1 + 1 + 1 = 11   (write 1, carry 1)</div><p>A <b>carry</b> happens when the sum reaches <b>2</b>.</p>`},
+{h:'Book example: 0101 + 1001',b:`<div class="calcrow">carry:  0001
+        0101
+      + 1001
+      ──────
+        <b>1110</b><sub>(2)</sub></div><p>Check: 5 + 9 = 14 ✔. Always start from the <b>right</b>.</p>`},
+{h:'Binary subtraction rules',b:`<div class="calcrow">0 − 0 = 0
+1 − 0 = 1
+1 − 1 = 0
+10 − 1 = 1   (borrow)</div><p>When the minuend is insufficient, <b>borrow 2</b> from the next higher digit.</p>`},
+{h:'Book example: 1010 − 0110',b:`<div class="calcrow">  1010
+− 0110
+──────
+  <b>0100</b><sub>(2)</sub></div><p>Check: 10 − 6 = 4 ✔</p>`}
+],
+keys:['1 + 1 = 10 (write 0 carry 1). 1 + 1 + 1 = 11.','Carry when the sum reaches 2.','10 − 1 = 1 (borrow 2 from the higher digit).','Start from the right; check in decimal.'],
+terms:[['Carry','1 moved to the next higher digit when the sum reaches 2. (الحمل)'],['Borrow','Taking 2 from the next higher digit when the minuend is insufficient. (الاستلاف)'],['1+1','10₂'],['1+1+1','11₂'],['10−1','1₂']],
+tips:['Easiest check: convert both numbers to decimal, calculate, convert back.','!Trap: 1 + 1 = <b>10</b>, not 2 (no digit 2 in binary).','Column with three 1s (1+1+carry) → write 1, carry 1.','Adding two n-bit numbers may give n+1 bits.'],
+examples:[
+{q:'Calculate <code>1011 + 0110</code>.',a:`<div class="calcrow">carry: 1110
+       1011
+     + 0110
+     ───────
+      <b>10001</b><sub>(2)</sub></div>Check: 11 + 6 = 17 ✔`},
+{q:'Calculate <code>1101 − 0110</code>.',a:`<div class="calcrow">  1101
+− 0110
+──────
+  <b>0111</b><sub>(2)</sub></div>Check: 13 − 6 = 7 ✔`},
+{q:'Calculate <code>111 + 1</code>.',a:'<b>1000<sub>(2)</sub></b> (7 + 1 = 8).'}],
+lab:'binadd',
+practice:[
+{t:'fill',q:'<code>0101 + 1001</code> = ……',a:['1110']},
+{t:'fill',q:'<code>1010 − 0110</code> = ……',a:['0100','100']},
+{t:'mcq',q:'<code>1 + 1 + 1</code> in binary =',o:['3','10','11','111'],a:2},
+{t:'tf',q:'In binary addition, a carry occurs when the sum reaches 2.',a:true}],
+quiz:[
+{t:'mcq',q:'<code>1<sub>(2)</sub> + 1<sub>(2)</sub></code> =',o:['2','10<sub>(2)</sub>','11<sub>(2)</sub>','0'],a:1},
+{t:'mcq',q:'<code>10<sub>(2)</sub> − 1<sub>(2)</sub></code> =',o:['1<sub>(2)</sub>','0','11<sub>(2)</sub>','9'],a:0},
+{t:'mcq',q:'<code>0110 + 0011</code> =',o:['1001','1010','0111','1100'],a:0,e:'6 + 3 = 9'},
+{t:'mcq',q:'<code>1100 − 0101</code> =',o:['0110','0111','1001','0011'],a:1,e:'12 − 5 = 7'},
+{t:'tf',q:'In binary subtraction, when the minuend is insufficient, 2 is borrowed from the next higher digit.',a:true},
+{t:'tf',q:'<code>1 + 1 + 1 = 10<sub>(2)</sub></code>',a:false,e:'= 11₂'},
+{t:'tf',q:'<code>1111 + 1 = 10000<sub>(2)</sub></code>',a:true},
+{t:'fill',q:'<code>1011 + 0110</code> = ……',a:['10001'],m:2},
+{t:'fill',q:'<code>1101 − 0110</code> = ……',a:['0111','111'],m:2},
+{t:'match',q:'Match:',pairs:[['0 + 1','1'],['1 + 1','10'],['1 + 1 + 1','11']],m:3}]},
+
+{id:'6-6',unit:'u6',title:'Numerical Calculations [2]',en:'العمليات الحسابية 2 المكملات',
+sum:'Complements: 10’s complement and 2’s complement, and subtraction by adding complements.',
+intro:'A computer can’t really subtract! It turns subtraction into addition using complements (المكملات). We learn to find a complement and subtract in 3 steps.',
+steps:[
+{h:'What is a complement?',b:`<p><b>Complement:</b> the smallest number which, when added to a given number, <b>produces a carry</b> to the next higher digit. Used to represent <b>negative numbers</b> in computers.</p>`},
+{h:'10’s complement (decimal)',b:`<p>10’s complement = 10<sup>(number of digits)</sup> − number, or 9’s complement (subtract each digit from 9) + 1.</p><div class="calcrow">10's complement of 71  = 100 − 71 = <b>29</b>
+9's complement of 635  = 364
+10's complement of 635 = 364 + 1 = <b>365</b></div>`},
+{h:'2’s complement (binary)',b:`<p><b>Invert every bit</b> (0↔1) = 1’s complement, then <b>add 1</b> = 2’s complement.</p><div class="calcrow">0101 → invert → 1010 (1's)
+     → +1     → <b>1011</b> (2's)</div><p>Check: 0101 + 1011 = 10000 ✔</p>`},
+{h:'Subtraction using complements (3 steps)',b:`<ol><li>Find the <b>complement of the subtrahend</b>.</li><li><b>Add</b> it.</li><li><b>Ignore the leading digit</b> of the result.</li></ol><div class="calcrow">8 − 6:  10's(6) = 4 → 8 + 4 = 12 → <b>2</b>
+1000 − 0111:  2's(0111) = 1001
+1000 + 1001 = 10001 → ignore → <b>0001</b></div>`}
+],
+keys:['Complement: smallest number that produces a carry.','10’s complement = 9’s complement + 1.','2’s complement = invert all bits + 1.','Subtraction: complement of subtrahend → add → ignore leading digit.','Computers subtract by <b>adding</b> complements.'],
+terms:[['Complement','Smallest number that, when added, produces a carry to the next digit. (المكمل)'],['10’s complement','Complement in decimal.'],['2’s complement','Binary: invert, then add 1.'],['1’s complement','Invert each bit only.'],['10’s comp of 71','29'],['2’s comp of 0101','1011']],
+tips:['2’s complement shortcut: from the right, keep digits up to and including the first 1, invert the rest. <code>0110</code> → keep «10», invert «01» → <code>1010</code>.','!Trap: keep the same number of bits (4 → 4).','!Trap: don’t forget to ignore the extra leading digit.','Check: number + its 2’s complement = 1 followed by zeros.'],
+examples:[
+{q:'Find the 2’s complement of <code>0110</code>.',a:`<div class="calcrow">invert: 1001 → +1 → <b>1010</b></div>`},
+{q:'Calculate <code>1100 − 0011</code> using 2’s complement.',a:`<div class="calcrow">1) 2's(0011) = 1100 + 1 = 1101
+2) 1100 + 1101 = 11001
+3) ignore → <b>1001</b><sub>(2)</sub></div>Check: 12 − 3 = 9 ✔`},
+{q:'Calculate <code>93 − 25</code> using 10’s complement.',a:`<div class="calcrow">10's(25) = 75
+93 + 75 = 168 → ignore 1 → <b>68</b></div>`}],
+lab:'comp',
+practice:[
+{t:'fill',q:'The 10’s complement of 71 = ……',a:['29']},
+{t:'fill',q:'The 2’s complement of <code>0101</code> = ……',a:['1011']},
+{t:'mcq',q:'The last step in subtraction using complements:',o:['Find the complement','Add','Ignore the leading digit','Multiply by 2'],a:2},
+{t:'tf',q:'The 10’s complement of 635 is 365.',a:true}],
+quiz:[
+{t:'mcq',q:'The 2’s complement of <code>0111</code>:',o:['1000','1001','0110','1110'],a:1},
+{t:'mcq',q:'The 10’s complement of 6:',o:['3','4','5','6'],a:1},
+{t:'mcq',q:'<code>1000 − 0111</code> using complements =',o:['0001','0010','1111','10001'],a:0},
+{t:'mcq',q:'The 1’s complement of <code>0101</code>:',o:['1010','1011','0101','0110'],a:0},
+{t:'tf',q:'A computer performs subtraction by addition with complements.',a:true},
+{t:'tf',q:'To get the 2’s complement we only invert the bits.',a:false,e:'Invert then add 1.'},
+{t:'tf',q:'Complements are used to represent negative numbers in computers.',a:true},
+{t:'fill',q:'The 2’s complement of <code>0110</code> = ……',a:['1010'],m:2},
+{t:'fill',q:'<code>1100 − 0011</code> using 2’s complement = ……',a:['1001'],m:2},
+{t:'match',q:'Order the subtraction steps:',pairs:[['Step 1','Find the complement of the subtrahend'],['Step 2','Add'],['Step 3','Ignore the leading digit']],m:3}]},
+
+{id:'6-8',unit:'u6',title:'Digitization of Images',en:'رقمنة الصور pixel resolution gradation',
+sum:'Pixels, digitization steps (sampling, quantization, encoding), resolution and gradation, image size, raster vs vector, and colour.',
+intro:'An image on a computer is made of tiny squares called pixels. We learn how an image becomes numbers and calculate its size in bits and bytes.',
+steps:[
+{h:'Pixel',b:`<p><b>Pixel:</b> the smallest unit that composes an image. A digital image is an arrangement of pixels.</p>`},
+{h:'Digitization procedure',b:`<ol><li><b>Sampling:</b> divide the image into pixels and extract the representative brightness.<br>• <b>Resolution:</b> fineness of pixels when sampling; unit <b>dpi</b>, or vertical × horizontal pixels.</li><li><b>Quantization:</b> convert each pixel’s brightness into numerical values divided into levels.<br>• <b>Gradation:</b> the level value of colour intensity per pixel; set by the bits per pixel (8 bits → 256 levels, 0–255).</li><li><b>Encoding:</b> express the quantized values in binary.</li></ol>`},
+{h:'Image data size',b:`<div class="calcrow">Size (bits) = (vertical × horizontal pixels) × bits for colour</div><p>Higher <b>resolution and gradation</b> → smoother image, better quality → but <b>more data</b>.</p><div class="calcrow">640 × 480 × 24 = 7,372,800 bits
+÷ 8 = 921,600 B ÷ 1024 = <b>900 KB</b></div>`},
+{h:'Raster vs vector',b:`<div class="scroll"><table class="tbl"><tr><th></th><th>Raster format</th><th>Vector format</th></tr><tr><td>Made of</td><td>Arrangement of pixels</td><td>Coordinates of points + angles and thickness of lines</td></tr><tr><td>When enlarged</td><td>Jagged (<b>jaggies</b>)</td><td>Stays smooth</td></tr><tr><td>Software</td><td>Painting software</td><td>Drawing software</td></tr></table></div>`},
+{h:'Colour representation',b:`<ul><li><b>Three primary colours of light:</b> red, green, blue. Mixing → brighter → <b>white</b>. <b>Additive colour mixing</b>: TVs and displays.</li><li><b>Three primary colours of pigment:</b> cyan, magenta, yellow. Mixing → darker → <b>black</b>. <b>Subtractive colour mixing</b>: colour printers.</li><li><b>24-bit full colour:</b> R, G, B each 256 levels (8 bits) × 3 = <b>24 bits</b>.</li></ul>`}
+],
+keys:['Pixel = smallest unit of an image.','Digitization: <b>Sampling → Quantization → Encoding</b>.','Resolution → dpi. Gradation → 2<sup>n</sup> levels for n bits per pixel.','Size = width × height × colour bits (bits), then ÷ 8 for bytes.','Raster → jaggies, painting software. Vector → coordinates, drawing software.','RGB additive → white (screens). CMY subtractive → black (printers). 24-bit = 8 × 3.'],
+terms:[['Pixel','The smallest unit that composes an image. (البكسل)'],['Sampling','Dividing an image into pixels and extracting brightness. (أخذ العينات)'],['Resolution','Fineness of pixels when sampling; unit dpi. (الدقة)'],['Quantization','Converting brightness into values divided into levels. (التكميم)'],['Gradation','Level value representing colour intensity per pixel. (التدرج)'],['Jaggies','Jagged look of an enlarged raster image.'],['Additive colour mixing','Mixing RGB light, used in displays.'],['Subtractive colour mixing','Mixing CMY pigments, used in printers.']],
+tips:['Order: <b>S-Q-E</b> = Sampling → Quantization → Encoding.','!Trap: divide by <b>8</b> to get bytes before dividing by 1024.','Colours = 2<sup>bits</sup>: 1 bit → black/white, 8 bits → 256, 24 bits → 16,777,216.','!Trap: screens = <b>additive</b> (RGB), printers = <b>subtractive</b> (CMY).','A logo to print on a huge banner → use <b>vector</b>.'],
+examples:[
+{q:'A 100 × 100 image, 8 bits per pixel. Size in bytes?',a:`<div class="calcrow">100 × 100 × 8 = 80,000 bits
+÷ 8 = <b>10,000 B</b></div>`},
+{q:'A 1024 × 768 image in 24-bit colour. Size in KB?',a:`<div class="calcrow">1024 × 768 × 24 = 18,874,368 bits
+÷ 8 = 2,359,296 B
+÷ 1024 = <b>2304 KB</b> (2.25 MB)</div>`},
+{q:'How many gradation levels with 4 bits per pixel?',a:'2<sup>4</sup> = <b>16</b> levels (0–15).'}],
+lab:'img',
+practice:[
+{t:'mcq',q:'The unit of resolution:',o:['bit','dpi','Hz','Byte'],a:1},
+{t:'fill',q:'A 10 × 10 image with 8 bits per pixel has a size of …… bytes.',a:['100']},
+{t:'tf',q:'Mixing the primary colours of light brings the colour closer to black.',a:false,e:'Closer to white.'},
+{t:'mcq',q:'The image that looks jagged when enlarged:',o:['Vector','Raster','SVG','Font'],a:1}],
+quiz:[
+{t:'mcq',q:'The smallest unit that composes an image:',o:['Bit','Pixel','dpi','Byte'],a:1},
+{t:'mcq',q:'The step that converts each pixel’s brightness into values divided into levels:',o:['Sampling','Quantization','Encoding','Compression'],a:1},
+{t:'mcq',q:'Subtractive colour mixing is used in:',o:['Televisions','Computer displays','Colour printers','Phones'],a:2},
+{t:'mcq',q:'A 200 × 100 image at 8 bits per pixel has a size of:',o:['20,000 B','160,000 B','2,000 B','20 KB'],a:0,e:'200×100×8 = 160,000 bits ÷ 8 = 20,000 B'},
+{t:'mcq',q:'Number of bits in full colour:',o:['8','16','24','256'],a:2},
+{t:'tf',q:'The higher the resolution and gradation, the better the quality and the larger the data.',a:true},
+{t:'tf',q:'Vector images are drawn using painting software.',a:false,e:'Drawing software.'},
+{t:'tf',q:'At 8 bits per pixel, 256 levels from 0 to 255 can be represented.',a:true},
+{t:'fill',q:'The jagged appearance of an enlarged raster image is called ……',a:['jaggies']},
+{t:'fill',q:'A 640 × 480 image in 24-bit colour has a size of …… KB.',a:['900'],m:2},
+{t:'match',q:'Order the digitization steps:',pairs:[['Sampling','Step 1'],['Quantization','Step 2'],['Encoding','Step 3']],m:3}]},
+
+{id:'6-10',unit:'u6',title:'Information Design',en:'تصميم المعلومات UI UX LATCH',
+sum:'Information design methods (abstraction, visualization, structuring), CUI and GUI, UX, universal design, and the LATCH method.',
+intro:'How do we present information so anyone understands it quickly? That’s information design (تصميم المعلومات). We cover its tools, UI principles and the LATCH method.',
+steps:[
+{h:'Information design',b:`<p><b>Information design:</b> organising and creatively expressing information according to its purpose, so the intended message is correctly conveyed to the target audience.</p>`},
+{h:'Information design methods',b:`<ol><li><b>Abstraction:</b> conveying the intended information simply from a large amount of data.<ul><li><b>Pictogram:</b> a pictorial symbol that conveys info without words, e.g. signs at stations and airports.</li><li><b>Icon:</b> a picture representing a program on a computer or smartphone.</li></ul></li><li><b>Visualization:</b> visually representing information: tables, graphs.</li><li><b>Structuring:</b> arranging information by relationships, levels, stages, order: hierarchical web menus, store floor maps.</li></ol>`},
+{h:'User interface (UI)',b:`<p>A system for transferring information between humans and devices (voice input, touch panel, keyboard).</p><ul><li><b>CUI:</b> operate the device by typing <b>commands</b>.</li><li><b>GUI:</b> intuitive commands using <b>icons and buttons</b>.</li></ul>`},
+{h:'Ease-of-use concepts',b:`<ul><li><b>UX (User experience):</b> the experience or emotional impact from using a product.</li><li><b>Affordance:</b> actions that can be performed on an object.</li><li><b>Signifier:</b> cues that prompt users to take action.</li><li><b>Usability:</b> how easy and understandable something is.</li><li><b>Accessibility:</b> ease of access for a wide range of people.</li><li><b>Universal design:</b> usable by all, regardless of age, language, nationality or physical ability.</li></ul>`},
+{h:'The LATCH method',b:`<div class="scroll"><table class="tbl"><tr><th>Letter</th><th>Classify by</th><th>Example</th></tr><tr><td><b>L</b>ocation</td><td>Physical location</td><td>Mall floor map</td></tr><tr><td><b>A</b>lphabet</td><td>Alphabetical order</td><td>Dictionary, phone book</td></tr><tr><td><b>T</b>ime</td><td>Sequence in time</td><td>Train timetable, history timeline</td></tr><tr><td><b>C</b>ategory</td><td>Differences between things</td><td>Supermarket sections</td></tr><tr><td><b>H</b>ierarchy</td><td>Size, level, quantity</td><td>Ranking students by score, prices</td></tr></table></div>`}
+],
+keys:['Methods: <b>Abstraction</b> (pictogram/icon) – <b>Visualization</b> (tables/graphs) – <b>Structuring</b> (menus/maps).','CUI = typed commands. GUI = icons and buttons.','UX = experience. Affordance = what can be done. Signifier = a cue to act.','Accessibility = wide access. Universal design = for everyone.','LATCH: Location – Alphabet – Time – Category – Hierarchy.'],
+terms:[['Information design','Organising and expressing information creatively so the message is conveyed correctly. (تصميم المعلومات)'],['Pictogram','A pictorial symbol conveying info without words. (رسم تصويري)'],['Icon','An image representing a program on a computer or phone. (أيقونة)'],['CUI','Operate a device by entering commands via keyboard.'],['GUI','An interface using icons and buttons.'],['UX','The experience or emotional impact of using a product.'],['Affordance','Actions that can be performed on an object.'],['Signifier','Cues that prompt users to take action.'],['Universal design','Design usable by all people without difficulty. (التصميم الشامل)']],
+tips:['LATCH = a door <b>latch</b> (مزلاج) → L A T C H.','!Trap: Hierarchy = by <b>size/level/quantity</b>; by type is <b>Category</b>.','!Trap: the toilet sign at the airport = <b>pictogram</b>; the WhatsApp picture on your phone = <b>icon</b>.','The word «Push» on a door = <b>signifier</b>. The fact that the door can be pushed = <b>affordance</b>.','Command Prompt = CUI. Windows desktop = GUI.'],
+examples:[
+{q:'Ranking students by total score. Which LATCH category?',a:'<b>Hierarchy</b>.'},
+{q:'A website menu: «Products → Phones → Samsung». Which method?',a:'<b>Structuring</b> (hierarchical menu).'},
+{q:'Ramps for wheelchairs and Braille buttons in a lift are examples of:',a:'<b>Universal design</b> / accessibility.'}],
+lab:'sort',sort:{title:'Classify with LATCH',cats:['Location','Alphabet','Time','Category','Hierarchy'],items:[['Mall floor map',0],['Dictionary',1],['Train timetable',2],['Supermarket sections (vegetables, dairy…)',3],['Top students ranked by score',4],['Class list in alphabetical order',1],['Timeline of historical events',2],['Products from most to least expensive',4]]},
+practice:[
+{t:'mcq',q:'A pictorial symbol used at stations to convey information without words:',o:['Icon','Pictogram','GUI','Font'],a:1},
+{t:'fill',q:'An interface where the device is operated by entering commands via a keyboard: ……',a:['CUI']},
+{t:'tf',q:'Organising by alphabetical order is «Alphabet» in LATCH.',a:true},
+{t:'mcq',q:'Tables and graphs are examples of:',o:['Abstraction','Visualization','Structuring','Universal design'],a:1}],
+quiz:[
+{t:'mcq',q:'Conveying the intended information simply from within a large amount of data:',o:['Abstraction','Visualization','Structuring','Encoding'],a:0},
+{t:'mcq',q:'Cues that prompt users to take action:',o:['Affordance','Signifier','Usability','UX'],a:1},
+{t:'mcq',q:'An interface that lets users issue intuitive commands with icons and buttons:',o:['CUI','GUI','UX','LATCH'],a:1},
+{t:'mcq',q:'Design that all people can use regardless of age, language or ability:',o:['Usability','Universal design','Signifier','Visualization'],a:1},
+{t:'tf',q:'Hierarchical web menus and store floor maps are examples of structuring.',a:true},
+{t:'tf',q:'UX is only a measure of ease of use.',a:false,e:'UX is the experience/emotional impact; the measure is usability.'},
+{t:'tf',q:'In LATCH, Hierarchy classifies by quantitative changes such as size and level.',a:true},
+{t:'fill',q:'The ease of access to information and services for a wide range of people is ……',a:['accessibility']},
+{t:'fill',q:'Classification by alphabetical order in LATCH is ……',a:['alphabet']},
+{t:'match',q:'Match:',pairs:[['Location','Physical location'],['Time','Sequence of events'],['Category','Differences between things'],['Hierarchy','Size and level']],m:4}]},
+
+// ===== Chapter 7 (EN) =====
+{id:'7-1',unit:'u7',title:'Computer Configuration',en:'بنية الكمبيوتر five components CPU',
+sum:'Hardware and peripherals, the five major components and their roles, and the USB, HDMI and Ethernet interfaces.',
+intro:'Inside, a computer is 5 units working together. We learn what each unit does and how data and control flow between them.',
+steps:[
+{h:'Hardware and peripheral devices',b:`<ul><li><b>Hardware (العتاد):</b> the main computer unit and peripheral devices.</li><li><b>Peripheral devices:</b> devices used by connecting them to a computer: keyboard, mouse, display, printer.</li></ul>`},
+{h:'The five major components',b:`<p><b>Control unit</b> – <b>arithmetic unit</b> – <b>memory unit</b> – <b>input unit</b> – <b>output unit</b>.</p><p>Control unit + arithmetic unit = <b>CPU (central processing unit)</b>.</p>`},
+{h:'Role of each component',b:`<div class="scroll"><table class="tbl"><tr><th>Component</th><th>Role</th><th>Example</th></tr><tr><td>Control unit</td><td>Executes <b>instructions</b> and issues <b>commands</b> to each function</td><td>CPU</td></tr><tr><td>Arithmetic unit</td><td>Performs <b>calculations</b></td><td>CPU</td></tr><tr><td>Main memory</td><td><b>Temporarily</b> stores programs and data</td><td>RAM</td></tr><tr><td>Secondary memory (storage)</td><td><b>Long-term</b> storage</td><td>Hard disk, SSD, USB memory</td></tr><tr><td>Input device</td><td>Inputs information from outside</td><td>Keyboard, mouse, scanner</td></tr><tr><td>Output device</td><td>Outputs information outside</td><td>Display, printer</td></tr></table></div>`},
+{h:'Relationship between components',b:`<ul><li><b>Flow of data:</b> input → main memory ⇄ arithmetic unit; main memory ⇄ secondary memory; main memory → output.</li><li><b>Flow of control:</b> from the <b>control unit</b> to all other units (it’s the «manager»).</li></ul>`},
+{h:'Interfaces',b:`<p><b>Interface:</b> mediates the exchange of information between the computer and peripherals.</p><ul><li><b>USB:</b> the most widely used interface for peripherals (printers, keyboards, external drives).</li><li><b>HDMI:</b> video, audio and data through a <b>single cable</b> (digital TVs, audio equipment).</li><li><b>Ethernet:</b> for <b>wired LANs</b> at home and the office (hubs, routers).</li></ul>`}
+],
+keys:['Five components: control – arithmetic – memory – input – output.','CPU = control unit + arithmetic unit.','Main memory (RAM) = <b>temporary</b>. Secondary (HDD/SSD/USB) = <b>long-term</b>.','The control unit sends the «flow of control» to all units.','USB = most used for peripherals. HDMI = audio + video in one cable. Ethernet = wired LAN.'],
+terms:[['Hardware','Devices such as the main unit and peripherals. (العتاد)'],['Peripheral devices','Devices connected to a computer, e.g. keyboard, printer. (الأجهزة الطرفية)'],['CPU','Control unit and arithmetic unit together.'],['Main memory','Temporarily stores programs and data (RAM).'],['Secondary memory','Long-term storage: hard disk, SSD, USB.'],['Interface','Mediates information exchange between computer and peripherals. (الواجهة)'],['HDMI','Transmits video, audio and data through a single cable.'],['Ethernet','Standard for wired LANs.']],
+tips:['Think «<b>manager and accountant</b>»: control unit = manager giving commands, arithmetic unit = accountant calculating; both inside the CPU.','!Trap: RAM is temporary (erased when switched off); hard disk/SSD are permanent.','!Trap: scanner = <b>input</b>, printer = <b>output</b>; touch screen = both.','«One cable for sound and picture» → <b>HDMI</b>. «Wired network» → <b>Ethernet</b>.'],
+examples:[
+{q:'Classify: keyboard – printer – SSD – RAM – scanner – display.',a:'Keyboard: input · Printer: output · SSD: secondary memory · RAM: main memory · Scanner: input · Display: output.'},
+{q:'Which two units form the CPU, and what does each do?',a:'<b>Control unit</b>: executes instructions and issues commands. <b>Arithmetic unit</b>: performs calculations.'},
+{q:'You want to watch a film from your laptop on a TV with sound. What do you use?',a:'An <b>HDMI</b> cable.'}],
+lab:'sort',sort:{title:'Classify the component',cats:['Input device','Output device','Main memory','Secondary memory','CPU'],items:[['Keyboard',0],['Printer',1],['RAM',2],['SSD',3],['Mouse',0],['Display',1],['USB memory',3],['Arithmetic unit',4],['Scanner',0],['Hard disk',3],['Control unit',4]]},
+practice:[
+{t:'mcq',q:'The unit that temporarily stores programs and data:',o:['Secondary memory','Main memory','Input unit','Output unit'],a:1},
+{t:'fill',q:'The control unit and arithmetic unit together are called the ……',a:['cpu','central processing unit']},
+{t:'tf',q:'HDMI is a standard used in wired LANs.',a:false,e:'That is Ethernet.'},
+{t:'match',q:'Match:',pairs:[['Scanner','Input'],['Printer','Output'],['SSD','Long-term storage']],m:3}],
+quiz:[
+{t:'mcq',q:'The unit that executes instructions and issues commands to each function:',o:['Arithmetic unit','Control unit','Main memory','Input unit'],a:1},
+{t:'mcq',q:'Which is secondary memory?',o:['RAM','CPU','SSD','Display'],a:2},
+{t:'mcq',q:'The most widely used interface for peripherals:',o:['USB','HDMI','Ethernet','VGA'],a:0},
+{t:'mcq',q:'A standard transmitting video and audio through one cable:',o:['USB','HDMI','Ethernet','LAN'],a:1},
+{t:'tf',q:'Main memory is used for long-term storage.',a:false},
+{t:'tf',q:'Peripheral devices are used by connecting them to a computer.',a:true},
+{t:'tf',q:'The flow of control goes from the control unit to the other units.',a:true},
+{t:'fill',q:'A component that mediates the exchange of information between the computer and peripherals is an ……',a:['interface']},
+{t:'fill',q:'A communication standard used in wired LANs at home and the office: ……',a:['ethernet']},
+{t:'match',q:'Match:',pairs:[['Arithmetic unit','Performs calculations'],['Main memory','Temporary storage'],['Output device','Outputs information'],['Input device','Inputs information']],m:4}]},
+
+{id:'7-2',unit:'u7',title:'Computer Software',en:'برامج الكمبيوتر OS driver',
+sum:'Hardware vs software, system software and the OS, application software, and device drivers.',
+intro:'Hardware is useless without software. We compare system and application software and learn the role of the OS and the driver.',
+steps:[
+{h:'Hardware and software',b:`<ul><li><b>Hardware:</b> CPU, memory, storage…</li><li><b>Software (البرمجيات):</b> programs and data that operate on hardware.</li></ul>`},
+{h:'System software and the OS',b:`<p><b>System software:</b> software necessary for operating the hardware.</p><p><b>Operating system (OS):</b> system software responsible for the basic functions of a computer, with management functions:</p><ul><li><b>Task</b> management</li><li><b>Memory</b> management</li><li><b>File</b> management</li></ul><p>Examples: Windows, macOS, Android OS.</p>`},
+{h:'Application software',b:`<p>Software that operates <b>on top of</b> system software. Examples: word processing, spreadsheet software, browsers, games.</p><div class="calcrow">User
+   ↓
+Application software
+   ↓
+Operating system (system software)
+   ↓
+Hardware</div>`},
+{h:'Device driver',b:`<p><b>Device driver:</b> a program that controls communication between a <b>connected device</b> and software on a computer. Also simply called a «driver».</p><p>Example: a new printer doesn’t work → you probably need to install its driver.</p>`}
+],
+keys:['Software = programs + data operating on hardware.','System software → operates hardware; includes the <b>OS</b>.','OS functions: <b>task</b>, <b>memory</b> and <b>file</b> management.','Application software runs <b>on top of</b> the OS (Word, Excel).','Driver = the link between a connected device and software.'],
+terms:[['Software','Programs and data that operate on hardware. (البرمجيات)'],['System software','Software necessary for operating the hardware. (برمجيات النظام)'],['Operating system','System software for basic functions: task, memory, file management. (نظام التشغيل)'],['Application software','Software operating on top of system software. (البرامج التطبيقية)'],['Device driver','Controls communication between a connected device and software.']],
+tips:['!Trap: Windows and Android = <b>OS</b> (system software); Word and Photoshop = <b>applications</b>.','Driver → think of a «driver» who connects the device and the programs.','«What controls communication between hardware and software?» → <b>device driver</b>.'],
+examples:[
+{q:'Classify: Windows – Excel – Android – printer driver – Word.',a:'Windows, Android: OS · Excel, Word: application software · printer driver: device driver.'},
+{q:'State three functions of the OS.',a:'Task management, memory management, file management.'}],
+lab:'sort',sort:{title:'Classify the software',cats:['Operating system','Application software','Device driver','Hardware'],items:[['Windows',0],['Microsoft Word',1],['macOS',0],['Spreadsheet software',1],['Printer driver',2],['CPU',3],['Android',0],['RAM',3],['Web browser',1]]},
+practice:[
+{t:'mcq',q:'Which is an operating system?',o:['Word','Excel','Android','Photoshop'],a:2},
+{t:'fill',q:'A program that controls communication between a connected device and software is a ……',a:['driver','device driver']},
+{t:'tf',q:'Application software operates on top of system software.',a:true}],
+quiz:[
+{t:'mcq',q:'Programs and data that operate on hardware:',o:['Hardware','Software','Peripheral','Interface'],a:1},
+{t:'mcq',q:'One function of the OS:',o:['Printing photos','Memory management','Designing tables','Editing text'],a:1},
+{t:'mcq',q:'Word processing and spreadsheet software are:',o:['System software','Operating systems','Application software','Drivers'],a:2},
+{t:'mcq',q:'What controls communication between hardware and software?',o:['Input unit','The user','Device driver','Display'],a:2},
+{t:'tf',q:'The operating system is application software.',a:false,e:'It is system software.'},
+{t:'tf',q:'macOS and Windows are examples of operating systems.',a:true},
+{t:'tf',q:'System software is necessary for operating the hardware.',a:true},
+{t:'fill',q:'The type of system software responsible for the basic functions of a computer: ……',a:['operating system','os']},
+{t:'match',q:'Match:',pairs:[['Windows','Operating system'],['Excel','Application software'],['Driver','Controls device–software communication']],m:3}]},
+
+{id:'7-3',unit:'u7',title:'Logic Circuits',en:'الدوائر المنطقية AND OR NOT half adder',
+sum:'Logical operations, truth tables, AND/OR/NOT gates, half adder and full adder circuits.',
+intro:'Inside the CPU are millions of logic gates working with 0 and 1. We learn the basic gates and truth tables and build a half adder!',
+steps:[
+{h:'Logical operations and logic circuits',b:`<ul><li><b>Logical operations:</b> operations using 0 and 1; computers treat <b>1 as true</b> and <b>0 as false</b>.</li><li><b>Logic circuit:</b> a circuit designed to perform logical operations.</li><li><b>Truth table (جدول الصواب):</b> shows <b>all</b> possible input combinations and outputs.</li></ul>`},
+{h:'AND gate (logical conjunction)',b:`<p>Outputs <b>1 only when all inputs are 1</b> (like multiplication).</p><div class="scroll"><table class="tbl mono" style="max-width:260px;margin:auto"><tr><th>A</th><th>B</th><th>X</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td><b>1</b></td></tr></table></div>`},
+{h:'OR gate (logical disjunction)',b:`<p>Outputs <b>1 if at least one input is 1</b>.</p><div class="scroll"><table class="tbl mono" style="max-width:260px;margin:auto"><tr><th>A</th><th>B</th><th>X</th></tr><tr><td>0</td><td>0</td><td><b>0</b></td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div>`},
+{h:'NOT circuit (inverter)',b:`<p>One input; outputs the <b>opposite</b>.</p><div class="scroll"><table class="tbl mono" style="max-width:200px;margin:auto"><tr><th>A</th><th>X</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table></div>`},
+{h:'Half adder and full adder',b:`<p><b>Half adder circuit:</b> adds two single-digit numbers; composed of AND, OR and NOT gates. Outputs: <b>C (carry)</b> and <b>S (sum)</b>.</p><div class="scroll"><table class="tbl mono" style="max-width:300px;margin:auto"><tr><th>A</th><th>B</th><th>C</th><th>S</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></div><p>C = A AND B; 1 + 1 = 10 (C=1, S=0).</p><p><b>Full adder circuit:</b> considers the <b>carry from the lower bit</b> and the carry to the higher bit (3 inputs: A, B, Cin).</p>`}
+],
+keys:['1 = true, 0 = false.','AND: 1 only if all are 1. OR: 0 only if all are 0. NOT: opposite.','Truth table rows = 2<sup>inputs</sup> (2 inputs → 4 rows).','Half adder: C = A AND B; S = 1 when exactly one input is 1.','Full adder adds the carry from the lower bit (A + B + Cin).'],
+terms:[['Logical operations','Operations with 0 and 1; 1 is true, 0 is false.'],['Truth table','Shows all possible input combinations and outputs. (جدول الصواب)'],['AND','Outputs 1 only when all inputs are 1.'],['OR','Outputs 1 if at least one input is 1.'],['NOT','Outputs the opposite of the input.'],['Half adder','Adds single-digit numbers; outputs C and S. (نصف الجامع)'],['Full adder','Considers carry from the lower bit and to the higher bit. (الجامع الكامل)']],
+tips:['AND = «both needed» → like ×. OR = «one is enough».','!Trap: OR with A=1 and B=1 gives <b>1</b>, not 10 or 2.','Full adder with A=1, B=1, Cin=1 → 1+1+1 = 11 → <b>Carry = 1, Sum = 1</b> (a common exam question).','!Trap: NOT has only <b>one input</b>.','Truth-table rows = 2<sup>number of inputs</sup>.'],
+examples:[
+{q:'OR output when A = 0, B = 1?',a:'<b>1</b>.'},
+{q:'NOT(A AND B) when A=1, B=1?',a:'A AND B = 1 → NOT(1) = <b>0</b>.'},
+{q:'Full adder: A=1, B=1, Cin=1. Carry and Sum?',a:'1+1+1 = 3 = 11₂ → <b>Carry = 1, Sum = 1</b>.'}],
+lab:'gates',
+practice:[
+{t:'mcq',q:'A gate that outputs 1 only when all inputs are 1:',o:['OR','AND','NOT','XOR'],a:1},
+{t:'fill',q:'NOT(0) = ……',a:['1']},
+{t:'tf',q:'An OR gate outputs 0 when A=1 and B=1.',a:false},
+{t:'mcq',q:'In a half adder with A=1 and B=1:',o:['C=0, S=1','C=1, S=0','C=1, S=1','C=0, S=0'],a:1}],
+quiz:[
+{t:'mcq',q:'OR gate output if A = 0, B = 1:',o:['0','1','10','11'],a:1},
+{t:'mcq',q:'A table that shows all possible input and output combinations of a logic circuit:',o:['ASCII table','Truth table','Conversion table','Carry table'],a:1},
+{t:'mcq',q:'AND output if A=1, B=0:',o:['0','1','10','undefined'],a:0},
+{t:'mcq',q:'The circuit that considers the carry from the lower bit:',o:['Half adder','Full adder','NOT gate','OR gate'],a:1},
+{t:'mcq',q:'Full adder with A=1, B=1, Cin=1 gives:',o:['Carry=1, Sum=0','Carry=0, Sum=1','Carry=1, Sum=1','Carry=0, Sum=0'],a:2},
+{t:'tf',q:'In computers, 1 is processed as true and 0 as false.',a:true},
+{t:'tf',q:'A half adder is composed of AND, OR and NOT gates.',a:true},
+{t:'tf',q:'A NOT gate has two inputs.',a:false},
+{t:'fill',q:'A circuit representing the addition of single-digit numbers is the ……',a:['half adder','half adder circuit'],bank:['Half adder','Full adder','OR gate']},
+{t:'fill',q:'NOT(1 AND 1) = ……',a:['0'],m:2},
+{t:'match',q:'Match:',pairs:[['AND','1 only if all inputs are 1'],['OR','1 if at least one input is 1'],['NOT','Opposite of the input']],m:3}]},
+
+];
+</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), app=$('#app');
+const LET=T.letters;
+const store={get(k,d){try{const v=localStorage.getItem('ict_'+T.lang+'_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ict_'+T.lang+'_'+k,JSON.stringify(v))}catch(e){}}};
+// theme
+const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th;
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n)};
+$('#brand').textContent=T.brand;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s).toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\s\-_'’"()\.،,:]+/g,'').replace(/^ال/,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function progress(){return store.get('prog',{})}
+function setProg(id,patch){const p=progress();p[id]=Object.assign(p[id]||{},patch);store.set('prog',p)}
+
+/* ---------- HOME ---------- */
+function home(){
+  $('#backBtn').classList.add('hidden'); $('#fab').classList.add('hidden');
+  document.title=T.title;
+  const p=progress(); const done=LESSONS.filter(l=>p[l.id]&&p[l.id].best!=null).length;
+  const totalQ=LESSONS.reduce((s,l)=>s+l.quiz.length+l.practice.length,0);
+  const bits=Array.from({length:30},()=>Array.from({length:160},()=>Math.random()<.5?'0':'1').join('')).join('\n');
+  let h=`<div class="hero"><div class="bits">${bits}</div><div class="wrap" style="position:relative">
+  <h1>${T.heroTitle}</h1><p>${T.heroSub}</p>
+  <div class="stats"><div class="stat"><strong>${LESSONS.length}</strong>${T.sLessons}</div><div class="stat"><strong>${UNITS.length}</strong>${T.sUnits}</div><div class="stat"><strong>${totalQ}+</strong>${T.sQuestions}</div><div class="stat"><strong>${done}/${LESSONS.length}</strong>${T.sDone}</div></div>
+  <div class="pbar"><i style="width:${Math.round(done/LESSONS.length*100)}%"></i></div></div></div>
+  <div class="wrap"><div class="search"><input id="q" type="search" placeholder="${T.search}" aria-label="${T.search}"></div><p class="muted" style="margin:0">${T.howto}</p><div id="list"></div></div>
+  <footer>${T.footer}</footer>`;
+  app.innerHTML=h;
+  const draw=(f='')=>{
+    const nf=norm(f); let out='';
+    UNITS.forEach(u=>{
+      const ls=LESSONS.filter(l=>l.unit===u.id&&(!nf||norm(l.title+l.sum+l.id+(l.en||'')).includes(nf)));
+      if(!ls.length) return;
+      out+=`<div class="unit"><h2><span class="tag">${u.tag}</span>${u.name}</h2><div class="grid">`+ls.map(l=>{
+        const pr=p[l.id]; let b='';
+        if(pr&&pr.best!=null) b=`<span class="badge done">${pr.best}%</span>`; else if(pr&&pr.seen) b=`<span class="badge seen">${T.seen}</span>`;
+        return `<a class="lcard" href="#/l/${l.id}" style="text-decoration:none">${b}<span class="num">${l.id}</span><h3>${l.title}</h3><p>${l.sum}</p></a>`}).join('')+`</div></div>`;
+    });
+    $('#list').innerHTML=out||`<p class="muted">${T.noRes}</p>`;
+  };
+  draw(); $('#q').oninput=e=>draw(e.target.value);
+  window.scrollTo(0,store.get('homeY',0));
+}
+
+/* ---------- QUESTIONS ---------- */
+function qHTML(q,i,pref){
+  const id=pref+i; let body='';
+  const kind=T.kinds[q.t]||'';
+  if(q.t==='mcq'){ body=`<div class="opts">`+q.o.map((o,k)=>`<button class="opt" data-k="${k}"><span class="l">${LET[k]}</span><span>${o}</span></button>`).join('')+`</div>`; }
+  else if(q.t==='tf'){ body=`<div class="tf"><button class="opt" data-k="1">✓ ${T.true}</button><button class="opt" data-k="0">✗ ${T.false}</button></div>`; }
+  else if(q.t==='fill'){ body=`<div class="fillin"><input type="text" autocomplete="off" placeholder="${T.typeAns}" aria-label="${T.typeAns}">${q.bank?`<div class="chips" style="width:100%">${q.bank.map(w=>`<span class="chip">${w}</span>`).join('')}</div>`:''}</div>`; }
+  else if(q.t==='match'){ const rights=shuffle(q.pairs.map(p=>p[1])); body=q.pairs.map((p,k)=>`<div class="mrow"><div>${LET[k]}) ${p[0]}</div><select data-k="${k}"><option value="">${T.choose}</option>${rights.map(r=>`<option>${esc(r)}</option>`).join('')}</select></div>`).join(''); }
+  return `<div class="qq" id="${id}" data-i="${i}"><div class="qt"><span class="qn">${i+1}</span><div><span class="kind">${kind}${q.m>1?` · ${q.m} ${T.marks}`:''}</span>${q.q}</div></div>${body}<div class="fbw"></div></div>`;
+}
+function bindSelect(el,q){
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ if(el.dataset.locked) return; el.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); el.dataset.ans=b.dataset.k; });
+}
+function grade(el,q){ // returns [score,max]
+  const max=q.m||1; let sc=0; el.dataset.locked=1;
+  if(q.t==='mcq'||q.t==='tf'){
+    const a=el.dataset.ans; const right=q.t==='mcq'?String(q.a):(q.a?'1':'0');
+    el.querySelectorAll('.opt').forEach(b=>{b.disabled=true; if(b.dataset.k===right) b.classList.add('ok'); else if(b.dataset.k===a) b.classList.add('no');});
+    if(a===right) sc=max;
+  } else if(q.t==='fill'){
+    const inp=el.querySelector('input'); inp.disabled=true;
+    const ok=q.a.some(x=>norm(x)===norm(inp.value)); inp.classList.add(ok?'ok':'no'); if(ok) sc=max;
+  } else if(q.t==='match'){
+    let c=0; el.querySelectorAll('select').forEach(s=>{s.disabled=true; const k=+s.dataset.k; const ok=s.value===q.pairs[k][1]; s.classList.add(ok?'ok':'no'); if(ok)c++;});
+    sc=Math.round(c/q.pairs.length*max*2)/2;
+  }
+  return [sc,max];
+}
+function rightText(q){
+  if(q.t==='mcq') return LET[q.a]+') '+q.o[q.a];
+  if(q.t==='tf') return q.a?('✓ '+T.true):('✗ '+T.false);
+  if(q.t==='fill') return q.a[0];
+  if(q.t==='match') return q.pairs.map((p,k)=>LET[k]+' ← '+p[1]).join(' &nbsp;|&nbsp; ');
+}
+function feedback(el,q,sc,max){
+  const ok=sc===max;
+  el.querySelector('.fbw').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?T.correct:(sc>0?T.partial:T.wrong)}</b> ${ok?'':`${T.rightIs}: <b>${rightText(q)}</b>`}${q.e?`<span class="ex2">💡 ${q.e}</span>`:''}</div>`;
+}
+
+/* ---------- LESSON ---------- */
+function lesson(id){
+  const L=LESSONS.find(l=>l.id===id); if(!L){location.hash='#/';return}
+  const idx=LESSONS.indexOf(L), unit=UNITS.find(u=>u.id===L.unit);
+  setProg(id,{seen:1});
+  document.title=L.id+' '+L.title+' | '+T.brandShort;
+  const bb=$('#backBtn'); bb.classList.remove('hidden'); bb.textContent=T.back; bb.onclick=()=>{location.hash='#/'};
+  const fab=$('#fab'); fab.classList.remove('hidden'); fab.textContent=T.backList; fab.onclick=()=>{location.hash='#/'};
+  const sec=[['steps','🪜',T.secSteps],['keys','📌',T.secKeys],['tips','💡',T.secTips],['ex','✅',T.secEx]];
+  if(L.lab) sec.push(['lab','🧪',T.secLab]);
+  sec.push(['prac','✍️',T.secPrac],['exam','📝',T.secExam]);
+  let h=`<div class="lhead"><div class="wrap"><div class="crumb">${unit.tag} · ${unit.name}</div><h1><span class="mono" style="opacity:.8">${L.id}</span> ${L.title}</h1><p>${L.intro}</p></div></div>
+  <nav class="subnav"><div class="wrap">${sec.map(s=>`<a href="#s-${s[0]}" data-sec="${s[0]}">${s[1]} ${s[2]}</a>`).join('')}</div></nav><div class="wrap">`;
+  // steps
+  h+=`<section class="blk" id="s-steps"><h2><span class="ic">🪜</span>${T.secSteps}</h2><div class="steps">`+L.steps.map((s,i)=>`<div class="step${i>0?' hidden':''}"><div class="n">${i+1}</div><div><h3>${s.h}</h3>${s.b}</div></div>`).join('')+`</div>
+  <div class="stepctl"><button class="btn" id="nextStep">${T.nextStep}</button><button class="btn ghost" id="allSteps">${T.allSteps}</button><span class="muted" id="stepCount"></span></div></section>`;
+  // keys
+  h+=`<section class="blk" id="s-keys"><h2><span class="ic">📌</span>${T.secKeys}</h2><div class="keys">${L.keys.map(k=>`<div class="key">${k}</div>`).join('')}</div>`;
+  if(L.terms&&L.terms.length) h+=`<h3 style="margin-top:20px">🃏 ${T.flash}</h3><p class="muted" style="margin:0">${T.flashHint}</p><div class="terms">${L.terms.map(t=>`<button class="flip"><div class="in"><div class="f">${t[0]}</div><div class="b">${t[1]}</div></div></button>`).join('')}</div>`;
+  h+=`</section>`;
+  // tips
+  h+=`<section class="blk" id="s-tips"><h2><span class="ic">💡</span>${T.secTips}</h2><div class="tips">${L.tips.map(t=>{const trap=t.startsWith('!');return `<div class="tip${trap?' trap':''}"><span class="i">${trap?'⚠️':'💡'}</span><div>${trap?t.slice(1):t}</div></div>`}).join('')}</div></section>`;
+  // examples
+  h+=`<section class="blk" id="s-ex"><h2><span class="ic">✅</span>${T.secEx}</h2>${L.examples.map((e,i)=>`<div class="ex"><div class="q">${T.example} ${i+1}: ${e.q}</div><button class="btn ghost sm" data-sol="${i}" style="margin-top:8px">${T.showSol}</button><div class="sol hidden" id="sol${i}">${e.a}</div></div>`).join('')}</section>`;
+  if(L.lab) h+=`<section class="blk" id="s-lab"><h2><span class="ic">🧪</span>${T.secLab}</h2>${[].concat(L.lab).map((x,i)=>`<div class="lab" id="labBox${i}" style="margin-bottom:14px"></div>`).join('')}</section>`;
+  // practice
+  h+=`<section class="blk" id="s-prac"><h2><span class="ic">✍️</span>${T.secPrac}</h2><p class="muted">${T.pracHint}</p><div class="qs">${L.practice.map((q,i)=>qHTML(q,i,'p')).join('')}</div></section>`;
+  // exam
+  h+=`<section class="blk" id="s-exam"><h2><span class="ic">📝</span>${T.secExam}</h2><div id="examBox"></div></section>`;
+  // nav
+  const prev=LESSONS[idx-1], next=LESSONS[idx+1];
+  h+=`<div class="lnav">${prev?`<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#/l/${prev.id}">${T.prev}: ${prev.title}</a>`:'<span></span>'}<a class="btn ghost" style="text-decoration:none;display:inline-flex;align-items:center" href="#/">${T.backList}</a>${next?`<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#/l/${next.id}">${T.next}: ${next.title}</a>`:''}</div></div>`;
+  app.innerHTML=h; window.scrollTo(0,0);
+  // subnav smooth
+  app.querySelectorAll('.subnav a').forEach(a=>a.onclick=e=>{e.preventDefault();$('#s-'+a.dataset.sec).scrollIntoView({behavior:'smooth'})});
+  // steps
+  const steps=[...app.querySelectorAll('.step')]; let shown=1;
+  const upd=()=>{$('#stepCount').textContent=T.stepOf.replace('{a}',shown).replace('{b}',steps.length); if(shown>=steps.length){$('#nextStep').classList.add('hidden');$('#allSteps').classList.add('hidden')}};
+  $('#nextStep').onclick=()=>{if(shown<steps.length){steps[shown].classList.remove('hidden');steps[shown].scrollIntoView({behavior:'smooth',block:'center'});shown++;upd()}};
+  $('#allSteps').onclick=()=>{steps.forEach(s=>s.classList.remove('hidden'));shown=steps.length;upd()};
+  upd();
+  app.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+  app.querySelectorAll('[data-sol]').forEach(b=>b.onclick=()=>{const s=$('#sol'+b.dataset.sol);s.classList.toggle('hidden');b.textContent=s.classList.contains('hidden')?T.showSol:T.hideSol});
+  // practice
+  L.practice.forEach((q,i)=>{const el=$('#p'+i); bindSelect(el,q);
+    const c=document.createElement('div');c.className='qctl';c.innerHTML=`<button class="btn sm">${T.check}</button><button class="btn ghost sm">${T.retry}</button>`;
+    el.insertBefore(c,el.querySelector('.fbw'));
+    c.children[0].onclick=()=>{if(el.dataset.locked)return; if((q.t==='mcq'||q.t==='tf')&&el.dataset.ans==null){el.querySelector('.fbw').innerHTML=`<div class="fb no">${T.pickFirst}</div>`;return} const [s,m]=grade(el,q);feedback(el,q,s,m)};
+    c.children[1].onclick=()=>{const n=document.createElement('div');n.innerHTML=qHTML(q,i,'p');const ne=n.firstChild;el.replaceWith(ne);lessonPracticeRebind(L,i)};
+  });
+  buildExam(L);
+  if(L.lab) [].concat(L.lab).forEach((x,i)=>LABS[x]&&LABS[x]($('#labBox'+i),L));
+}
+function lessonPracticeRebind(L,i){ // simple rebind for retry
+  const q=L.practice[i], el=$('#p'+i); bindSelect(el,q);
+  const c=document.createElement('div');c.className='qctl';c.innerHTML=`<button class="btn sm">${T.check}</button><button class="btn ghost sm">${T.retry}</button>`;
+  el.insertBefore(c,el.querySelector('.fbw'));
+  c.children[0].onclick=()=>{if(el.dataset.locked)return; if((q.t==='mcq'||q.t==='tf')&&el.dataset.ans==null){el.querySelector('.fbw').innerHTML=`<div class="fb no">${T.pickFirst}</div>`;return} const [s,m]=grade(el,q);feedback(el,q,s,m)};
+  c.children[1].onclick=()=>{const n=document.createElement('div');n.innerHTML=qHTML(q,i,'p');el.replaceWith(n.firstChild);lessonPracticeRebind(L,i)};
+}
+function buildExam(L){
+  const box=$('#examBox'); const pr=progress()[L.id]||{};
+  const qs=L.quiz.map((q,i)=>Object.assign({},q,{_i:i}));
+  // group by type order like Egyptian exam
+  const order=['mcq','tf','fill','match'];
+  const sorted=order.flatMap(t=>qs.filter(q=>q.t===t));
+  const total=sorted.reduce((s,q)=>s+(q.m||1),0);
+  box.innerHTML=`<div class="examhead"><div><b>${T.examTitle}</b><br><span class="muted">${T.examInfo.replace('{n}',sorted.length).replace('{m}',total)}</span>${pr.best!=null?`<br><span class="chip">${T.bestScore}: ${pr.best}%</span>`:''}</div><div><span class="mono" id="timer" style="font-size:22px">00:00</span></div></div>
+  <div class="qs" id="exQs">${(()=>{let g=-1,last='';return sorted.map((q,i)=>{let hd='';if(q.t!==last){g++;last=q.t;const sub=sorted.filter(x=>x.t===q.t).reduce((s,x)=>s+(x.m||1),0);hd=`<div class="qgh">${T.qOrd[g]}: ${T.kinds[q.t]} <span class="muted" style="font-size:15px">(${sub} ${T.marks})</span></div>`}return hd+qHTML(q,i,'x')}).join('')})()}</div>
+  <div class="stepctl"><button class="btn acc" id="submitEx">${T.submit}</button><button class="btn ghost" id="resetEx">${T.newTry}</button></div><div id="exRes"></div>`;
+  sorted.forEach((q,i)=>bindSelect($('#x'+i),q));
+  let t0=Date.now(), tm=setInterval(()=>{const el=$('#timer'); if(!el){clearInterval(tm);return} const s=Math.floor((Date.now()-t0)/1000); el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+  $('#resetEx').onclick=()=>{clearInterval(tm);buildExam(L);$('#s-exam').scrollIntoView({behavior:'smooth'})};
+  $('#submitEx').onclick=()=>{
+    const un=sorted.filter((q,i)=>{const el=$('#x'+i); if(q.t==='mcq'||q.t==='tf') return el.dataset.ans==null; if(q.t==='fill') return !el.querySelector('input').value.trim(); return [...el.querySelectorAll('select')].some(s=>!s.value)}).length;
+    if(un && !confirmInline(un)) return;
+    clearInterval(tm); $('#submitEx').classList.add('hidden');
+    let sc=0; const byKind={};
+    sorted.forEach((q,i)=>{const el=$('#x'+i);const [s,m]=grade(el,q);feedback(el,q,s,m);sc+=s;const k=q.t;byKind[k]=byKind[k]||[0,0];byKind[k][0]+=s;byKind[k][1]+=m});
+    const pct=Math.round(sc/total*100); const best=Math.max(pct,pr.best||0); setProg(L.id,{best,last:pct});
+    const secs=Math.floor((Date.now()-t0)/1000);
+    const grade_=pct>=85?T.g1:pct>=65?T.g2:pct>=50?T.g3:T.g4;
+    const col=pct>=85?'var(--ok)':pct>=50?'var(--warn)':'var(--bad)';
+    const weak=Object.entries(byKind).filter(([k,v])=>v[0]/v[1]<.7).map(([k])=>T.kinds[k]);
+    $('#exRes').innerHTML=`<div class="result"><div class="rtop"><div class="ring" style="--p:${pct};--c:${col}"><span>${pct}%</span></div><div><h3 style="margin:0">${grade_}</h3><div>${T.yourScore}: <b>${sc}</b> / ${total} · ${T.time}: <span class="mono">${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div>
+    <div class="chips">${Object.entries(byKind).map(([k,v])=>`<span class="chip">${T.kinds[k]}: ${v[0]}/${v[1]}</span>`).join('')}</div>
+    <p style="margin:.6em 0 0">${weak.length?T.weakAt+' '+weak.join('، ')+'. '+T.reviewAdvice:T.allGood}</p></div></div>
+    <p class="muted" style="margin:.8em 0 0">${T.markScheme}</p></div>`;
+    $('#exRes').scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  function confirmInline(n){ const b=$('#submitEx'); if(b.dataset.warned) return true; b.dataset.warned=1; b.textContent=T.submitAnyway; $('#exRes').innerHTML=`<div class="fb no">${T.unanswered.replace('{n}',n)}</div>`; return false; }
+}
+
+/* ---------- LABS ---------- */
+const LABS={
+ units(box){
+  box.innerHTML=`<h3>${T.w.unitsT}</h3><div class="row"><label>${T.w.nbits}</label><input id="nb" type="number" min="1" max="64" value="3"></div><div class="out" id="nbo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.convT}</h3><div class="row"><input id="uv" type="number" value="2" min="0"><select id="uf">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='MB'?'selected':''}>${u}</option>`).join('')}</select> → <select id="ut">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='KB'?'selected':''}>${u}</option>`).join('')}</select></div><div class="out" id="uo"></div>`;
+  const f=()=>{const n=Math.max(1,Math.min(64,+$('#nb',box).value||1));let ex='';if(n<=4){const all=[];for(let i=0;i<2**n;i++)all.push(i.toString(2).padStart(n,'0'));ex=`<div class="mono" style="word-break:break-all">${all.join(', ')}</div>`}
+   $('#nbo',box).innerHTML=`${T.w.possib}: <span class="mono">2<sup>${n}</sup> = ${(2n**BigInt(n)).toLocaleString('en')}</span>${ex}`;
+   const v=+$('#uv',box).value||0, U=['bit','B','KB','MB','GB','TB'];const toBits=(x,u)=>u==='bit'?x:x*8*1024**(U.indexOf(u)-1);
+   const fu=$('#uf',box).value,tu=$('#ut',box).value;const r=toBits(v,fu)/toBits(1,tu);
+   const a=U.indexOf(fu),b=U.indexOf(tu);let how='';
+   if(a>b) how=(a>=1&&b>=1)?`${v} × 1024${a-b>1?'<sup>'+(a-b)+'</sup>':''}`:(b===0?`${v} × ${a>1?'1024'+(a-1>1?'<sup>'+(a-1)+'</sup>':'')+' × ':''}8`:''); else if(a<b) how=(a>=1)?`${v} ÷ 1024${b-a>1?'<sup>'+(b-a)+'</sup>':''}`:`${v} ÷ 8${b>1?' ÷ 1024'+(b-1>1?'<sup>'+(b-1)+'</sup>':''):''}`;
+   $('#uo',box).innerHTML=`<div class="calcrow">${v} ${fu} = ${how?how+' = ':''}${(+r.toPrecision(10)).toLocaleString('en')} ${tu}</div>`};
+  box.querySelectorAll('input,select').forEach(e=>e.oninput=f);f();
+ },
+ bin(box){
+  box.innerHTML=`<h3>${T.w.binT}</h3><p class="muted">${T.w.binHint}</p><div class="bitrow" id="bits"></div><div class="out" id="bo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.d2bT}</h3><div class="row"><input id="dn" type="number" min="0" max="1023" value="13"><button class="btn sm" id="dgo">${T.w.convert}</button></div><div class="out" id="do"></div>`;
+  const N=8; let st=[0,0,0,0,1,1,0,1];
+  const draw=()=>{$('#bits',box).innerHTML=st.map((b,i)=>`<div class="bitbox"><button class="${b?'on':''}" data-i="${i}">${b}</button><small>2<sup>${N-1-i}</sup>=${2**(N-1-i)}</small></div>`).join('');
+   box.querySelectorAll('#bits button').forEach(x=>x.onclick=()=>{st[+x.dataset.i]^=1;draw()});
+   const terms=st.map((b,i)=>b?2**(N-1-i):0).filter(x=>x);const v=terms.reduce((a,b)=>a+b,0);
+   $('#bo',box).innerHTML=`<div class="calcrow">${st.join('')}<sub>(2)</sub> = ${terms.length?terms.join(' + '):'0'} = <b>${v}</b><sub>(10)</sub></div>`};
+  draw();
+  const go=()=>{let n=Math.max(0,Math.floor(+$('#dn',box).value||0));const rows=[];let x=n;if(x===0)rows.push([0,0,0]);while(x>0){rows.push([x,Math.floor(x/2),x%2]);x=Math.floor(x/2)}
+   const res=rows.map(r=>r[2]).reverse().join('');
+   $('#do',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.num}</th><th>÷ 2</th><th>${T.w.quot}</th><th>${T.w.rem}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>÷ 2</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div><p>${T.w.readUp}</p><div class="calcrow">${n}<sub>(10)</sub> = <b>${res}</b><sub>(2)</sub></div>`};
+  $('#dgo',box).onclick=go;$('#dn',box).oninput=go;go();
+ },
+ hex(box){
+  box.innerHTML=`<h3>${T.w.hexT}</h3><div class="row"><select id="hf"><option value="16">${T.w.fromHex}</option><option value="2">${T.w.fromBin}</option><option value="10">${T.w.fromDec}</option></select><input id="hv" value="C6"><button class="btn sm" id="hg">${T.w.convert}</button></div><div class="out" id="ho"></div>`;
+  const go=()=>{const base=+$('#hf',box).value;const raw=$('#hv',box).value.trim().toUpperCase();const ok={16:/^[0-9A-F]+$/,2:/^[01]+$/,10:/^[0-9]+$/}[base];
+   if(!ok.test(raw)){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalid}</span>`;return}
+   const v=parseInt(raw,base); if(v>65535){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.tooBig}</span>`;return}
+   let bin=v.toString(2);while(bin.length%4)bin='0'+bin;const groups=bin.match(/.{4}/g);const hex=v.toString(16).toUpperCase();
+   let html=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.group}</th>${groups.map(g=>`<td class="mono">${g}</td>`).join('')}</tr><tr><th>Hex</th>${groups.map(g=>`<td class="mono"><b>${parseInt(g,2).toString(16).toUpperCase()}</b></td>`).join('')}</tr></table></div>`;
+   const terms=[...bin].reverse().map((b,i)=>b==='1'?`2<sup>${i}</sup>`:null).filter(Boolean).reverse();
+   html+=`<div class="calcrow">Binary: ${groups.join(' ')}<sub>(2)</sub>\nHex: <b>${hex}</b><sub>(16)</sub>\nDecimal: ${terms.join(' + ')||'0'} = <b>${v}</b><sub>(10)</sub></div>`;
+   $('#ho',box).innerHTML=html};
+  $('#hg',box).onclick=go;$('#hv',box).oninput=go;$('#hf',box).onchange=go;go();
+ },
+ ascii(box){
+  box.innerHTML=`<h3>${T.w.asciiT}</h3><div class="row"><input id="av" value="Hello" maxlength="12" style="max-width:260px"></div><div class="out" id="ao"></div>`;
+  const go=()=>{const s=[...$('#av',box).value];if(!s.length){$('#ao',box).innerHTML='';return}
+   $('#ao',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.ch}</th>${s.map(c=>`<td class="mono"><b>${c===' '?'SP':esc(c)}</b></td>`).join('')}</tr><tr><th>Binary</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(2).padStart(8,'0'):'—'}</td>`}).join('')}</tr><tr><th>Hex</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(16).toUpperCase().padStart(2,'0'):'U+'+n.toString(16).toUpperCase()}</td>`}).join('')}</tr><tr><th>Dec</th>${s.map(c=>`<td class="mono">${c.codePointAt(0)}</td>`).join('')}</tr></table></div>${s.some(c=>c.codePointAt(0)>127)?`<p style="color:var(--warn)">${T.w.notAscii}</p>`:''}<p class="muted">${T.w.asciiTip}</p>`};
+  $('#av',box).oninput=go;go();
+ },
+ binadd(box){
+  box.innerHTML=`<h3>${T.w.addT}</h3><div class="row"><input id="a1" value="0101"><select id="op"><option>+</option><option>−</option></select><input id="a2" value="1001"><button class="btn sm" id="ag">${T.w.calc}</button></div><div class="out" id="ao2"></div>`;
+  const go=()=>{let a=$('#a1',box).value.trim(),b=$('#a2',box).value.trim(),op=$('#op',box).value;
+   if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#ao2',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');
+   if(op==='+'){let c=0,res='',car=[' '];for(let i=n-1;i>=0;i--){const s=+a[i]+ +b[i]+c;res=(s%2)+res;c=s>1?1:0;car.unshift(c?'1':' ')}if(c)res='1'+res;
+    const W=res.length;const carry=car.join('').slice(-W-1,-1).padStart(W,' ');
+    $('#ao2',box).innerHTML=`<div class="calcrow"><span style="color:var(--warn)">${carry}</span>  ← ${T.w.carry}\n${a.padStart(W,' ')}\n+${b.padStart(W-1,' ')}\n${'—'.repeat(W)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} + ${parseInt(b,2)} = ${parseInt(res,2)}</p>`;
+   } else { const x=parseInt(a,2),y=parseInt(b,2); if(y>x){$('#ao2',box).innerHTML=`<span style="color:var(--warn)">${T.w.negNote}</span>`;return}
+    const res=(x-y).toString(2).padStart(n,'0');
+    $('#ao2',box).innerHTML=`<div class="calcrow">${a}\n−${b.padStart(n-1,' ')}\n${'—'.repeat(n)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${x} − ${y} = ${x-y} · ${T.w.borrowTip}</p>`;}
+  };
+  $('#ag',box).onclick=go;box.querySelectorAll('input,select').forEach(e=>e.oninput=go);go();
+ },
+ comp(box){
+  box.innerHTML=`<h3>${T.w.compT}</h3><div class="row"><input id="cv" value="0101"><button class="btn sm" id="cg">${T.w.calc}</button></div><div class="out" id="co"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.subT}</h3><div class="row"><input id="s1" value="1000"> − <input id="s2" value="0111"><button class="btn sm" id="sg">${T.w.calc}</button></div><div class="out" id="so"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.tenT}</h3><div class="row"><input id="tv" value="635" type="number" min="1"><button class="btn sm" id="tg">${T.w.calc}</button></div><div class="out" id="to"></div>`;
+  const inv=s=>[...s].map(c=>c==='1'?'0':'1').join('');
+  const two=s=>{const n=s.length;return ((parseInt(inv(s),2)+1)%(2**n)).toString(2).padStart(n,'0')};
+  const c=()=>{const v=$('#cv',box).value.trim();if(!/^[01]{1,12}$/.test(v)){$('#co',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   $('#co',box).innerHTML=`<div class="calcrow">${T.w.orig}:   ${v}\n${T.w.invert}:  ${inv(v)}   (1's)\n${T.w.plus1}:  <b>${two(v)}</b>   (2's)</div>`};
+  const s=()=>{let a=$('#s1',box).value.trim(),b=$('#s2',box).value.trim();if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#so',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');const cb=two(b);const sum=(parseInt(a,2)+parseInt(cb,2)).toString(2);
+   const fin=sum.length>n?sum.slice(-n):sum.padStart(n,'0');
+   $('#so',box).innerHTML=`<div class="calcrow">1) 2's(${b}) = ${cb}\n2) ${a} + ${cb} = ${sum}\n3) ${sum.length>n?T.w.ignore+' → ':''}<b>${fin}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} − ${parseInt(b,2)} = ${parseInt(a,2)-parseInt(b,2)}${parseInt(a,2)<parseInt(b,2)?' · '+T.w.negNote2:''}</p>`};
+  const t=()=>{const v=String(Math.abs(Math.floor(+$('#tv',box).value||0)));const p=10**v.length;const nine=[...v].map(d=>9-d).join('');
+   $('#to',box).innerHTML=`<div class="calcrow">9's(${v}) = ${nine}\n10's(${v}) = ${nine} + 1 = <b>${p-v}</b>\n${T.w.check}: ${v} + ${p-v} = ${p}</div>`};
+  $('#cg',box).onclick=c;$('#cv',box).oninput=c;$('#sg',box).onclick=s;$('#s1',box).oninput=s;$('#s2',box).oninput=s;$('#tg',box).onclick=t;$('#tv',box).oninput=t;c();s();t();
+ },
+ img(box){
+  box.innerHTML=`<h3>${T.w.imgT}</h3><div class="row"><label>${T.w.w}</label><input id="iw" type="number" value="640"><label>${T.w.h}</label><input id="ih" type="number" value="480"><label>${T.w.bpp}</label><select id="ib">${[1,2,4,8,16,24,32].map(b=>`<option ${b===24?'selected':''}>${b}</option>`).join('')}</select></div><div class="out" id="io"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.pixT}</h3><div class="row"><label>${T.w.res}</label><select id="pr"><option value="4">4×4</option><option value="8" selected>8×8</option><option value="16">16×16</option></select><label>${T.w.grad}</label><select id="pg"><option value="1">1 bit (2)</option><option value="2" selected>2 bit (4)</option><option value="3">3 bit (8)</option><option value="8">8 bit (256)</option></select></div><div id="pix"></div><p class="muted" style="text-align:center">${T.w.pixHint}</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.rgbT}</h3><div class="row"><label style="color:#e33">R</label><input type="range" id="r" min="0" max="255" value="255"><label style="color:#2a2">G</label><input type="range" id="g" min="0" max="255" value="200"><label style="color:#36f">B</label><input type="range" id="b" min="0" max="255" value="0"></div><div class="row" style="justify-content:center"><div id="sw" style="width:90px;height:60px;border-radius:12px;border:1px solid var(--line)"></div><div class="mono" id="rgbo"></div></div>`;
+  const f=()=>{const w=+$('#iw',box).value||0,h=+$('#ih',box).value||0,b=+$('#ib',box).value;const bits=w*h*b,B=bits/8;
+   $('#io',box).innerHTML=`<div class="calcrow">${w} × ${h} × ${b} = ${bits.toLocaleString('en')} bit\n÷ 8 = ${B.toLocaleString('en')} B\n÷ 1024 = ${(+(B/1024).toFixed(2)).toLocaleString('en')} KB\n÷ 1024 = <b>${(+(B/1048576).toFixed(3)).toLocaleString('en')} MB</b></div><p class="muted" style="text-align:center">${T.w.levels}: 2<sup>${b}</sup> = ${(2**b).toLocaleString('en')}</p>`};
+  const p=()=>{const n=+$('#pr',box).value,g=+$('#pg',box).value,L=2**g;let cells='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const cx=(x+.5)/n-.5,cy=(y+.5)/n-.5;const v=Math.max(0,1-Math.hypot(cx,cy)*1.7);const q=Math.round(v*(L-1))/(L-1);const c=Math.round(q*255);cells+=`<i style="background:rgb(${c},${Math.round(c*.85)},${255-c})"></i>`}
+   const sz=Math.max(8,Math.floor(176/n));$('#pix',box).innerHTML=`<div class="pixgrid" style="grid-template-columns:repeat(${n},${sz}px)">${cells}</div>`;box.querySelectorAll('.pixgrid i').forEach(i=>{i.style.width=sz+'px';i.style.height=sz+'px'})};
+  const c=()=>{const r=+$('#r',box).value,g=+$('#g',box).value,b=+$('#b',box).value;$('#sw',box).style.background=`rgb(${r},${g},${b})`;$('#rgbo',box).innerHTML=`R=${r} G=${g} B=${b}<br>#${[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()} · 24-bit`};
+  box.querySelectorAll('#iw,#ih,#ib').forEach(e=>e.oninput=f);box.querySelectorAll('#pr,#pg').forEach(e=>e.onchange=p);box.querySelectorAll('input[type=range]').forEach(e=>e.oninput=c);f();p();c();
+ },
+ gates(box){
+  box.innerHTML=`<h3>${T.w.gateT}</h3><div class="row"><select id="gt"><option>AND</option><option>OR</option><option>NOT</option><option value="HA">Half Adder</option></select></div><div class="gate" id="gv"></div><div class="out"><div class="scroll" id="tt"></div></div>`;
+  let A=0,B=0;
+  const fn={AND:(a,b)=>[a&b],OR:(a,b)=>[a|b],NOT:a=>[a^1],HA:(a,b)=>[a&b,a^b]};
+  const draw=()=>{const g=$('#gt',box).value;const out=fn[g](A,B);const one=g==='NOT';
+   $('#gv',box).innerHTML=`<div style="display:flex;flex-direction:column;gap:8px"><button class="tog ${A?'on':''}" id="tA">A=${A}</button>${one?'':`<button class="tog ${B?'on':''}" id="tB">B=${B}</button>`}</div>
+   <div style="font:700 20px 'JetBrains Mono',monospace;padding:14px 18px;border:3px solid var(--pri);border-radius:${g==='OR'?'50% 40% 40% 50%':'12px 40px 40px 12px'};min-width:110px;text-align:center">${g==='HA'?'HALF<br>ADDER':g}</div>
+   <div style="display:flex;flex-direction:column;gap:8px;align-items:center">${g==='HA'?`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>C (carry)</small><div class="led ${out[1]?'on':''}">${out[1]}</div><small>S (sum)</small>`:`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>X</small>`}</div>`;
+   $('#tA',box).onclick=()=>{A^=1;draw()}; if(!one) $('#tB',box).onclick=()=>{B^=1;draw()};
+   const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+   $('#tt',box).innerHTML=`<table class="tbl" style="direction:ltr"><tr><th>A</th>${one?'':'<th>B</th>'}${g==='HA'?'<th>C</th><th>S</th>':'<th>X</th>'}</tr>${rows.map(r=>{const o=fn[g](...r);const cur=r[0]===A&&(one||r[1]===B);return `<tr style="${cur?'background:var(--warn2)':''}">${r.map(x=>`<td>${x}</td>`).join('')}${o.map(x=>`<td><b>${x}</b></td>`).join('')}</tr>`}).join('')}</table><p class="muted">${T.w.gateTip[g]}</p>`};
+  $('#gt',box).onchange=draw;draw();
+ },
+ sort(box,L){ const D=L.sort; let i=0,score=0; const order=shuffle(D.items);
+  box.innerHTML=`<h3>${D.title}</h3><p class="muted">${T.w.sortHint}</p><div class="out" id="sq"></div>`;
+  const draw=()=>{ if(i>=order.length){$('#sq',box).innerHTML=`<h3>${T.w.sortDone} ${score}/${order.length}</h3><button class="btn sm" id="again">${T.newTry}</button>`;$('#again',box).onclick=()=>LABS.sort(box,L);return}
+   const it=order[i];
+   $('#sq',box).innerHTML=`<p style="font-weight:700;font-size:18px">${i+1}/${order.length}: ${it[0]}</p><div class="opts">${D.cats.map((c,k)=>`<button class="opt" data-k="${k}"><span class="l">${LET[k]}</span>${c}</button>`).join('')}</div><div id="sf"></div>`;
+   box.querySelectorAll('#sq .opt').forEach(b=>b.onclick=()=>{box.querySelectorAll('#sq .opt').forEach(x=>x.disabled=true);const ok=+b.dataset.k===it[1];if(ok)score++;b.classList.add(ok?'ok':'no');box.querySelectorAll('#sq .opt')[it[1]].classList.add('ok');
+     $('#sf',box).innerHTML=`${it[2]?`<div class="fb ${ok?'ok':'no'}"><span class="ex2">💡 ${it[2]}</span></div>`:''}<button class="btn sm" style="margin-top:10px">${T.w.nextQ}</button>`;$('#sf button',box).onclick=()=>{i++;draw()}})};
+  draw();
+ }
+};
+
+/* ---------- ROUTER ---------- */
+function route(){ const h=location.hash; const m=h.match(/^#\/l\/([\w-]+)/);
+  if(m) lesson(m[1]); else home(); }
+window.addEventListener('scroll',()=>{if(!location.hash.startsWith('#/l/')) store.set('homeY',window.scrollY)},{passive:true});
+window.addEventListener('hashchange',route); route();
+})();
+</script>
+</body>
+</html>
