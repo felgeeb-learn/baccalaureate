@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>النعت والبدل والعطف | في الجيب</title>
+<meta content="دليل مذاكرة تفاعلي لمادة اللغة العربية للصف الثاني بالبكالوريا المصرية: كل دروس الوحدات الست وروائع الأدب. كل درس صفحة فيها الفكرة الرئيسة والنص خطوة بخطوة والمفردات والقواعد النحوية والبلاغية والإملائية والحيل وأمثلة محلولة وتدريب بتصحيح فوري وامتحان نهاية الدرس بنموذج إجابة وتوزيع درجات." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Reem+Kufi:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE everyday study companion: calm, exam-focused, proud of the subject
+   IDEA a manuscript study guide: the year as a strip of unit colour fields, each lesson a station on it
+   PICTURE home = curriculum strip band, units as colour fields, lessons as stations; lesson = a study panel then an exam paper
+   COLOUR lapis #1b2f78 bands, limestone ground, faience turquoise accent, carnelian for mistakes
+   TYPE Reem Kufi display + IBM Plex Sans Arabic text
+   LAYOUT one column up to 1040px; sticky back bar with section chips; stacks cleanly on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#0b112a);--panel:light-dark(#ffffff,#141c3d);--ink:light-dark(#141a33,#e9ecf7);
+--mute:light-dark(#555d78,#a6aecb);--line:light-dark(#ddd6c6,#28325d);--band:#1b2f78;--band2:#132259;
+--acc:light-dark(#0b8a80,#3fd1c3);--accbg:light-dark(#e2f4f1,#0f2f39);--bad:light-dark(#b8361f,#ff8a73);--badbg:light-dark(#fbe9e4,#3a1a1c);
+--ok:light-dark(#0b7a4f,#56d69a);--okbg:light-dark(#e3f5ec,#123226);--gold:light-dark(#9a6a00,#f0c454);--soft:light-dark(#faf8f3,#10173a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.2;text-wrap:balance;margin:0;font-weight:700}
+b{font-weight:700;color:light-dark(#10205e,#ffffff)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{background:var(--band);color:#fff;padding:clamp(26px,4vw,48px) 0 0}
+.band h1{font-size:clamp(32px,5.2vw,50px)}
+.band p{color:#c9d2f2;max-width:64ch;margin:.5em 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 13px;font-size:14px;color:#fff;white-space:nowrap}
+.ringbox{display:flex;align-items:center;gap:12px;color:#dfe5fb;font-size:14px}
+.ring{width:96px;height:96px}
+.river{margin-top:26px;padding-bottom:14px}
+.rlabel{font-size:14px;color:#c9d2f2;margin-bottom:8px}
+.eras{display:flex;border-radius:12px;overflow:hidden;height:96px;position:relative}
+.era{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;border-inline-start:1px solid rgba(255,255,255,.18)}
+.era:first-child{border:0}
+.era .en{font:700 14px "Reem Kufi",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.era .ed{font-size:13px;color:rgba(255,255,255,.78);white-space:nowrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--band);font:700 13px "IBM Plex Sans Arabic";display:grid;place-items:center;text-decoration:none;border:2px solid rgba(255,255,255,.6)}
+.dot.done{background:#3fd1c3;color:#06263a}
+.dot:hover,.dot:focus-visible{outline:3px solid #3fd1c3;outline-offset:2px}
+.nile{height:10px;background:linear-gradient(90deg,#3fd1c3,#5b8cff 60%,#3fd1c3);border-radius:0 0 8px 8px;opacity:.9}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:22px 0 4px}
+input[type=search]:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.part{margin:28px 0 0;font:700 15px "Reem Kufi";color:var(--gold)}
+.unit{margin:10px 0 8px}
+.unit h2{font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.unit h2 small{font:500 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.card .no{font:700 14px "Reem Kufi";color:var(--acc)}
+.card h3{font-size:18.5px;margin:3px 0 4px}
+.card .t2{color:var(--mute);font-size:14.5px}
+.card .st{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top .wrap{display:flex;gap:10px;align-items:center;padding-block:8px}
+.btn{font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#06263a)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.top .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.top .ttl{flex:1;font:700 15px "Reem Kufi",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:0 max(4vw,16px) 9px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.secnav button{flex:none;color:#dbe2fb;font:500 14px "IBM Plex Sans Arabic";padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:0;cursor:pointer;min-height:34px}
+.secnav button:hover,.secnav button:focus-visible{background:#3fd1c3;color:#06263a;outline:none}
+.lhead{background:var(--band2);color:#fff;padding:26px 0 24px}
+.lhead .no{font:700 15px "Reem Kufi";color:#3fd1c3}
+.lhead h1{font-size:clamp(28px,4.4vw,42px);margin:4px 0 8px}
+.lhead .era{display:inline-block;font-size:14px;color:#c9d2f2;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px 12px}
+.big{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.big>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;color:#eef1fc}
+.big h3{font-size:15px;color:#3fd1c3;margin-bottom:4px}
+.big b{color:#ffd88a}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,26px);margin:16px 0}
+.box>h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.box>h2 small{font:500 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.pts{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:12px}
+.pts li{counter-increment:p;position:relative;padding:12px 16px 12px 16px;padding-inline-start:52px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.pts li::before{content:counter(p);position:absolute;inset-inline-start:12px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:700 14px "IBM Plex Sans Arabic";display:grid;place-items:center}
+.pts h3{font-size:18px;margin-bottom:4px;color:light-dark(#1b2f78,#9fb3ff)}
+.pts p{margin:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);cursor:pointer;text-align:start;font:inherit;color:inherit;min-height:44px}
+.term strong{display:block;font:700 17px "Reem Kufi";color:var(--acc)}
+.term span{display:block;font-size:15px;color:var(--ink);margin-top:4px}
+.hide .term span{filter:blur(6px);user-select:none}
+.hide .term.open span{filter:none}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}
+.tl .d{font:700 15.5px "Reem Kufi";color:var(--gold);white-space:nowrap}
+.lang{display:grid;gap:14px}
+.lg{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.lg h3{font-size:19px;margin:6px 0 8px;color:light-dark(#1b2f78,#9fb3ff)}
+.tag{display:inline-block;font:700 13px "IBM Plex Sans Arabic";padding:2px 11px;border-radius:99px;color:#fff;background:#556}
+.t-n{background:#2c4aa8}.t-b{background:#7a3fa0}.t-m{background:#a5492f}.t-k{background:#2f7a4a}.t-r{background:#1e7f86}
+.lsteps{margin:0 0 8px;padding-inline-start:22px;display:grid;gap:6px}
+.lsteps li::marker{color:var(--acc);font-weight:700}
+.lbody{margin:6px 0}
+.lbody table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.lbody th,.lbody td{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+.lbody th{background:var(--accbg)}
+.lex{display:grid;gap:8px;margin-top:8px}
+.lx{display:block;text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px dashed var(--acc);border-radius:10px;padding:9px 13px;cursor:pointer;min-height:44px;width:100%}
+.lx .lq{display:block;font-weight:600}
+.lx .lq::before{content:"مثال: ";color:var(--gold);font-weight:700}
+.lx .la{display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--ink)}
+.lx .la::before{content:"التحليل: ";color:var(--acc);font-weight:700}
+.lx.open .la{display:block}
+.lx:not(.open)::after{content:"اضغط لترى التحليل";display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.bayt{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:18px;margin:8px 0;padding:8px 12px;background:var(--panel);border-radius:10px;border:1px solid var(--line)}
+.bayt span:nth-child(odd){text-align:start}.bayt span:nth-child(even){text-align:end}
+@media (max-width:560px){.bayt{grid-template-columns:1fr}.bayt span:nth-child(even){text-align:start;padding-inline-start:18px}}
+.free{font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:18px;line-height:2;margin:8px 0;padding:8px 14px;background:var(--panel);border-radius:10px;border:1px solid var(--line)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{background:var(--accbg);border-radius:12px;padding:12px 16px;border-inline-start:0}
+.tips li::before{content:"حيلة: ";font-weight:700;color:var(--acc)}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--soft)}
+.ex .k{display:inline-block;font-size:13.5px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.ex .q{font-weight:600;margin:0 0 10px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;animation:pop .3s ease}
+.steps li b.s{color:var(--acc);margin-inline-end:6px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.steps li{animation:none}.card{transition:none}}
+.q{margin-top:14px}
+.qq{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;cursor:pointer;min-height:44px;width:100%}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--band);background:light-dark(#eef1fb,#1c2757)}
+.opt.sel .l{background:var(--band);color:#fff;border-color:var(--band)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:8px;padding:9px 13px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink)}
+.paper{border:2px solid var(--band);border-radius:16px;overflow:hidden}
+.paper .ph{background:var(--band);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.paper .ph h2{font-size:22px}
+.paper .pb{padding:clamp(14px,2.4vw,24px);background:var(--panel)}
+.sec{font:700 17px "Reem Kufi";color:var(--gold);margin:18px 0 4px}
+.sec:first-child{margin-top:0}
+textarea{width:100%;min-height:92px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--acc)}
+.mk{font-size:13.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+.scheme{margin-top:8px;border:1px dashed var(--acc);border-radius:10px;padding:10px 12px;background:var(--accbg)}
+.scheme h4{margin:0 0 4px;font-size:15px;color:var(--acc)}
+.scheme label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:15px}
+.scheme input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--acc)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--accbg);margin-top:16px}
+.score .n{font:700 clamp(30px,5vw,42px) "Reem Kufi";color:var(--acc);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 40px}
+.pn a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pn a:hover{border-color:var(--acc)}
+.pn small{color:var(--mute);display:block}
+.pn .nx{text-align:end}
+.empty{color:var(--mute);padding:20px 0}
+.foot{color:var(--mute);font-size:14px;padding:26px 0 40px;text-align:center}
+@media(max-width:720px){.big{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ringbox{justify-content:flex-start}}
+@media(max-width:600px){.eras{height:auto;flex-direction:column}.era{flex:none!important;flex-direction:row;align-items:center;gap:10px;border-inline-start:0;border-top:1px solid rgba(255,255,255,.18);padding:8px 10px}.era .ed{order:2}.dots{margin-inline-start:auto}.nile{display:none}.tl li{grid-template-columns:1fr;gap:2px}.pn{grid-template-columns:1fr}body{font-size:16px}}
+.static .sl{display:none;padding-block:16px}.static .sl:target{display:block}
+.static .stoc ul{display:grid;gap:6px;padding-inline-start:20px}.static .stoc a{font-weight:600;color:var(--acc)}
+.static .box{margin:14px 0}.static details{margin:4px 0 12px;padding:6px 10px;border:1px dashed var(--line);border-radius:8px}
+.static summary{cursor:pointer;color:var(--acc);font-weight:700}.static .so{list-style:none;padding:0;margin:4px 0}
+#jserr{position:fixed;bottom:0;inset-inline:0;background:#a5492f;color:#fff;font-size:13px;padding:6px 10px;z-index:99}
+</style>
+</head>
+<body>
+<script>window.addEventListener('error',function(e){try{var d=document.getElementById('jserr')||document.body.appendChild(document.createElement('div'));d.id='jserr';d.textContent='تعذر تشغيل الجزء التفاعلي، والمحتوى معروض بالأسفل. ('+e.message+' '+(e.lineno||'')+':'+(e.colno||'')+')'}catch(_){}});</script>
+<div class="static" id="app"><section class="sl wrap" style="display:block"><h1>النعت والبدل والعطف</h1><p>مسار النحو · الوحدة الثالثة</p><div class="box"><p>اسأل أولًا عن وظيفة التابع: هل يصف اسمًا، أم يعيّن المقصود بالحكم، أم يرتبط بما قبله بحرف عطف؟ ثم أعربه.</p></div><div class="box"><h2>النعت والبدل</h2><ol><li><b>النعت:</b> تابع يصف ما قبله. <b>النعت المفرد</b> يطابق المنعوت في الإعراب والتذكير والتأنيث والتعريف والتنكير والعدد: «مبادئ إنسانيةً عامةً».</li><li><b>النعت الجملة:</b> فعلية («نصّ الإعلان على حقوقٍ تصون الكرامة»)، أو اسمية («يحب الفرد مجتمعًا قوانينه عادلة»). <b>شبه الجملة:</b> («تسعى الدول إلى عدالةٍ فوق الشبهات»). ويشترط في النعت الجملة: أن يكون المنعوت <b>نكرة</b>، وأن تشتمل على <b>ضمير رابط</b> يعود على المنعوت ويطابقه.</li><li><b>البدل:</b> تابع مقصود بالحكم بلا واسطة بينه وبين المتبوع، يوضحه ويتبعه في الإعراب. أنواعه: (1) <b>بدل كل من كل (مطابق):</b> «الفاروقُ عمرُ أقام العدل». (2) <b>بدل بعض من كل:</b> «قرأت دستور الدولة معظمَه». (3) <b>بدل اشتمال:</b> «يعجبني المجتمعُ عدلُه».</li><li>يشترط في بدل البعض وبدل الاشتمال أن يتصل كل منهما <b>بضمير يعود على المبدل منه</b>.</li><li><b>للتفريق:</b> النعت صفة مشتقة غالبًا (عادل، إنسانية)، والبدل اسم جامد غالبًا يمكن أن يحل محل المبدل منه (احذف الأول: «أقام عمرُ العدل» يستقيم المعنى ← بدل).</li></ol><p>«يسعى المجتمعُ العادلُ إلى حماية الإنسانِ، إنسانِ العصر الحديث، من أي ظلم». استخرج نعتًا وبدلًا.</p><details><summary>الشرح</summary><p>النعت: «العادلُ» مرفوع تبعًا لـ«المجتمعُ». البدل: «إنسانِ» بدل كل من كل من «الإنسانِ» مجرور مثله.</p></details><p>«يؤكد الإعلان العالمي مبادئَ إنسانيةً عامةً».</p><details><summary>الشرح</summary><p>«العالميُّ»: نعت مرفوع. «إنسانيةً» و«عامةً»: نعتان منصوبان لـ«مبادئ».</p></details><p>«قرأتُ الدستورَ معظمَه».</p><details><summary>الشرح</summary><p>«معظمَه»: بدل بعض من كل منصوب، والهاء ضمير يعود على المبدل منه.</p></details><p>«أعجبني القاضي عدلُه».</p><details><summary>الشرح</summary><p>«عدلُه»: بدل اشتمال مرفوع، متصل بضمير يعود على القاضي.</p></details><p>اختر النعت الصحيح: «حكمٌ (...)» (عادلةٌ - عادلٌ - عادلًا - عادلٍ).</p><details><summary>الشرح</summary><p>«عادلٌ»: يطابق المنعوت «حكمٌ» في الرفع والتذكير والتنكير.</p></details></div><div class="box"><h2>النعت الحقيقي والنعت السببي</h2><ol><li><b>النعت الحقيقي:</b> يصف اسمًا قبله ويطابقه تمامًا في (الإعراب، والنوع، والعدد، والتعيين): «نقدّر الحريةَ الفكريةَ».</li><li><b>النعت السببي:</b> يصف اسمًا <b>بعده</b> مرتبطًا بالمنعوت بضمير. يطابق <b>ما قبله</b> في الإعراب والتعيين، ويطابق <b>ما بعده</b> في التذكير والتأنيث، و<b>يلزم الإفراد</b> دائمًا ولو كان ما بعده مثنى أو جمعًا: «يعيش المواطن في دولةٍ مصانةٍ حقوقُها».</li><li>إعراب ما بعد النعت السببي: <b>فاعل</b> (أو نائب فاعل) للنعت لأنه مشتق يعمل عمل فعله: «حقوقُها» نائب فاعل لاسم المفعول «مصانة».</li><li>اختبار سريع: إذا جاء بعد النعت اسم مرفوع فيه ضمير يعود على المنعوت فهو سببي.</li></ol><p>«الحرية الفكرية أساس نهضة الأمم».</p><details><summary>الشرح</summary><p>المنعوت: الحرية، النعت: الفكرية (نعت حقيقي مرفوع).</p></details><p>«يطمئن الإنسان في مجتمعٍ عادلةٍ قوانينُه».</p><details><summary>الشرح</summary><p>المنعوت: مجتمع، النعت: عادلة (نعت سببي مجرور مثله، مؤنث لأن «قوانينه» بعده جمع تكسير مؤنث، ومفرد). «قوانينُه»: فاعل لاسم الفاعل «عادلة».</p></details><p>صوّب: «يطمئن الإنسان في مجتمعٍ عادلين قضاتُه».</p><details><summary>الشرح</summary><p>الصواب: «عادلٍ قضاتُه»؛ النعت السببي يلزم الإفراد، ويُذكّر هنا لأن «قضاته» جمع مذكر، ويُجر تبعًا لـ«مجتمع».</p></details><p>صغ جملة عن الالتزام بالمسئولية فيها نعت سببي.</p><details><summary>الشرح</summary><p>المجتمعُ الملتزمُ أفرادُه بالمسئولية مجتمعٌ قويٌّ: «الملتزمُ» نعت سببي، «أفرادُه» فاعل لاسم الفاعل.</p></details></div><div class="box"><h2>العطف</h2><ol><li><b>العطف:</b> ربط لفظ بلفظ بواسطة حرف، فيتبع المعطوفُ المعطوفَ عليه في الإعراب. وقد تُعطف جملة على جملة.</li><li>حروفه: <b>الواو</b> (مطلق الجمع)، <b>الفاء</b> (الترتيب والتعقيب)، <b>ثم</b> (الترتيب والتراخي)، <b>أو</b> (التخيير أو الشك)، <b>لكنْ</b> و<b>بل</b> (الاستدراك والإضراب)، <b>لا</b> (النفي)، <b>حتى</b> (الغاية).</li></ol><p>«أن يكون الدليلُ هو الحاكمَ، وأن تكون الحجةُ هي الفيصلَ».</p><details><summary>الشرح</summary><p>الأداة: الواو. المعطوف: جملة «أن تكون الحجة هي الفيصل». الدلالة البلاغية: التأكيد والجمع لإحكام قاعدة التفكير.</p></details><p>«غير خائف من سلطانٍ يعاقبه، أو جمهورٍ يخاصمه، أو عادةٍ تأسره».</p><details><summary>الشرح</summary><p>«جمهورٍ» و«عادةٍ» معطوفان على «سلطانٍ» بـ«أو» مجروران، وكل منها منعوت بجملة فعلية.</p></details></div><div class="box"><h2>النعت والعطف في الأبيات</h2><ol><li>النعت الحقيقي يطابق منعوته في كل شيء، والسببي يصف ما بعده ويلزم الإفراد.</li><li>الواو لمطلق الجمع والمشاركة، وثم للترتيب والتراخي، والفاء للترتيب والتعقيب.</li><li>النعت الجملة بعد النكرة: «من كساءٍ يبلى ومالٍ ينفد»: «يبلى» و«ينفد» جملتان في محل جر نعت.</li></ol><p>«أنت في البردة الموشاة مثلي في كسائي الرديم». حدد النعتين ونوعهما.</p><details><summary>الشرح</summary><p>المنعوت الأول: البردة، نعته: الموشاة (حقيقي مجرور). المنعوت الثاني: كسائي، نعته: الرديم (حقيقي مجرور). الأثر: رسم مقابلة حادة بين ثوب الغني المزخرف وثوب الفقير البالي ثم التسوية بينهما.</p></details><p>«تشقى وتسعد» و«من كساءٍ يبلى ومالٍ ينفد». ما أثر العطف بالواو؟</p><details><summary>الشرح</summary><p>يؤكد مطلق الجمع والمشاركة في تقلبات الحياة وحتمية الفناء (لا التخيير ولا الترتيب).</p></details><p>صغ جملة فيها نعت سببي ومعطوف بحرف يفيد الترتيب والتراخي.</p><details><summary>الشرح</summary><p>يا أخي، إنّ القلبَ الواسعةَ محبتُه يصفح ثم يُحسنُ: «الواسعةَ» نعت سببي منصوب، و«يحسن» معطوف بثم (ترتيب وتراخٍ).</p></details></div><div class="box"><h2>تدريب</h2><p>«يعجبني المجتمع عدلُه» كلمة «عدله»:</p><ol><li>بدل اشتمال</li><li>بدل بعض من كل</li><li>بدل كل من كل</li><li>نعت</li></ol><details><summary>تحقق من الإجابة</summary><p>بدل اشتمال</p></details><p>«في مجتمع عادلةٍ قوانينُه» نوع النعت:</p><ol><li>جملة</li><li>حقيقي</li><li>شبه جملة</li><li>سببي</li></ol><details><summary>تحقق من الإجابة</summary><p>سببي</p></details><p>«البردة الموشاة» النعت:</p><ol><li>سببي</li><li>جملة</li><li>بدل</li><li>حقيقي</li></ol><details><summary>تحقق من الإجابة</summary><p>حقيقي</p></details><p>يُشترط في النعت الجملة:</p><ol><li>أن تكون اسمية فقط</li><li>أن يكون المنعوت معرفة</li><li>أن يكون المنعوت نكرة وفيها ضمير رابط</li><li>ألا يكون فيها ضمير</li></ol><details><summary>تحقق من الإجابة</summary><p>أن يكون المنعوت نكرة وفيها ضمير رابط</p></details><p>«من كساءٍ يبلى» جملة «يبلى»:</p><ol><li>خبر</li><li>حال</li><li>في محل جر نعت لكساء</li><li>بدل</li></ol><details><summary>تحقق من الإجابة</summary><p>في محل جر نعت لكساء</p></details><p>«الفاروقُ عمرُ أقام العدل» كلمة «عمر»:</p><ol><li>خبر</li><li>بدل اشتمال</li><li>نعت</li><li>بدل مطابق</li></ol><details><summary>تحقق من الإجابة</summary><p>بدل مطابق</p></details><p>النعت السببي يلزم:</p><ol><li>التذكير دائمًا</li><li>التثنية</li><li>الإفراد</li><li>الجمع</li></ol><details><summary>تحقق من الإجابة</summary><p>الإفراد</p></details><p>أثر العطف بالواو في «تشقى وتسعد»:</p><ol><li>الاستدراك</li><li>مطلق الجمع والمشاركة في تقلبات الحياة</li><li>الترتيب والسرعة</li><li>التخيير</li></ol><details><summary>تحقق من الإجابة</summary><p>مطلق الجمع والمشاركة في تقلبات الحياة</p></details><p>«تحمي الدولةُ الحقوقَ، حقوقَ المواطنين، بقوانينَ عادلةٍ تصون الكرامة». استخرج: بدلًا وحدد نوعه، ونعتًا مفردًا، ونعتًا جملة، وأعرب النعت الجملة.</p><details><summary>نموذج الإجابة</summary><ul><li>البدل: «حقوقَ» بدل كل من كل منصوب. (1)</li><li>النعت المفرد: «عادلةٍ» مجرور. (1)</li><li>النعت الجملة: «تصون الكرامة». (1)</li><li>إعرابها: جملة فعلية في محل جر نعت لـ«قوانين»، والرابط الضمير المستتر. (1)</li></ul></details><p>(أ) حدد النعت ونوعه وأعرب ما بعده: «احترمتُ عالمًا صادقةً آراؤه». (ب) صوّب: «نعيش في وطنٍ متماسكين أبناؤه».</p><details><summary>نموذج الإجابة</summary><ul><li>(أ) «صادقةً» نعت سببي منصوب. (1)</li><li>«آراؤه» فاعل لاسم الفاعل «صادقة» مرفوع، والهاء مضاف إليه. (1)</li><li>(ب) «متماسكٍ أبناؤه»: النعت السببي يلزم الإفراد ويُجر تبعًا لـ«وطن». (1)</li></ul></details><p>حدّد النعتين ونوعهما في «أنت في البردة الموشاة مثلي في كسائي الرديم».</p><details><summary>نموذج الإجابة</summary><ul><li>الموشاة: نعت حقيقي لـ«البردة». (1)</li><li>الرديم: نعت حقيقي لـ«كسائي». (1)</li></ul></details></div></section></div>
+<script>
+{
+const D=[{"id": "u3-grammar", "unit": 3, "no": 1, "title": "النعت والبدل والعطف", "src": "مسار النحو · الوحدة الثالثة", "big": "اسأل أولًا عن وظيفة التابع: هل يصف اسمًا، أم يعيّن المقصود بالحكم، أم يرتبط بما قبله بحرف عطف؟ ثم أعربه.", "q": "كيف تميّز بين النعت والبدل والمعطوف إذا تشابهت حركاتها؟", "points": [["النعت", "الحقيقي يصف الاسم نفسه. السببي يصف ما بعده، ويرتبط بالمنعوت بضمير. والنعت الجملة بعد نكرة وفيه رابط."], ["البدل", "تابع مقصود بالحكم. قد يكون مطابقًا، أو بعضًا من كل، أو اشتمالًا. الضمير رابط في بدل البعض والاشتمال."], ["العطف", "المعطوف يتبع المعطوف عليه في الإعراب. الواو للجمع، والفاء للترتيب والتعقيب، وثم للترتيب والتراخي."]], "terms": [["النعت", "تابع يذكر صفة."], ["المنعوت", "الاسم الذي اتصل به الوصف."], ["البدل", "تابع مقصود بالحكم."], ["العطف", "ربط لفظ بلفظ أو جملة بجملة بحرف عطف."]], "lang": [{"k": "نحو", "t": "النعت والبدل", "steps": ["<b>النعت:<\/b> تابع يصف ما قبله. <b>النعت المفرد<\/b> يطابق المنعوت في الإعراب والتذكير والتأنيث والتعريف والتنكير والعدد: «مبادئ إنسانيةً عامةً».", "<b>النعت الجملة:<\/b> فعلية («نصّ الإعلان على حقوقٍ تصون الكرامة»)، أو اسمية («يحب الفرد مجتمعًا قوانينه عادلة»). <b>شبه الجملة:<\/b> («تسعى الدول إلى عدالةٍ فوق الشبهات»). ويشترط في النعت الجملة: أن يكون المنعوت <b>نكرة<\/b>، وأن تشتمل على <b>ضمير رابط<\/b> يعود على المنعوت ويطابقه.", "<b>البدل:<\/b> تابع مقصود بالحكم بلا واسطة بينه وبين المتبوع، يوضحه ويتبعه في الإعراب. أنواعه: (1) <b>بدل كل من كل (مطابق):<\/b> «الفاروقُ عمرُ أقام العدل». (2) <b>بدل بعض من كل:<\/b> «قرأت دستور الدولة معظمَه». (3) <b>بدل اشتمال:<\/b> «يعجبني المجتمعُ عدلُه».", "يشترط في بدل البعض وبدل الاشتمال أن يتصل كل منهما <b>بضمير يعود على المبدل منه<\/b>.", "<b>للتفريق:<\/b> النعت صفة مشتقة غالبًا (عادل، إنسانية)، والبدل اسم جامد غالبًا يمكن أن يحل محل المبدل منه (احذف الأول: «أقام عمرُ العدل» يستقيم المعنى ← بدل)."], "ex": [["«يسعى المجتمعُ العادلُ إلى حماية الإنسانِ، إنسانِ العصر الحديث، من أي ظلم». استخرج نعتًا وبدلًا.", "النعت: «العادلُ» مرفوع تبعًا لـ«المجتمعُ». البدل: «إنسانِ» بدل كل من كل من «الإنسانِ» مجرور مثله."], ["«يؤكد الإعلان العالمي مبادئَ إنسانيةً عامةً».", "«العالميُّ»: نعت مرفوع. «إنسانيةً» و«عامةً»: نعتان منصوبان لـ«مبادئ»."], ["«قرأتُ الدستورَ معظمَه».", "«معظمَه»: بدل بعض من كل منصوب، والهاء ضمير يعود على المبدل منه."], ["«أعجبني القاضي عدلُه».", "«عدلُه»: بدل اشتمال مرفوع، متصل بضمير يعود على القاضي."], ["اختر النعت الصحيح: «حكمٌ (...)» (عادلةٌ - عادلٌ - عادلًا - عادلٍ).", "«عادلٌ»: يطابق المنعوت «حكمٌ» في الرفع والتذكير والتنكير."]]}, {"k": "نحو", "t": "النعت الحقيقي والنعت السببي", "steps": ["<b>النعت الحقيقي:<\/b> يصف اسمًا قبله ويطابقه تمامًا في (الإعراب، والنوع، والعدد، والتعيين): «نقدّر الحريةَ الفكريةَ».", "<b>النعت السببي:<\/b> يصف اسمًا <b>بعده<\/b> مرتبطًا بالمنعوت بضمير. يطابق <b>ما قبله<\/b> في الإعراب والتعيين، ويطابق <b>ما بعده<\/b> في التذكير والتأنيث، و<b>يلزم الإفراد<\/b> دائمًا ولو كان ما بعده مثنى أو جمعًا: «يعيش المواطن في دولةٍ مصانةٍ حقوقُها».", "إعراب ما بعد النعت السببي: <b>فاعل<\/b> (أو نائب فاعل) للنعت لأنه مشتق يعمل عمل فعله: «حقوقُها» نائب فاعل لاسم المفعول «مصانة».", "اختبار سريع: إذا جاء بعد النعت اسم مرفوع فيه ضمير يعود على المنعوت فهو سببي."], "ex": [["«الحرية الفكرية أساس نهضة الأمم».", "المنعوت: الحرية، النعت: الفكرية (نعت حقيقي مرفوع)."], ["«يطمئن الإنسان في مجتمعٍ عادلةٍ قوانينُه».", "المنعوت: مجتمع، النعت: عادلة (نعت سببي مجرور مثله، مؤنث لأن «قوانينه» بعده جمع تكسير مؤنث، ومفرد). «قوانينُه»: فاعل لاسم الفاعل «عادلة»."], ["صوّب: «يطمئن الإنسان في مجتمعٍ عادلين قضاتُه».", "الصواب: «عادلٍ قضاتُه»؛ النعت السببي يلزم الإفراد، ويُذكّر هنا لأن «قضاته» جمع مذكر، ويُجر تبعًا لـ«مجتمع»."], ["صغ جملة عن الالتزام بالمسئولية فيها نعت سببي.", "المجتمعُ الملتزمُ أفرادُه بالمسئولية مجتمعٌ قويٌّ: «الملتزمُ» نعت سببي، «أفرادُه» فاعل لاسم الفاعل."]]}, {"k": "نحو", "t": "العطف", "steps": ["<b>العطف:<\/b> ربط لفظ بلفظ بواسطة حرف، فيتبع المعطوفُ المعطوفَ عليه في الإعراب. وقد تُعطف جملة على جملة.", "حروفه: <b>الواو<\/b> (مطلق الجمع)، <b>الفاء<\/b> (الترتيب والتعقيب)، <b>ثم<\/b> (الترتيب والتراخي)، <b>أو<\/b> (التخيير أو الشك)، <b>لكنْ<\/b> و<b>بل<\/b> (الاستدراك والإضراب)، <b>لا<\/b> (النفي)، <b>حتى<\/b> (الغاية)."], "ex": [["«أن يكون الدليلُ هو الحاكمَ، وأن تكون الحجةُ هي الفيصلَ».", "الأداة: الواو. المعطوف: جملة «أن تكون الحجة هي الفيصل». الدلالة البلاغية: التأكيد والجمع لإحكام قاعدة التفكير."], ["«غير خائف من سلطانٍ يعاقبه، أو جمهورٍ يخاصمه، أو عادةٍ تأسره».", "«جمهورٍ» و«عادةٍ» معطوفان على «سلطانٍ» بـ«أو» مجروران، وكل منها منعوت بجملة فعلية."]]}, {"k": "نحو", "t": "النعت والعطف في الأبيات", "steps": ["النعت الحقيقي يطابق منعوته في كل شيء، والسببي يصف ما بعده ويلزم الإفراد.", "الواو لمطلق الجمع والمشاركة، وثم للترتيب والتراخي، والفاء للترتيب والتعقيب.", "النعت الجملة بعد النكرة: «من كساءٍ يبلى ومالٍ ينفد»: «يبلى» و«ينفد» جملتان في محل جر نعت."], "ex": [["«أنت في البردة الموشاة مثلي في كسائي الرديم». حدد النعتين ونوعهما.", "المنعوت الأول: البردة، نعته: الموشاة (حقيقي مجرور). المنعوت الثاني: كسائي، نعته: الرديم (حقيقي مجرور). الأثر: رسم مقابلة حادة بين ثوب الغني المزخرف وثوب الفقير البالي ثم التسوية بينهما."], ["«تشقى وتسعد» و«من كساءٍ يبلى ومالٍ ينفد». ما أثر العطف بالواو؟", "يؤكد مطلق الجمع والمشاركة في تقلبات الحياة وحتمية الفناء (لا التخيير ولا الترتيب)."], ["صغ جملة فيها نعت سببي ومعطوف بحرف يفيد الترتيب والتراخي.", "يا أخي، إنّ القلبَ الواسعةَ محبتُه يصفح ثم يُحسنُ: «الواسعةَ» نعت سببي منصوب، و«يحسن» معطوف بثم (ترتيب وتراخٍ)."]]}], "tips": ["البدل بعض/اشتمال لا بد فيه من <b>ضمير<\/b> يعود على المبدل منه (معظمَه، عدلُه). والنعت الجملة منعوته <b>نكرة<\/b> وفيها <b>رابط<\/b>.", "النعت السببي: <b>مفرد دائمًا<\/b>، يطابق ما قبله إعرابًا وتعيينًا، وما بعده تذكيرًا وتأنيثًا، وما بعده فاعل له.", "العطف بالواو في «تشقى وتسعد» = <b>مطلق الجمع والمشاركة<\/b> في تقلبات الحياة."], "examples": [{"k": "نحو", "q": "اكتب فقرة استهلالية لكلمة إذاعية «حرية التعبير لا تعني الإساءة» توظف نعتًا جملة وكلمة فيها همزة متوسطة.", "a": ["زملائي الأعزاء، الكلمة مسئولية، ورب كلمةٍ <u>تبني جسور الثقة<\/u> بين الناس.", "النعت الجملة: «تبني جسور الثقة» جملة فعلية في محل جر نعت لـ«كلمة» (نكرة)، والرابط الضمير المستتر (هي).", "الهمزة المتوسطة: «مسئولية» و«الإساءة»."]}, {"k": "نحو", "q": "حدد نوع النعت: (أ) «نقدّر الحرية الفكرية». (ب) «يعيش المواطن في دولة مصانةٍ حقوقُها».", "a": ["(أ) «الفكرية» نعت حقيقي يصف المنعوت نفسه ويطابقه في كل شيء.", "(ب) «مصانةٍ» نعت سببي: يصف «حقوقها» (ما بعده) المرتبط بالمنعوت بضمير.", "وقد طابق «دولة» في الجر والتنكير، وطابق «حقوقها» في التأنيث، وجاء مفردًا."]}], "practice": [{"q": "«يعجبني المجتمع عدلُه» كلمة «عدله»:", "o": ["بدل اشتمال", "بدل بعض من كل", "بدل كل من كل", "نعت"], "a": 0, "w": "العدل صفة يشتمل عليها المجتمع."}, {"q": "«في مجتمع عادلةٍ قوانينُه» نوع النعت:", "o": ["جملة", "حقيقي", "شبه جملة", "سببي"], "a": 3, "w": "يصف ما بعده."}, {"q": "«البردة الموشاة» النعت:", "o": ["سببي", "جملة", "بدل", "حقيقي"], "a": 3, "w": "يصف المنعوت نفسه."}, {"q": "يُشترط في النعت الجملة:", "o": ["أن تكون اسمية فقط", "أن يكون المنعوت معرفة", "أن يكون المنعوت نكرة وفيها ضمير رابط", "ألا يكون فيها ضمير"], "a": 2, "w": "الجمل بعد النكرات صفات."}, {"q": "«من كساءٍ يبلى» جملة «يبلى»:", "o": ["خبر", "حال", "في محل جر نعت لكساء", "بدل"], "a": 2, "w": "جملة بعد نكرة."}], "quiz": {"mcq": [{"q": "«الفاروقُ عمرُ أقام العدل» كلمة «عمر»:", "o": ["خبر", "بدل اشتمال", "نعت", "بدل مطابق"], "a": 3, "w": "بدل كل من كل."}, {"q": "النعت السببي يلزم:", "o": ["التذكير دائمًا", "التثنية", "الإفراد", "الجمع"], "a": 2, "w": "مهما كان ما بعده."}, {"q": "أثر العطف بالواو في «تشقى وتسعد»:", "o": ["الاستدراك", "مطلق الجمع والمشاركة في تقلبات الحياة", "الترتيب والسرعة", "التخيير"], "a": 1, "w": "كما في الكتاب."}], "wr": [{"k": "نحو", "q": "«تحمي الدولةُ الحقوقَ، حقوقَ المواطنين، بقوانينَ عادلةٍ تصون الكرامة». استخرج: بدلًا وحدد نوعه، ونعتًا مفردًا، ونعتًا جملة، وأعرب النعت الجملة.", "m": 4, "s": ["البدل: «حقوقَ» بدل كل من كل منصوب. (1)", "النعت المفرد: «عادلةٍ» مجرور. (1)", "النعت الجملة: «تصون الكرامة». (1)", "إعرابها: جملة فعلية في محل جر نعت لـ«قوانين»، والرابط الضمير المستتر. (1)"]}, {"k": "نحو", "q": "(أ) حدد النعت ونوعه وأعرب ما بعده: «احترمتُ عالمًا صادقةً آراؤه». (ب) صوّب: «نعيش في وطنٍ متماسكين أبناؤه».", "m": 3, "s": ["(أ) «صادقةً» نعت سببي منصوب. (1)", "«آراؤه» فاعل لاسم الفاعل «صادقة» مرفوع، والهاء مضاف إليه. (1)", "(ب) «متماسكٍ أبناؤه»: النعت السببي يلزم الإفراد ويُجر تبعًا لـ«وطن». (1)"]}, {"k": "نحو", "q": "حدّد النعتين ونوعهما في «أنت في البردة الموشاة مثلي في كسائي الرديم».", "m": 2, "s": ["الموشاة: نعت حقيقي لـ«البردة». (1)", "الرديم: نعت حقيقي لـ«كسائي». (1)"]}]}, "story": false}];
+const UNITS=[{"n": 1, "part": 1, "s": "العلم والضمير", "t": "العلم والضمير"}, {"n": 2, "part": 1, "s": "الكلمة الرقمية", "t": "سلطان الكلمة الرقمية"}, {"n": 3, "part": 1, "s": "الإنسان وكرامته", "t": "الإنسان وكرامته"}, {"n": 7, "part": 1, "s": "روائع الأدب (1)", "t": "روائع الأدب العربي: أعمال الفصل الدراسي الأول"}, {"n": 4, "part": 2, "s": "بناء الوعي", "t": "بناء الوعي"}, {"n": 5, "part": 2, "s": "التفاوض والقيادة", "t": "فن التفاوض والقيادة"}, {"n": 6, "part": 2, "s": "الثقافة", "t": "الثقافة أسلوب حياة"}, {"n": 8, "part": 2, "s": "روائع الأدب (2)", "t": "روائع الأدب العربي: أعمال الفصل الدراسي الثاني"}];
+const CUR="u3-grammar",MP=true;
+const LINK=id=>MP?(CUR?'':'l/')+id+'.html':'#'+id;
+const HOME=MP?(CUR?'../index.html':'#'):'#home';
+const COL=['#2c4aa8','#1e7f86','#7a3fa0','#a5492f','#2f7a4a','#8a6a12','#5a4b8a','#3d6b8f'];
+const $=s=>document.querySelector(s);
+const app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem('arab-eb:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('arab-eb:'+k,JSON.stringify(v))}catch(e){}}};
+let prog=store.get('prog',{});
+const LET=['أ','ب','ج','د'];
+const byId=Object.fromEntries(D.map(l=>[l.id,l]));
+const TAGS={'نحو':'n','بلاغة':'b','إملاء':'m','كتابة':'k','قراءة':'r','صرف':'n','تحدث':'k','قضية':'r','فن':'b'};
+const uname=u=>u.n>6?'روائع الأدب':'الوحدة '+u.n;
+const quizMax=l=>l.quiz.mcq.length+l.quiz.wr.reduce((a,w)=>a+w.m,0);
+const pr=id=>prog[id]||{};
+const lessonsDone=()=>D.filter(l=>pr(l.id).best!=null).length;
+function ring(p){const r=40,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="#3fd1c3" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" font-family="IBM Plex Sans Arabic">${Math.round(p*100)}%</text></svg>`}
+function home(){
+  document.title='شرح اللغة العربية التفاعلي';
+  const done=lessonsDone();
+  const river=UNITS.map((u,i)=>{const ls=D.filter(l=>l.unit===u.n);return `<div class="era" style="flex:${Math.max(ls.length,3)};background:${COL[i%COL.length]}"><div class="en" title="${u.t}">${u.s}</div><div class="dots">${ls.map(l=>`<a class="dot ${pr(l.id).best!=null?'done':''}" href="${LINK(l.id)}" title="${l.title}" aria-label="${uname(u)} الدرس ${l.no}: ${l.title}">${l.no}</a>`).join('')}</div><div class="ed">${u.part===1?'الفصل الأول':'الفصل الثاني'}</div></div>`}).join('');
+  app.innerHTML=`<header class="band"><div class="wrap"><div class="hero"><div><h1>شرح اللغة العربية التفاعلي</h1><p>كل درس من كتاب الوزارة في صفحة واحدة: الفكرة الرئيسة، النص خطوة بخطوة، المفردات، النحو وقواعد النحو، الحيل، أمثلة محلولة بأسلوب أسئلة البكالوريا، تدريب بتصحيح فوري، وامتحان في نهاية الدرس بنموذج إجابة وتوزيع درجات.</p><div class="stats"><span class="chip">6 وحدات + روائع الأدب</span><span class="chip">${D.length} درسًا</span><span class="chip">${D.reduce((a,l)=>a+l.quiz.mcq.length+l.quiz.wr.length,0)} سؤال امتحان</span></div></div><div class="ringbox">${ring(done/D.length)}<div>أنهيت امتحان<br><b style="color:#fff">${done} من ${D.length}</b> درسًا</div></div></div>
+  <div class="river"><div class="rlabel">خريطة المنهج: اضغط على رقم أي درس لتفتحه</div><div class="eras">${river}</div><div class="nile"></div></div></div></header>
+  <main class="wrap"><label for="q" class="sr" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">ابحث</label><input type="search" id="q" placeholder="ابحث عن درس أو قاعدة أو كاتب… مثل: الأسماء الخمسة، الكناية، الهمزة، عودة الروح" autocomplete="off"><div id="list"></div></main><div class="foot">المحتوى مأخوذ من كتاب اللغة العربية (البكالوريا المصرية، الصف الثاني، الجزءان الأول والثاني) وكتاب روائع الأدب العربي وكتاب الأداءات والتقييمات، مع شرح وإضافات من المعلم. تقدمك يحفظ على هذا الجهاز فقط.</div>`;
+  const draw=term=>{
+    const t=(term||'').trim();
+    let html='',lastPart=0;
+    UNITS.forEach(u=>{
+      const ls=D.filter(l=>l.unit===u.n&&(!t||(l.title+l.src+l.big+l.points.map(p=>p[0]+p[1]).join(' ')+l.terms.map(x=>x[0]).join(' ')+l.lang.map(x=>x.k+' '+x.t).join(' ')).includes(t)));
+      if(!ls.length)return;
+      if(u.part!==lastPart){html+=`<div class="part">${u.part===1?'الجزء الأول (الفصل الدراسي الأول)':'الجزء الثاني (الفصل الدراسي الثاني)'}</div>`;lastPart=u.part}
+      html+=`<section class="unit"><h2>${uname(u)}: ${u.t}<small>${ls.length} دروس</small></h2><div class="grid">${ls.map(card).join('')}</div></section>`});
+    $('#list').innerHTML=html||`<p class="empty">لا توجد نتائج لـ«${t.replace(/[<>&"]/g,'')}». جرّب كلمة أخرى.</p>`};
+  const q=$('#q');q.value=store.get('search','');draw(q.value);
+  q.addEventListener('input',()=>{store.set('search',q.value);draw(q.value)});
+  window.scrollTo(0,store.get('homeY',0));
+}
+function card(l){const p=pr(l.id),m=quizMax(l);const pct=p.best!=null?Math.round(p.best/m*100):0;
+  return `<a class="card" href="${LINK(l.id)}"><div class="no">الدرس ${l.no}</div><h3>${l.title}</h3><div class="t2">${l.src}</div><div class="st"><span>${l.lang.length} قواعد · ${l.examples.length} أمثلة · امتحان ${m} درجة</span><span>${p.best!=null?`<b style="color:var(--ok)">أفضل نتيجة ${p.best}/${m}</b>`:'لم يُمتحن بعد'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></a>`}
+function lesson(l){
+  document.title=l.title+' | شرح اللغة العربية';
+  const u=UNITS.find(x=>x.n===l.unit),i=D.indexOf(l),prev=D[i-1],next=D[i+1];
+  const secs=[['s-big','الفكرة'],['s-pts',l.story?'الأحداث':'النص خطوة بخطوة'],['s-terms',l.story?'الشخصيات':'المفردات'],['s-tl',l.story?'القضايا والفن':'القواعد'],['s-tips','حيل وتريكات'],['s-ex','أمثلة محلولة'],['s-pr','تدريب'],['s-quiz','امتحان الدرس']];
+  app.innerHTML=`<div class="top"><div class="wrap"><div class="ttl">النحو · ${l.title}</div></div><nav class="secnav" aria-label="أقسام الدرس">${secs.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</nav></div>
+  <header class="lhead" id="s-big"><div class="wrap"><div class="no">النحو · الوحدة الثالثة</div><h1>${l.title}</h1><span class="era">${l.src}</span><div class="big"><div><h3>الفكرة الرئيسة</h3>${l.big}</div><div><h3>${l.story?'سؤال للتفكير':'السؤال المحوري'}</h3>${l.q}</div></div></div></header>
+  <main class="wrap">
+  <section class="box" id="s-pts"><h2>${l.story?'الأحداث خطوة بخطوة':'النص خطوة بخطوة'}<small>${l.points.length} خطوات</small></h2><ol class="pts">${l.points.map(p=>`<li><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('')}</ol></section>
+  <section class="box" id="s-terms"><h2>${l.story?'الشخصيات':'المفردات والسياق'}<small>اضغط «اختبر نفسك» لإخفاء المعاني</small></h2><div class="row" style="margin:0 0 12px"><button class="btn" id="hideT" aria-pressed="false">اختبر نفسك</button></div><div class="terms" id="terms">${l.terms.map(t=>`<button class="term"><strong>${t[0]}</strong><span>${t[1]}</span></button>`).join('')}</div></section>
+  <section class="box" id="s-tl"><h2>${l.story?'القضايا والسمات الفنية':'قواعد النحو'}<small>${l.story?'':'اقرأ القاعدة خطوة بخطوة ثم اضغط على المثال لترى تحليله'}</small></h2><div class="lang">${l.lang.map((g,gi)=>`<article class="lg"><span class="tag t-${TAGS[g.k]||'x'}">${g.k}</span><h3>${g.t}</h3>${g.steps?`<ol class="lsteps">${g.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}${g.body?`<div class="lbody">${g.body}</div>`:''}${g.ex&&g.ex.length?`<div class="lex">${g.ex.map(x=>`<button class="lx" aria-expanded="false"><span class="lq">${x[0]}</span><span class="la">${x[1]}</span></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>
+  <section class="box" id="s-tips"><h2>Tips &amp; Tricks<small>حيل للحفظ وتجنب أخطاء الامتحان</small></h2><ul class="tips">${l.tips.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  <section class="box" id="s-ex"><h2>أمثلة محلولة<small>اضغط لكشف خطوات الحل واحدة تلو الأخرى</small></h2>${l.examples.map((e,k)=>`<div class="ex"><span class="k">${e.k}</span><p class="q">${e.q}</p><ol class="steps" id="st${k}"></ol><div class="row" style="margin-top:10px"><button class="btn pri" data-step="${k}">اكشف الخطوة الأولى</button><button class="btn" data-all="${k}">اكشف الحل كاملًا</button></div></div>`).join('')}</section>
+  <section class="box" id="s-pr"><h2>تدريب سريع<small>تصحيح فوري مع التفسير</small></h2>${l.practice.map((q,k)=>`<div class="q" data-pr="${k}"><p class="qq">${k+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fbx"></div></div>`).join('')}</section>
+  <section class="box" id="s-quiz" style="padding:0;border:0;background:none"><div class="paper"><div class="ph"><h2>امتحان على الدرس</h2><span class="chip">الدرجة الكلية: ${quizMax(l)}</span></div><div class="pb" id="paper"></div></div></section>
+  </main>`;
+  window.scrollTo(0,0);
+  app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+  const tb=$('#hideT'),tw=$('#terms');
+  tb.addEventListener('click',()=>{const on=tw.classList.toggle('hide');tb.setAttribute('aria-pressed',on);tb.textContent=on?'أظهر كل التعريفات':'اختبر نفسك';tw.querySelectorAll('.term').forEach(t=>t.classList.remove('open'))});
+  tw.querySelectorAll('.term').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+  app.querySelectorAll('.lx').forEach(x=>x.addEventListener('click',()=>{const o=x.classList.toggle('open');x.setAttribute('aria-expanded',o)}));
+  l.examples.forEach((e,k)=>{let n=0;const ol=document.getElementById('st'+k),b=app.querySelector(`[data-step="${k}"]`),ba=app.querySelector(`[data-all="${k}"]`);
+    const show=()=>{ol.insertAdjacentHTML('beforeend',`<li><b class="s">${n+1}</b>${e.a[n]}</li>`);n++;if(n>=e.a.length){b.disabled=true;ba.disabled=true;b.textContent='اكتمل الحل'}else b.textContent='الخطوة التالية'};
+    b.addEventListener('click',show);ba.addEventListener('click',()=>{while(n<e.a.length)show()})});
+  app.querySelectorAll('[data-pr]').forEach(box=>{const q=l.practice[+box.dataset.pr];box.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    if(box.dataset.done)return;box.dataset.done=1;const j=+o.dataset.j,ok=j===q.a;
+    box.querySelectorAll('.opt').forEach((x,xi)=>{if(xi===q.a)x.classList.add('right');else if(xi===j)x.classList.add('wrong');x.setAttribute('aria-disabled','true')});
+    box.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?'إجابة صحيحة.':'إجابة غير صحيحة، الصحيح: '+LET[q.a]+'.'}</b> <span>${q.w||''}</span></div>`}))});
+  quiz(l);
+}
+function quiz(l){
+  const P=$('#paper'),Q=l.quiz;let ans={};
+  const render=()=>{P.innerHTML=`<p style="margin-top:0;color:var(--mute)">أجب عن كل الأسئلة ثم اضغط «سلّم الإجابة». الاختيار من متعدد يصحح تلقائيًا، والأسئلة المقالية تقارن إجابتك فيها بنموذج الإجابة وتحسب درجتك بنفسك.</p>
+    <div class="sec">أولًا: اختر الإجابة الصحيحة (${Q.mcq.length} درجات)</div>${Q.mcq.map((q,k)=>`<div class="q" data-mq="${k}"><p class="qq">${k+1}. ${q.q} <span class="mk">(درجة)</span></p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fbx"></div></div>`).join('')}
+    <div class="sec">ثانيًا: أجب عن الأسئلة الآتية (${Q.wr.reduce((a,w)=>a+w.m,0)} درجة)</div>${Q.wr.map((w,k)=>`<div class="q" data-wq="${k}"><p class="qq">${Q.mcq.length+k+1}. <span style="color:var(--gold)">[${w.k}]</span> ${w.q} <span class="mk">(${w.m} درجات)</span></p><label for="ta${k}" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">إجابتك</label><textarea id="ta${k}" placeholder="اكتب إجابتك هنا…"></textarea><div class="schx"></div></div>`).join('')}
+    <div class="row"><button class="btn pri" id="submit">سلّم الإجابة</button></div><div id="res"></div>`;
+    P.querySelectorAll('[data-mq]').forEach(box=>box.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(P.dataset.sub)return;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');ans[box.dataset.mq]=+o.dataset.j})));
+    $('#submit').addEventListener('click',submit)};
+  const submit=()=>{
+    const un=Q.mcq.length-Object.keys(ans).length;
+    const btn=$('#submit');
+    if(un>0&&!btn.dataset.warned){btn.dataset.warned=1;btn.textContent=`باقي ${un} سؤال اختيار بلا إجابة، اضغط مرة أخرى للتسليم`;return}
+    P.dataset.sub=1;btn.remove();let mc=0;
+    P.querySelectorAll('[data-mq]').forEach(box=>{const k=+box.dataset.mq,q=Q.mcq[k],j=ans[k],ok=j===q.a;if(ok)mc++;
+      box.querySelectorAll('.opt').forEach((x,xi)=>{if(xi===q.a)x.classList.add('right');else if(xi===j)x.classList.add('wrong')});
+      box.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?'صحيح (1/1)':j==null?'لم تُجب (0/1)':'خطأ (0/1)، الصحيح: '+LET[q.a]}</b> <span>${q.w||''}</span></div>`});
+    P.querySelectorAll('[data-wq]').forEach(box=>{const w=Q.wr[+box.dataset.wq];box.querySelector('textarea').readOnly=true;
+      box.querySelector('.schx').innerHTML=`<div class="scheme"><h4>نموذج الإجابة وتوزيع الدرجات: علّم النقاط الموجودة في إجابتك</h4>${w.s.map((s,si)=>`<label><input type="checkbox" data-pts="${(s.match(/\((\d)\)\s*\.?$/)||[0,1])[1]}">${s}</label>`).join('')}</div>`});
+    const upd=()=>{let wr=0;P.querySelectorAll('[data-pts]').forEach(c=>{if(c.checked)wr+=+c.dataset.pts});const tot=mc+wr,m=quizMax(l);
+      const p=prog[l.id]||{};p.last=tot;p.best=Math.max(p.best??0,tot);prog[l.id]=p;store.set('prog',prog);
+      const pct=tot/m;$('#res').innerHTML=`<div class="score"><div class="n">${tot} / ${m}</div><div>الاختيار من متعدد: <b>${mc}/${Q.mcq.length}</b> · المقالي: <b>${wr}/${m-Q.mcq.length}</b><br>${pct>=.85?'ممتاز، أنت جاهز لامتحان هذا الدرس.':pct>=.6?'جيد. راجع النقاط التي فاتتك في نموذج الإجابة ثم أعد المحاولة.':'راجع «أهم النقاط» و«الحيل» ثم أعد الامتحان.'}</div></div><div class="row"><button class="btn" id="again">أعد الامتحان</button><button class="btn" data-go2="s-pts">راجع أهم النقاط</button></div>`;
+      $('#again').addEventListener('click',()=>{delete P.dataset.sub;ans={};render();$('#s-quiz').scrollIntoView()});
+      app.querySelector('[data-go2]').addEventListener('click',()=>$('#s-pts').scrollIntoView())};
+    P.querySelectorAll('[data-pts]').forEach(c=>c.addEventListener('change',upd));upd()};
+  render()}
+function route(){const h=CUR||location.hash.slice(1);app.classList.remove('static');if(byId[h])lesson(byId[h]);else home()}
+window.addEventListener('scroll',()=>{if(!CUR&&!byId[location.hash.slice(1)])store.set('homeY',window.scrollY)},{passive:true});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
