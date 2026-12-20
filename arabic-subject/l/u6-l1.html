@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>المثقف في العصر الرقمي | شرح اللغة العربية</title>
+<meta content="دليل مذاكرة تفاعلي لمادة اللغة العربية للصف الثاني بالبكالوريا المصرية: كل دروس الوحدات الست وروائع الأدب. كل درس صفحة فيها الفكرة الرئيسة والنص خطوة بخطوة والمفردات والقواعد النحوية والبلاغية والإملائية والحيل وأمثلة محلولة وتدريب بتصحيح فوري وامتحان نهاية الدرس بنموذج إجابة وتوزيع درجات." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Reem+Kufi:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE everyday study companion: calm, exam-focused, proud of the subject
+   IDEA a manuscript study guide: the year as a strip of unit colour fields, each lesson a station on it
+   PICTURE home = curriculum strip band, units as colour fields, lessons as stations; lesson = a study panel then an exam paper
+   COLOUR lapis #1b2f78 bands, limestone ground, faience turquoise accent, carnelian for mistakes
+   TYPE Reem Kufi display + IBM Plex Sans Arabic text
+   LAYOUT one column up to 1040px; sticky back bar with section chips; stacks cleanly on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#0b112a);--panel:light-dark(#ffffff,#141c3d);--ink:light-dark(#141a33,#e9ecf7);
+--mute:light-dark(#555d78,#a6aecb);--line:light-dark(#ddd6c6,#28325d);--band:#1b2f78;--band2:#132259;
+--acc:light-dark(#0b8a80,#3fd1c3);--accbg:light-dark(#e2f4f1,#0f2f39);--bad:light-dark(#b8361f,#ff8a73);--badbg:light-dark(#fbe9e4,#3a1a1c);
+--ok:light-dark(#0b7a4f,#56d69a);--okbg:light-dark(#e3f5ec,#123226);--gold:light-dark(#9a6a00,#f0c454);--soft:light-dark(#faf8f3,#10173a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.2;text-wrap:balance;margin:0;font-weight:700}
+b{font-weight:700;color:light-dark(#10205e,#ffffff)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{background:var(--band);color:#fff;padding:clamp(26px,4vw,48px) 0 0}
+.band h1{font-size:clamp(32px,5.2vw,50px)}
+.band p{color:#c9d2f2;max-width:64ch;margin:.5em 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 13px;font-size:14px;color:#fff;white-space:nowrap}
+.ringbox{display:flex;align-items:center;gap:12px;color:#dfe5fb;font-size:14px}
+.ring{width:96px;height:96px}
+.river{margin-top:26px;padding-bottom:14px}
+.rlabel{font-size:14px;color:#c9d2f2;margin-bottom:8px}
+.eras{display:flex;border-radius:12px;overflow:hidden;height:96px;position:relative}
+.era{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;border-inline-start:1px solid rgba(255,255,255,.18)}
+.era:first-child{border:0}
+.era .en{font:700 14px "Reem Kufi",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.era .ed{font-size:13px;color:rgba(255,255,255,.78);white-space:nowrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--band);font:700 13px "IBM Plex Sans Arabic";display:grid;place-items:center;text-decoration:none;border:2px solid rgba(255,255,255,.6)}
+.dot.done{background:#3fd1c3;color:#06263a}
+.dot:hover,.dot:focus-visible{outline:3px solid #3fd1c3;outline-offset:2px}
+.nile{height:10px;background:linear-gradient(90deg,#3fd1c3,#5b8cff 60%,#3fd1c3);border-radius:0 0 8px 8px;opacity:.9}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:22px 0 4px}
+input[type=search]:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.part{margin:28px 0 0;font:700 15px "Reem Kufi";color:var(--gold)}
+.unit{margin:10px 0 8px}
+.unit h2{font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.unit h2 small{font:500 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.card .no{font:700 14px "Reem Kufi";color:var(--acc)}
+.card h3{font-size:18.5px;margin:3px 0 4px}
+.card .t2{color:var(--mute);font-size:14.5px}
+.card .st{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top .wrap{display:flex;gap:10px;align-items:center;padding-block:8px}
+.btn{font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#06263a)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.top .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.top .ttl{flex:1;font:700 15px "Reem Kufi",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:0 max(4vw,16px) 9px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.secnav button{flex:none;color:#dbe2fb;font:500 14px "IBM Plex Sans Arabic";padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:0;cursor:pointer;min-height:34px}
+.secnav button:hover,.secnav button:focus-visible{background:#3fd1c3;color:#06263a;outline:none}
+.lhead{background:var(--band2);color:#fff;padding:26px 0 24px}
+.lhead .no{font:700 15px "Reem Kufi";color:#3fd1c3}
+.lhead h1{font-size:clamp(28px,4.4vw,42px);margin:4px 0 8px}
+.lhead .era{display:inline-block;font-size:14px;color:#c9d2f2;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px 12px}
+.big{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.big>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;color:#eef1fc}
+.big h3{font-size:15px;color:#3fd1c3;margin-bottom:4px}
+.big b{color:#ffd88a}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,26px);margin:16px 0}
+.box>h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.box>h2 small{font:500 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.pts{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:12px}
+.pts li{counter-increment:p;position:relative;padding:12px 16px 12px 16px;padding-inline-start:52px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.pts li::before{content:counter(p);position:absolute;inset-inline-start:12px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:700 14px "IBM Plex Sans Arabic";display:grid;place-items:center}
+.pts h3{font-size:18px;margin-bottom:4px;color:light-dark(#1b2f78,#9fb3ff)}
+.pts p{margin:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);cursor:pointer;text-align:start;font:inherit;color:inherit;min-height:44px}
+.term strong{display:block;font:700 17px "Reem Kufi";color:var(--acc)}
+.term span{display:block;font-size:15px;color:var(--ink);margin-top:4px}
+.hide .term span{filter:blur(6px);user-select:none}
+.hide .term.open span{filter:none}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}
+.tl .d{font:700 15.5px "Reem Kufi";color:var(--gold);white-space:nowrap}
+.lang{display:grid;gap:14px}
+.lg{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.lg h3{font-size:19px;margin:6px 0 8px;color:light-dark(#1b2f78,#9fb3ff)}
+.tag{display:inline-block;font:700 13px "IBM Plex Sans Arabic";padding:2px 11px;border-radius:99px;color:#fff;background:#556}
+.t-n{background:#2c4aa8}.t-b{background:#7a3fa0}.t-m{background:#a5492f}.t-k{background:#2f7a4a}.t-r{background:#1e7f86}
+.lsteps{margin:0 0 8px;padding-inline-start:22px;display:grid;gap:6px}
+.lsteps li::marker{color:var(--acc);font-weight:700}
+.lbody{margin:6px 0}
+.lbody table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.lbody th,.lbody td{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+.lbody th{background:var(--accbg)}
+.lex{display:grid;gap:8px;margin-top:8px}
+.lx{display:block;text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px dashed var(--acc);border-radius:10px;padding:9px 13px;cursor:pointer;min-height:44px;width:100%}
+.lx .lq{display:block;font-weight:600}
+.lx .lq::before{content:"مثال: ";color:var(--gold);font-weight:700}
+.lx .la{display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--ink)}
+.lx .la::before{content:"التحليل: ";color:var(--acc);font-weight:700}
+.lx.open .la{display:block}
+.lx:not(.open)::after{content:"اضغط لترى التحليل";display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.bayt{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:18px;margin:8px 0;padding:8px 12px;background:var(--panel);border-radius:10px;border:1px solid var(--line)}
+.bayt span:nth-child(odd){text-align:start}.bayt span:nth-child(even){text-align:end}
+@media (max-width:560px){.bayt{grid-template-columns:1fr}.bayt span:nth-child(even){text-align:start;padding-inline-start:18px}}
+.free{font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:18px;line-height:2;margin:8px 0;padding:8px 14px;background:var(--panel);border-radius:10px;border:1px solid var(--line)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{background:var(--accbg);border-radius:12px;padding:12px 16px;border-inline-start:0}
+.tips li::before{content:"حيلة: ";font-weight:700;color:var(--acc)}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--soft)}
+.ex .k{display:inline-block;font-size:13.5px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.ex .q{font-weight:600;margin:0 0 10px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;animation:pop .3s ease}
+.steps li b.s{color:var(--acc);margin-inline-end:6px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.steps li{animation:none}.card{transition:none}}
+.q{margin-top:14px}
+.qq{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;cursor:pointer;min-height:44px;width:100%}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--band);background:light-dark(#eef1fb,#1c2757)}
+.opt.sel .l{background:var(--band);color:#fff;border-color:var(--band)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:8px;padding:9px 13px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink)}
+.paper{border:2px solid var(--band);border-radius:16px;overflow:hidden}
+.paper .ph{background:var(--band);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.paper .ph h2{font-size:22px}
+.paper .pb{padding:clamp(14px,2.4vw,24px);background:var(--panel)}
+.sec{font:700 17px "Reem Kufi";color:var(--gold);margin:18px 0 4px}
+.sec:first-child{margin-top:0}
+textarea{width:100%;min-height:92px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--acc)}
+.mk{font-size:13.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+.scheme{margin-top:8px;border:1px dashed var(--acc);border-radius:10px;padding:10px 12px;background:var(--accbg)}
+.scheme h4{margin:0 0 4px;font-size:15px;color:var(--acc)}
+.scheme label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:15px}
+.scheme input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--acc)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--accbg);margin-top:16px}
+.score .n{font:700 clamp(30px,5vw,42px) "Reem Kufi";color:var(--acc);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 40px}
+.pn a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pn a:hover{border-color:var(--acc)}
+.pn small{color:var(--mute);display:block}
+.pn .nx{text-align:end}
+.empty{color:var(--mute);padding:20px 0}
+.foot{color:var(--mute);font-size:14px;padding:26px 0 40px;text-align:center}
+@media(max-width:720px){.big{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ringbox{justify-content:flex-start}}
+@media(max-width:600px){.eras{height:auto;flex-direction:column}.era{flex:none!important;flex-direction:row;align-items:center;gap:10px;border-inline-start:0;border-top:1px solid rgba(255,255,255,.18);padding:8px 10px}.era .ed{order:2}.dots{margin-inline-start:auto}.nile{display:none}.tl li{grid-template-columns:1fr;gap:2px}.pn{grid-template-columns:1fr}body{font-size:16px}}
+.static .sl{display:none;padding-block:16px}.static .sl:target{display:block}
+.static .stoc ul{display:grid;gap:6px;padding-inline-start:20px}.static .stoc a{font-weight:600;color:var(--acc)}
+.static .box{margin:14px 0}.static details{margin:4px 0 12px;padding:6px 10px;border:1px dashed var(--line);border-radius:8px}
+.static summary{cursor:pointer;color:var(--acc);font-weight:700}.static .so{list-style:none;padding:0;margin:4px 0}
+#jserr{position:fixed;bottom:0;inset-inline:0;background:#a5492f;color:#fff;font-size:13px;padding:6px 10px;z-index:99}
+</style>
+</head>
+<body>
+<script>window.addEventListener('error',function(e){try{var d=document.getElementById('jserr')||document.body.appendChild(document.createElement('div'));d.id='jserr';d.textContent='تعذر تشغيل الجزء التفاعلي، والمحتوى معروض بالأسفل. ('+e.message+' '+(e.lineno||'')+':'+(e.colno||'')+')'}catch(_){}});</script>
+<div class="static" id="app"><section class="sl wrap" id="u6-l1" style="display:block"><h1>المثقف في العصر الرقمي</h1><p class="t2">الوحدة 6 · نص فكري (مقال) · الوحدة السادسة: الثقافة أسلوب حياة</p><div class="box"><h2>الفكرة الرئيسة</h2><p>اتسع مفهوم المثقف فصار يشمل <b>المؤثر الرقمي وصانع المحتوى</b>؛ لكن <b>اتساع دائرة التأثير ضاعف المسئولية</b>. الثقافة ليست <b>عدد المتابعين</b> بل <b>مسئولية معرفية وأخلاقية</b>: التأثير الواعي لا اللحظي، والحوار لا الاستقطاب، والنزاهة لا الإثارة؛ لتحويل الحضور الإلكتروني إلى <b>فعل ثقافي مسئول</b> يبني الإنسان.</p><p><b>السؤال المحوري:</b> هل يصنع الانتشار الرقمي مثقفًا، أم أن الثقافة مسئولية معرفية وأخلاقية تتجاوز عدد المتابعين؟</p></div><div class="box"><h2>النص خطوة بخطوة</h2><ol><li><h3>زاوية الرؤية والمشكلة</h3><p>ينظر الكاتب من زاوية <b>أخلاقية إصلاحية</b>: لا يرفض العصر الرقمي بل يدعو إلى <b>ترشيده</b>. <b>المشكلة:</b> نقلت المنصات جانبًا من صناعة الرأي من مؤسسات النشر إلى أفراد، فصار السؤال عن <b>معايير المعرفة والنزاهة والشفافية</b> ومسئولية المنصة وصانع المحتوى والمتلقي معًا. <b>المجال المعرفي:</b> ثقافي/اجتماعي إعلامي.</p></li><li><h3>الفقرة 1: تغير صورة المثقف</h3><p>لم يعد المثقف الكاتب المنعزل أو المفكر الذي يخاطب جمهورًا محدودًا؛ بل صار التأثير متاحًا لكل من يملك منصة وصوتًا مسموعًا، فاتسع المفهوم ليشمل المؤثر وصانع المحتوى. «بضغطة زر يمكن لفكرة أن تنتشر، ولرأي أن يتحول إلى اتجاه». <b>الدعوى:</b> «حين يصبح كل فرد قادرًا على التأثير يصبح كل فرد مسئولًا عن طبيعة هذا التأثير».</p></li><li><h3>الفقرة 2: الانتشار أم الاستحقاق؟</h3><p>كانت المعرفة تمر عبر مؤسسات ومسار طويل من التكوين، أما اليوم فألغت المنصات الحواجز وصار الانتشار ممكنًا <b>دون شرط التخصص</b>. <b>التأثير اللحظي</b> يثير الجدل ويخاطب الانفعال فيحقق انتشارًا سريعًا ولا يبني وعيًا، و<b>التأثير الواعي</b> أقل صخبًا لكنه أعمق أثرًا. مسئولية المثقف: <b>الموازنة بين جذب الانتباه والمحافظة على القيمة</b>.</p></li><li><h3>الفقرة 3: بين الاستقطاب والحوار</h3><p><b>الاستقطاب:</b> أنظمة الترشيح تعرض ما ينسجم مع ميول المستخدم فتخلق <b>دوائر مغلقة من التفكير</b>. ومسئولية المثقف: فتح مساحات للحوار، وتقديم رؤى متعددة، وتشجيع التفكير النقدي؛ فهو لا يعزز الانقسام بل يدير الاختلاف بوعي.</p></li><li><h3>الفقرة 4: البعد الأخلاقي</h3><p>سهولة النشر تغري <b>بالتسرع</b> وتداول المعلومات غير الموثوقة واللغة الحادة لجذب التفاعل؛ لكن قيمة المثقف <b>لا تقاس بعدد الإعجابات</b> بل بالتزامه بالنزاهة والدقة واحترام الكرامة: «حرية التعبير لا تنفصل عن المسئولية، والتأثير لا ينفصل عن الضمير».</p></li><li><h3>الفقرة 5 والخاتمة: من الحضور إلى الفعل الثقافي</h3><p>البيئة الرقمية ليست سلبية بطبيعتها: فيها فرص لنشر المعرفة ودعم المبادرات ومجتمعات التعلم؛ والفارق يصنعه <b>وعي المستخدمين</b>. المثقف ليس من يملأ الفضاء ضجيجًا بل من يحسن توظيف الأدوات لخدمة الوعي. تتغير صورته من <b>صاحب سلطة معرفية مغلقة</b> إلى <b>شريك في حوار مفتوح</b>. ويختم بسؤال: هل نستخدم الفضاء الرقمي لبناء وعي أعمق أم لتكرار ما يحقق الانتشار؟</p></li><li><h3>البناء الحجاجي</h3><p><b>الدعوى:</b> اتساع التأثير يضاعف المسئولية. <b>الحجج:</b> (1) الفرق بين التأثير اللحظي والواعي، (2) خطر الاستقطاب والدوائر المغلقة، (3) إغراء التسرع وتداول غير الموثوق، (4) فرص البيئة الرقمية مشروطة بالوعي. <b>الاستنتاج:</b> مستقبل المجتمع الرقمي يتوقف على وعي مثقفيه. <b>التوازن:</b> عرض المخاطر والفوائد معًا (وإن غلبت المخاطر).</p></li></ol></div><div class="box"><h2>المفردات والسياق</h2><ul><li><b>المثقف الرقمي:</b> صانع المحتوى والمؤثر، شريطة أن يحمل مسئولية معرفية وأخلاقية.</li><li><b>التأثير الواعي:</b> رسالة ذات قيمة وأثر مستدام. ضده: التأثير اللحظي.</li><li><b>الاستقطاب:</b> انغلاق الجماعات على رؤى متشابهة، وجذب الأفراد نحو اتجاه أو رأي معين.</li><li><b>أنظمة الترشيح:</b> تقنيات ذكية تتوقع اهتمامات المستخدمين وتقدم لهم محتوى مناسبًا (الخوارزميات).</li><li><b>الفعل الثقافي:</b> توظيف التقنية لبناء الوعي والإنسان.</li><li><b>حِكرًا:</b> مقصورًا ومختصًا بفئة دون غيرها.</li><li><b>الارتباط ≠ السببية:</b> اجتماع ظاهرتين لا يعني أن إحداهما سببت الأخرى.</li></ul></div><div class="box"><h2>البلاغة والإملاء والكتابة</h2><h3>[إملاء] التنوين والنون الساكنة</h3><ol><li><b>التنوين:</b> نون ساكنة زائدة تلحق آخر الاسم <b>نطقًا لا كتابة</b>: «رأيٌ»، «محتوًى هادفٌ»، «وعيًا».</li><li><b>النون الساكنة:</b> حرف أصلي أو زائد <b>يُكتب ويُنطق</b>: «مِنْ»، «عَنْ»، «إنسان».</li><li>تنوين النصب يُكتب على ألف إلا في المختوم بتاء مربوطة أو بهمزة بعد ألف: «فرصةً»، «فضاءً».</li></ol><details><summary>مثال: ميّز: رأيٍ، مِن، إنسان، وعيًا، عن.</summary><p>تنوين: رأيٍ، وعيًا. نون ساكنة: مِن، عن، إنسان (النون الأخيرة أصلية في البنية والتنوين يلحقها بعد ذلك: إنسانٌ).</p></details><h3>[بلاغة] المقابلة والمفارقة أداةً لإبراز الموقف</h3><ol><li>المقابلة في النص الفكري تبرز الموقف بالمفارقة بين صورتين.</li><li>اسأل: ما الطرفان؟ ماذا يرجح الكاتب؟</li></ol><details><summary>مثال: «قد يحقق محتوى انتشارًا واسعًا… لكنه قد لا يسهم في بناء وعي. في المقابل قد يكون المحتوى المتزن أقل صخبًا لكنه أعمق أثرًا».</summary><p>مقابلة بين التأثير اللحظي والواعي؛ تبرز ترجيح الكاتب للقيمة على الانتشار.</p></details><details><summary>مثال: «من صاحب سلطة معرفية مغلقة إلى شريك في حوار مفتوح».</summary><p>طباق (مغلقة/مفتوح) يبرز تحول دور المثقف.</p></details><details><summary>مثال: «حرية التعبير لا تنفصل عن المسئولية، والتأثير لا ينفصل عن الضمير».</summary><p>توازن وتكرار يرسخان الفكرة في صورة حكمة.</p></details><h3>[كتابة] المقال الفكري والتقرير التحليلي</h3><ol><li>المقال: تمهيد يولّد الإشكالية ← أطروحة واضحة ← حجتان ودليلان ← اعتراض ورد ← خاتمة تستنتج ولا تكرر.</li><li>التقرير: مقدمة (الهدف والنطاق وطريقة جمع المعلومات) ← عرض المعطيات مصنفة ← النتائج ← توصيات قابلة للتنفيذ.</li><li>افصل الحقيقة عن الرأي، ولا تختلق أرقامًا.</li></ol></div><div class="box"><h2>Tips &amp; Tricks</h2><ul><li>زاوية الرؤية = <b>أخلاقية إصلاحية</b> (ترشيد لا رفض).</li><li>الفرق المحوري: <b>التأثير اللحظي (انتشار/انفعال)</b> ≠ <b>التأثير الواعي (قيمة/أثر مستدام)</b>.</li><li>الاستقطاب = <b>دوائر مغلقة من التفكير</b> تصنعها أنظمة الترشيح.</li><li>التنوين نون <b>تُنطق ولا تُكتب</b>؛ النون الساكنة <b>تُكتب وتُنطق</b>.</li></ul></div><div class="box"><h2>أمثلة محلولة</h2><p><b>[تحديد الدعوى]</b> حدد الدعوى الرئيسة في النص والحجج التي اعتمدها الكاتب.</p><details><summary>الحل</summary><ol><li>الدعوى: اتساع دائرة التأثير يضاعف المسئولية.</li><li>حجة 1: التأثير اللحظي لا يبني وعيًا مستدامًا.</li><li>حجة 2: أنظمة الترشيح تخلق الاستقطاب والدوائر المغلقة.</li><li>حجة 3: سهولة النشر تغري بالتسرع وتداول غير الموثوق.</li></ol></details><p><b>[تقييم]</b> هل أنصف الكاتب البيئة الرقمية؟</p><details><summary>الحل</summary><ol><li>عرض الفوائد: نشر المعرفة، دعم المبادرات، مجتمعات تعلم مفتوحة.</li><li>عرض المخاطر بتفصيل أكبر: الاستقطاب، التسرع، اللغة الحادة.</li><li>الحكم: متوازن في المبدأ («ليست سلبية بطبيعتها») مع ميل إلى التحذير لأن غايته إصلاحية.</li></ol></details></div><div class="box"><h2>تدريب</h2><p><b>1.</b> مفهوم «الاستقطاب» في الفقرة:</p><ol class="so"><li><b>أ)</b> التنافس الشريف</li><li><b>ب)</b> التنوع الفكري</li><li><b>ج)</b> تجميع الأفراد وجذبهم نحو اتجاه أو رأي معين</li><li><b>د)</b> التجانس في الصفات</li></ol><details><summary>الإجابة</summary><p><b>(ج) تجميع الأفراد وجذبهم نحو اتجاه أو رأي معين</b> · من الكتاب.</p></details><p><b>2.</b> زاوية رؤية الكاتب:</p><ol class="so"><li><b>أ)</b> اقتصادية</li><li><b>ب)</b> رافضة للتقنية</li><li><b>ج)</b> أخلاقية إصلاحية</li><li><b>د)</b> تاريخية</li></ol><details><summary>الإجابة</summary><p><b>(ج) أخلاقية إصلاحية</b> · يدعو إلى الترشيد.</p></details><p><b>3.</b> الصواب:</p><ol class="so"><li><b>أ)</b> كل مؤثرٍ واعٍ مسئول</li><li><b>ب)</b> كل مؤثرٍ واعي مسئول</li><li><b>ج)</b> كل مؤثرٍ واعيًا مسئول</li><li><b>د)</b> كل مؤثرٍ واعيٍ مسئول</li></ol><details><summary>الإجابة</summary><p><b>(أ) كل مؤثرٍ واعٍ مسئول</b> · منقوص نكرة مجرور: تحذف الياء.</p></details><p><b>4.</b> التأثير اللحظي يعتمد على:</p><ol class="so"><li><b>أ)</b> إثارة الجدل ومخاطبة الانفعال</li><li><b>ب)</b> الدقة والنزاهة</li><li><b>ج)</b> التخصص</li><li><b>د)</b> الحوار</li></ol><details><summary>الإجابة</summary><p><b>(أ) إثارة الجدل ومخاطبة الانفعال</b> · انتشار سريع بلا وعي.</p></details><p><b>5.</b> ماذا يثبت عدد المتابعين وحده؟</p><ol><li>صحة كل ما يُنشر</li><li>مدى الوصول لا دقة المحتوى</li><li>أن صاحب الحساب متخصص بالضرورة</li></ol><details><summary>تحقق من الإجابة</summary><p>مدى الوصول لا دقة المحتوى؛ الانتشار مقياس للوصول، ولا يغني عن التحقق من القيمة والمصدر.</p></details></div><div class="box"><h2>امتحان الدرس</h2><h3>أولًا: اختر الإجابة الصحيحة</h3><p><b>1.</b> الفكرة الرئيسة لفقرة الاستقطاب والبعد الأخلاقي:</p><ol class="so"><li><b>أ)</b> دور وسائل التواصل في حرية التعبير</li><li><b>ب)</b> قياس نجاح المؤثرين بالإعجابات</li><li><b>ج)</b> أثر المصادر الرقمية في التفكير النقدي</li><li><b>د)</b> التحديات الفكرية والأخلاقية للمثقف الرقمي وسبل مواجهتها</li></ol><details><summary>الإجابة</summary><p><b>(د) التحديات الفكرية والأخلاقية للمثقف الرقمي وسبل مواجهتها</b> · من الكتاب.</p></details><p><b>2.</b> القيمة الحقيقية للمثقف تقاس بـ:</p><ol class="so"><li><b>أ)</b> عدد الإعجابات</li><li><b>ب)</b> التزامه بالنزاهة والدقة واحترام الكرامة</li><li><b>ج)</b> سرعة النشر</li><li><b>د)</b> عدد المتابعين</li></ol><details><summary>الإجابة</summary><p><b>(ب) التزامه بالنزاهة والدقة واحترام الكرامة</b> · التأثير لا ينفصل عن الضمير.</p></details><p><b>3.</b> تتغير صورة المثقف من:</p><ol class="so"><li><b>أ)</b> شريك إلى سلطة</li><li><b>ب)</b> صاحب سلطة معرفية مغلقة إلى شريك في حوار مفتوح</li><li><b>ج)</b> مؤثر إلى أكاديمي</li><li><b>د)</b> كاتب إلى قارئ</li></ol><details><summary>الإجابة</summary><p><b>(ب) صاحب سلطة معرفية مغلقة إلى شريك في حوار مفتوح</b> · خاتمة النص.</p></details><p><b>4.</b> التنوين في «محتوًى هادفٌ»:</p><ol class="so"><li><b>أ)</b> نون أصلية</li><li><b>ب)</b> نون ساكنة زائدة تنطق ولا تكتب</li><li><b>ج)</b> نون مكتوبة</li><li><b>د)</b> حرف علة</li></ol><details><summary>الإجابة</summary><p><b>(ب) نون ساكنة زائدة تنطق ولا تكتب</b> · تعريف التنوين.</p></details><h3>ثانيًا: أجب عن الأسئلة الآتية</h3><p><b>5.</b> [فهم] ما الفرق بين التأثير اللحظي والتأثير الواعي؟ وما مسئولية المثقف بينهما؟ (3 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>اللحظي: يثير الجدل ويخاطب الانفعال فينتشر سريعًا دون بناء وعي. (1)</li><li>الواعي: متزن أقل صخبًا وأعمق أثرًا على المدى البعيد. (1)</li><li>المسئولية: الموازنة بين جذب الانتباه والمحافظة على القيمة. (1)</li></ul></details><p><b>6.</b> [نقد] «عدد المتابعين يمنح صاحبه سلطة ثقافية حتى لو لم يملك تخصصًا». ناقش في ضوء النص. (4 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>موقف واضح. (1)</li><li>حجة من النص: الانتشار ممكن دون التخصص لكنه لا يعني القيمة. (1)</li><li>اعتراض محتمل ورد عليه (التخصص قد يصير سلطة مغلقة). (1)</li><li>حكم معلل بلغة سليمة. (1)</li></ul></details><p><b>7.</b> [إملاء] ميّز التنوين من النون في «رأيٍ، مِن». (درجة واحدة)</p><details><summary>نموذج الإجابة</summary><ul><li>رأيٍ: تنوين، مِن: نون ساكنة أصلية. (1)</li></ul></details><p><b>8.</b> [كتابة] اكتب مقالًا فكريًا (100–150 كلمة) بعنوان «متى يصبح الصوت مسئولًا؟». (4 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>تمهيد يولّد الإشكالية وأطروحة واضحة. (1)</li><li>حجتان مع دليل أو مثال. (1)</li><li>اعتراض محتمل ورد عليه. (1)</li><li>خاتمة تستنتج ولا تكرر، مع لغة سليمة. (1)</li></ul></details></div></section></div>
+<script>
+{
+const D=[{"id": "u6-l1", "unit": 6, "no": 1, "title": "المثقف في العصر الرقمي", "src": "نص فكري (مقال) · الوحدة السادسة: الثقافة أسلوب حياة", "big": "اتسع مفهوم المثقف فصار يشمل <b>المؤثر الرقمي وصانع المحتوى<\/b>؛ لكن <b>اتساع دائرة التأثير ضاعف المسئولية<\/b>. الثقافة ليست <b>عدد المتابعين<\/b> بل <b>مسئولية معرفية وأخلاقية<\/b>: التأثير الواعي لا اللحظي، والحوار لا الاستقطاب، والنزاهة لا الإثارة؛ لتحويل الحضور الإلكتروني إلى <b>فعل ثقافي مسئول<\/b> يبني الإنسان.", "q": "هل يصنع الانتشار الرقمي مثقفًا، أم أن الثقافة مسئولية معرفية وأخلاقية تتجاوز عدد المتابعين؟", "points": [["زاوية الرؤية والمشكلة", "ينظر الكاتب من زاوية <b>أخلاقية إصلاحية<\/b>: لا يرفض العصر الرقمي بل يدعو إلى <b>ترشيده<\/b>. <b>المشكلة:<\/b> نقلت المنصات جانبًا من صناعة الرأي من مؤسسات النشر إلى أفراد، فصار السؤال عن <b>معايير المعرفة والنزاهة والشفافية<\/b> ومسئولية المنصة وصانع المحتوى والمتلقي معًا. <b>المجال المعرفي:<\/b> ثقافي/اجتماعي إعلامي."], ["الفقرة 1: تغير صورة المثقف", "لم يعد المثقف الكاتب المنعزل أو المفكر الذي يخاطب جمهورًا محدودًا؛ بل صار التأثير متاحًا لكل من يملك منصة وصوتًا مسموعًا، فاتسع المفهوم ليشمل المؤثر وصانع المحتوى. «بضغطة زر يمكن لفكرة أن تنتشر، ولرأي أن يتحول إلى اتجاه». <b>الدعوى:<\/b> «حين يصبح كل فرد قادرًا على التأثير يصبح كل فرد مسئولًا عن طبيعة هذا التأثير»."], ["الفقرة 2: الانتشار أم الاستحقاق؟", "كانت المعرفة تمر عبر مؤسسات ومسار طويل من التكوين، أما اليوم فألغت المنصات الحواجز وصار الانتشار ممكنًا <b>دون شرط التخصص<\/b>. <b>التأثير اللحظي<\/b> يثير الجدل ويخاطب الانفعال فيحقق انتشارًا سريعًا ولا يبني وعيًا، و<b>التأثير الواعي<\/b> أقل صخبًا لكنه أعمق أثرًا. مسئولية المثقف: <b>الموازنة بين جذب الانتباه والمحافظة على القيمة<\/b>."], ["الفقرة 3: بين الاستقطاب والحوار", "<b>الاستقطاب:<\/b> أنظمة الترشيح تعرض ما ينسجم مع ميول المستخدم فتخلق <b>دوائر مغلقة من التفكير<\/b>. ومسئولية المثقف: فتح مساحات للحوار، وتقديم رؤى متعددة، وتشجيع التفكير النقدي؛ فهو لا يعزز الانقسام بل يدير الاختلاف بوعي."], ["الفقرة 4: البعد الأخلاقي", "سهولة النشر تغري <b>بالتسرع<\/b> وتداول المعلومات غير الموثوقة واللغة الحادة لجذب التفاعل؛ لكن قيمة المثقف <b>لا تقاس بعدد الإعجابات<\/b> بل بالتزامه بالنزاهة والدقة واحترام الكرامة: «حرية التعبير لا تنفصل عن المسئولية، والتأثير لا ينفصل عن الضمير»."], ["الفقرة 5 والخاتمة: من الحضور إلى الفعل الثقافي", "البيئة الرقمية ليست سلبية بطبيعتها: فيها فرص لنشر المعرفة ودعم المبادرات ومجتمعات التعلم؛ والفارق يصنعه <b>وعي المستخدمين<\/b>. المثقف ليس من يملأ الفضاء ضجيجًا بل من يحسن توظيف الأدوات لخدمة الوعي. تتغير صورته من <b>صاحب سلطة معرفية مغلقة<\/b> إلى <b>شريك في حوار مفتوح<\/b>. ويختم بسؤال: هل نستخدم الفضاء الرقمي لبناء وعي أعمق أم لتكرار ما يحقق الانتشار؟"], ["البناء الحجاجي", "<b>الدعوى:<\/b> اتساع التأثير يضاعف المسئولية. <b>الحجج:<\/b> (1) الفرق بين التأثير اللحظي والواعي، (2) خطر الاستقطاب والدوائر المغلقة، (3) إغراء التسرع وتداول غير الموثوق، (4) فرص البيئة الرقمية مشروطة بالوعي. <b>الاستنتاج:<\/b> مستقبل المجتمع الرقمي يتوقف على وعي مثقفيه. <b>التوازن:<\/b> عرض المخاطر والفوائد معًا (وإن غلبت المخاطر)."]], "terms": [["المثقف الرقمي", "صانع المحتوى والمؤثر، شريطة أن يحمل مسئولية معرفية وأخلاقية."], ["التأثير الواعي", "رسالة ذات قيمة وأثر مستدام. ضده: التأثير اللحظي."], ["الاستقطاب", "انغلاق الجماعات على رؤى متشابهة، وجذب الأفراد نحو اتجاه أو رأي معين."], ["أنظمة الترشيح", "تقنيات ذكية تتوقع اهتمامات المستخدمين وتقدم لهم محتوى مناسبًا (الخوارزميات)."], ["الفعل الثقافي", "توظيف التقنية لبناء الوعي والإنسان."], ["حِكرًا", "مقصورًا ومختصًا بفئة دون غيرها."], ["الارتباط ≠ السببية", "اجتماع ظاهرتين لا يعني أن إحداهما سببت الأخرى."]], "lang": [{"k": "إملاء", "t": "التنوين والنون الساكنة", "steps": ["<b>التنوين:<\/b> نون ساكنة زائدة تلحق آخر الاسم <b>نطقًا لا كتابة<\/b>: «رأيٌ»، «محتوًى هادفٌ»، «وعيًا».", "<b>النون الساكنة:<\/b> حرف أصلي أو زائد <b>يُكتب ويُنطق<\/b>: «مِنْ»، «عَنْ»، «إنسان».", "تنوين النصب يُكتب على ألف إلا في المختوم بتاء مربوطة أو بهمزة بعد ألف: «فرصةً»، «فضاءً»."], "ex": [["ميّز: رأيٍ، مِن، إنسان، وعيًا، عن.", "تنوين: رأيٍ، وعيًا. نون ساكنة: مِن، عن، إنسان (النون الأخيرة أصلية في البنية والتنوين يلحقها بعد ذلك: إنسانٌ)."]]}, {"k": "بلاغة", "t": "المقابلة والمفارقة أداةً لإبراز الموقف", "steps": ["المقابلة في النص الفكري تبرز الموقف بالمفارقة بين صورتين.", "اسأل: ما الطرفان؟ ماذا يرجح الكاتب؟"], "ex": [["«قد يحقق محتوى انتشارًا واسعًا… لكنه قد لا يسهم في بناء وعي. في المقابل قد يكون المحتوى المتزن أقل صخبًا لكنه أعمق أثرًا».", "مقابلة بين التأثير اللحظي والواعي؛ تبرز ترجيح الكاتب للقيمة على الانتشار."], ["«من صاحب سلطة معرفية مغلقة إلى شريك في حوار مفتوح».", "طباق (مغلقة/مفتوح) يبرز تحول دور المثقف."], ["«حرية التعبير لا تنفصل عن المسئولية، والتأثير لا ينفصل عن الضمير».", "توازن وتكرار يرسخان الفكرة في صورة حكمة."]]}, {"k": "كتابة", "t": "المقال الفكري والتقرير التحليلي", "steps": ["المقال: تمهيد يولّد الإشكالية ← أطروحة واضحة ← حجتان ودليلان ← اعتراض ورد ← خاتمة تستنتج ولا تكرر.", "التقرير: مقدمة (الهدف والنطاق وطريقة جمع المعلومات) ← عرض المعطيات مصنفة ← النتائج ← توصيات قابلة للتنفيذ.", "افصل الحقيقة عن الرأي، ولا تختلق أرقامًا."], "ex": []}], "tips": ["زاوية الرؤية = <b>أخلاقية إصلاحية<\/b> (ترشيد لا رفض).", "الفرق المحوري: <b>التأثير اللحظي (انتشار/انفعال)<\/b> ≠ <b>التأثير الواعي (قيمة/أثر مستدام)<\/b>.", "الاستقطاب = <b>دوائر مغلقة من التفكير<\/b> تصنعها أنظمة الترشيح.", "التنوين نون <b>تُنطق ولا تُكتب<\/b>؛ النون الساكنة <b>تُكتب وتُنطق<\/b>."], "examples": [{"k": "تحديد الدعوى", "q": "حدد الدعوى الرئيسة في النص والحجج التي اعتمدها الكاتب.", "a": ["الدعوى: اتساع دائرة التأثير يضاعف المسئولية.", "حجة 1: التأثير اللحظي لا يبني وعيًا مستدامًا.", "حجة 2: أنظمة الترشيح تخلق الاستقطاب والدوائر المغلقة.", "حجة 3: سهولة النشر تغري بالتسرع وتداول غير الموثوق."]}, {"k": "تقييم", "q": "هل أنصف الكاتب البيئة الرقمية؟", "a": ["عرض الفوائد: نشر المعرفة، دعم المبادرات، مجتمعات تعلم مفتوحة.", "عرض المخاطر بتفصيل أكبر: الاستقطاب، التسرع، اللغة الحادة.", "الحكم: متوازن في المبدأ («ليست سلبية بطبيعتها») مع ميل إلى التحذير لأن غايته إصلاحية."]}], "practice": [{"q": "مفهوم «الاستقطاب» في الفقرة:", "o": ["التنافس الشريف", "التنوع الفكري", "تجميع الأفراد وجذبهم نحو اتجاه أو رأي معين", "التجانس في الصفات"], "a": 2, "w": "من الكتاب."}, {"q": "زاوية رؤية الكاتب:", "o": ["اقتصادية", "رافضة للتقنية", "أخلاقية إصلاحية", "تاريخية"], "a": 2, "w": "يدعو إلى الترشيد."}, {"q": "الصواب:", "o": ["كل مؤثرٍ واعٍ مسئول", "كل مؤثرٍ واعي مسئول", "كل مؤثرٍ واعيًا مسئول", "كل مؤثرٍ واعيٍ مسئول"], "a": 0, "w": "منقوص نكرة مجرور: تحذف الياء."}, {"q": "التأثير اللحظي يعتمد على:", "o": ["إثارة الجدل ومخاطبة الانفعال", "الدقة والنزاهة", "التخصص", "الحوار"], "a": 0, "w": "انتشار سريع بلا وعي."}, {"q": "ماذا يثبت عدد المتابعين وحده؟", "o": ["صحة كل ما يُنشر", "مدى الوصول لا دقة المحتوى", "أن صاحب الحساب متخصص بالضرورة"], "a": 1, "w": "الانتشار مقياس للوصول، ولا يغني عن التحقق من القيمة والمصدر."}], "quiz": {"mcq": [{"q": "الفكرة الرئيسة لفقرة الاستقطاب والبعد الأخلاقي:", "o": ["دور وسائل التواصل في حرية التعبير", "قياس نجاح المؤثرين بالإعجابات", "أثر المصادر الرقمية في التفكير النقدي", "التحديات الفكرية والأخلاقية للمثقف الرقمي وسبل مواجهتها"], "a": 3, "w": "من الكتاب."}, {"q": "القيمة الحقيقية للمثقف تقاس بـ:", "o": ["عدد الإعجابات", "التزامه بالنزاهة والدقة واحترام الكرامة", "سرعة النشر", "عدد المتابعين"], "a": 1, "w": "التأثير لا ينفصل عن الضمير."}, {"q": "تتغير صورة المثقف من:", "o": ["شريك إلى سلطة", "صاحب سلطة معرفية مغلقة إلى شريك في حوار مفتوح", "مؤثر إلى أكاديمي", "كاتب إلى قارئ"], "a": 1, "w": "خاتمة النص."}, {"q": "التنوين في «محتوًى هادفٌ»:", "o": ["نون أصلية", "نون ساكنة زائدة تنطق ولا تكتب", "نون مكتوبة", "حرف علة"], "a": 1, "w": "تعريف التنوين."}], "wr": [{"k": "فهم", "q": "ما الفرق بين التأثير اللحظي والتأثير الواعي؟ وما مسئولية المثقف بينهما؟", "m": 3, "s": ["اللحظي: يثير الجدل ويخاطب الانفعال فينتشر سريعًا دون بناء وعي. (1)", "الواعي: متزن أقل صخبًا وأعمق أثرًا على المدى البعيد. (1)", "المسئولية: الموازنة بين جذب الانتباه والمحافظة على القيمة. (1)"]}, {"k": "نقد", "q": "«عدد المتابعين يمنح صاحبه سلطة ثقافية حتى لو لم يملك تخصصًا». ناقش في ضوء النص.", "m": 4, "s": ["موقف واضح. (1)", "حجة من النص: الانتشار ممكن دون التخصص لكنه لا يعني القيمة. (1)", "اعتراض محتمل ورد عليه (التخصص قد يصير سلطة مغلقة). (1)", "حكم معلل بلغة سليمة. (1)"]}, {"k": "إملاء", "q": "ميّز التنوين من النون في «رأيٍ، مِن».", "m": 1, "s": ["رأيٍ: تنوين، مِن: نون ساكنة أصلية. (1)"]}, {"k": "كتابة", "q": "اكتب مقالًا فكريًا (100–150 كلمة) بعنوان «متى يصبح الصوت مسئولًا؟».", "m": 4, "s": ["تمهيد يولّد الإشكالية وأطروحة واضحة. (1)", "حجتان مع دليل أو مثال. (1)", "اعتراض محتمل ورد عليه. (1)", "خاتمة تستنتج ولا تكرر، مع لغة سليمة. (1)"]}]}, "story": false}];
+const UNITS=[{"n": 1, "part": 1, "s": "العلم والضمير", "t": "العلم والضمير"}, {"n": 2, "part": 1, "s": "الكلمة الرقمية", "t": "سلطان الكلمة الرقمية"}, {"n": 3, "part": 1, "s": "الإنسان وكرامته", "t": "الإنسان وكرامته"}, {"n": 7, "part": 1, "s": "روائع الأدب (1)", "t": "روائع الأدب العربي: أعمال الفصل الدراسي الأول"}, {"n": 4, "part": 2, "s": "بناء الوعي", "t": "بناء الوعي"}, {"n": 5, "part": 2, "s": "التفاوض والقيادة", "t": "فن التفاوض والقيادة"}, {"n": 6, "part": 2, "s": "الثقافة", "t": "الثقافة أسلوب حياة"}, {"n": 8, "part": 2, "s": "روائع الأدب (2)", "t": "روائع الأدب العربي: أعمال الفصل الدراسي الثاني"}];
+const CUR="u6-l1",MP=true;
+const LINK=id=>MP?(CUR?'':'l/')+id+'.html':'#'+id;
+const HOME=MP?(CUR?'../index.html':'#'):'#home';
+const COL=['#2c4aa8','#1e7f86','#7a3fa0','#a5492f','#2f7a4a','#8a6a12','#5a4b8a','#3d6b8f'];
+const $=s=>document.querySelector(s);
+const app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem('arab-eb:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('arab-eb:'+k,JSON.stringify(v))}catch(e){}}};
+let prog=store.get('prog',{});
+const LET=['أ','ب','ج','د'];
+const byId=Object.fromEntries(D.map(l=>[l.id,l]));
+const TAGS={'نحو':'n','بلاغة':'b','إملاء':'m','كتابة':'k','قراءة':'r','صرف':'n','تحدث':'k','قضية':'r','فن':'b'};
+const uname=u=>u.n>6?'روائع الأدب':'الوحدة '+u.n;
+const quizMax=l=>l.quiz.mcq.length+l.quiz.wr.reduce((a,w)=>a+w.m,0);
+const pr=id=>prog[id]||{};
+const lessonsDone=()=>D.filter(l=>pr(l.id).best!=null).length;
+function ring(p){const r=40,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="#3fd1c3" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" font-family="IBM Plex Sans Arabic">${Math.round(p*100)}%</text></svg>`}
+function home(){
+  document.title='شرح اللغة العربية التفاعلي';
+  const done=lessonsDone();
+  const river=UNITS.map((u,i)=>{const ls=D.filter(l=>l.unit===u.n);return `<div class="era" style="flex:${Math.max(ls.length,3)};background:${COL[i%COL.length]}"><div class="en" title="${u.t}">${u.s}</div><div class="dots">${ls.map(l=>`<a class="dot ${pr(l.id).best!=null?'done':''}" href="${LINK(l.id)}" title="${l.title}" aria-label="${uname(u)} الدرس ${l.no}: ${l.title}">${l.no}</a>`).join('')}</div><div class="ed">${u.part===1?'الفصل الأول':'الفصل الثاني'}</div></div>`}).join('');
+  app.innerHTML=`<header class="band"><div class="wrap"><div class="hero"><div><h1>شرح اللغة العربية التفاعلي</h1><p>كل درس من كتاب الوزارة في صفحة واحدة: الفكرة الرئيسة، النص خطوة بخطوة، المفردات، النحو والبلاغة والإملاء والكتابة، الحيل، أمثلة محلولة بأسلوب أسئلة البكالوريا، تدريب بتصحيح فوري، وامتحان في نهاية الدرس بنموذج إجابة وتوزيع درجات.</p><div class="stats"><span class="chip">6 وحدات + روائع الأدب</span><span class="chip">${D.length} درسًا</span><span class="chip">${D.reduce((a,l)=>a+l.quiz.mcq.length+l.quiz.wr.length,0)} سؤال امتحان</span></div></div><div class="ringbox">${ring(done/D.length)}<div>أنهيت امتحان<br><b style="color:#fff">${done} من ${D.length}</b> درسًا</div></div></div>
+  <div class="river"><div class="rlabel">خريطة المنهج: اضغط على رقم أي درس لتفتحه</div><div class="eras">${river}</div><div class="nile"></div></div></div></header>
+  <main class="wrap"><label for="q" class="sr" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">ابحث</label><input type="search" id="q" placeholder="ابحث عن درس أو قاعدة أو كاتب… مثل: الأسماء الخمسة، الكناية، الهمزة، عودة الروح" autocomplete="off"><div id="list"></div></main><div class="foot">المحتوى مأخوذ من كتاب اللغة العربية (البكالوريا المصرية، الصف الثاني، الجزءان الأول والثاني) وكتاب روائع الأدب العربي وكتاب الأداءات والتقييمات، مع شرح وإضافات من المعلم. تقدمك يحفظ على هذا الجهاز فقط.</div>`;
+  const draw=term=>{
+    const t=(term||'').trim();
+    let html='',lastPart=0;
+    UNITS.forEach(u=>{
+      const ls=D.filter(l=>l.unit===u.n&&(!t||(l.title+l.src+l.big+l.points.map(p=>p[0]+p[1]).join(' ')+l.terms.map(x=>x[0]).join(' ')+l.lang.map(x=>x.k+' '+x.t).join(' ')).includes(t)));
+      if(!ls.length)return;
+      if(u.part!==lastPart){html+=`<div class="part">${u.part===1?'الجزء الأول (الفصل الدراسي الأول)':'الجزء الثاني (الفصل الدراسي الثاني)'}</div>`;lastPart=u.part}
+      html+=`<section class="unit"><h2>${uname(u)}: ${u.t}<small>${ls.length} دروس</small></h2><div class="grid">${ls.map(card).join('')}</div></section>`});
+    $('#list').innerHTML=html||`<p class="empty">لا توجد نتائج لـ«${t.replace(/[<>&"]/g,'')}». جرّب كلمة أخرى.</p>`};
+  const q=$('#q');q.value=store.get('search','');draw(q.value);
+  q.addEventListener('input',()=>{store.set('search',q.value);draw(q.value)});
+  window.scrollTo(0,store.get('homeY',0));
+}
+function card(l){const p=pr(l.id),m=quizMax(l);const pct=p.best!=null?Math.round(p.best/m*100):0;
+  return `<a class="card" href="${LINK(l.id)}"><div class="no">الدرس ${l.no}</div><h3>${l.title}</h3><div class="t2">${l.src}</div><div class="st"><span>${l.lang.length} قواعد · ${l.examples.length} أمثلة · امتحان ${m} درجة</span><span>${p.best!=null?`<b style="color:var(--ok)">أفضل نتيجة ${p.best}/${m}</b>`:'لم يُمتحن بعد'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></a>`}
+function lesson(l){
+  document.title=l.title+' | شرح اللغة العربية';
+  const u=UNITS.find(x=>x.n===l.unit),i=D.indexOf(l),prev=D[i-1],next=D[i+1];
+  const secs=[['s-big','الفكرة'],['s-pts',l.story?'الأحداث':'النص خطوة بخطوة'],['s-terms',l.story?'الشخصيات':'المفردات'],['s-tl',l.story?'القضايا والفن':'المهارات اللغوية'],['s-tips','حيل وتريكات'],['s-ex','أمثلة محلولة'],['s-pr','تدريب'],['s-quiz','امتحان الدرس']];
+  app.innerHTML=`<div class="top"><div class="wrap"><div class="ttl">القراءة · ${l.title}</div></div><nav class="secnav" aria-label="أقسام الدرس">${secs.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</nav></div>
+  <header class="lhead" id="s-big"><div class="wrap"><div class="no">القراءة · الوحدة السادسة · الدرس ١</div><h1>${l.title}</h1><span class="era">${l.src}</span><div class="big"><div><h3>الفكرة الرئيسة</h3>${l.big}</div><div><h3>${l.story?'سؤال للتفكير':'السؤال المحوري'}</h3>${l.q}</div></div></div></header>
+  <main class="wrap">
+  <section class="box" id="s-pts"><h2>${l.story?'الأحداث خطوة بخطوة':'النص خطوة بخطوة'}<small>${l.points.length} خطوات</small></h2><ol class="pts">${l.points.map(p=>`<li><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('')}</ol></section>
+  <section class="box" id="s-terms"><h2>${l.story?'الشخصيات':'المفردات والسياق'}<small>اضغط «اختبر نفسك» لإخفاء المعاني</small></h2><div class="row" style="margin:0 0 12px"><button class="btn" id="hideT" aria-pressed="false">اختبر نفسك</button></div><div class="terms" id="terms">${l.terms.map(t=>`<button class="term"><strong>${t[0]}</strong><span>${t[1]}</span></button>`).join('')}</div></section>
+  <section class="box" id="s-tl"><h2>${l.story?'القضايا والسمات الفنية':'البلاغة والإملاء والكتابة'}<small>${l.story?'':'اقرأ القاعدة خطوة بخطوة ثم اضغط على المثال لترى تحليله'}</small></h2><div class="lang">${l.lang.map((g,gi)=>`<article class="lg"><span class="tag t-${TAGS[g.k]||'x'}">${g.k}</span><h3>${g.t}</h3>${g.steps?`<ol class="lsteps">${g.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}${g.body?`<div class="lbody">${g.body}</div>`:''}${g.ex&&g.ex.length?`<div class="lex">${g.ex.map(x=>`<button class="lx" aria-expanded="false"><span class="lq">${x[0]}</span><span class="la">${x[1]}</span></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>
+  <section class="box" id="s-tips"><h2>Tips &amp; Tricks<small>حيل للحفظ وتجنب أخطاء الامتحان</small></h2><ul class="tips">${l.tips.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  <section class="box" id="s-ex"><h2>أمثلة محلولة<small>اضغط لكشف خطوات الحل واحدة تلو الأخرى</small></h2>${l.examples.map((e,k)=>`<div class="ex"><span class="k">${e.k}</span><p class="q">${e.q}</p><ol class="steps" id="st${k}"></ol><div class="row" style="margin-top:10px"><button class="btn pri" data-step="${k}">اكشف الخطوة الأولى</button><button class="btn" data-all="${k}">اكشف الحل كاملًا</button></div></div>`).join('')}</section>
+  <section class="box" id="s-pr"><h2>تدريب سريع<small>تصحيح فوري مع التفسير</small></h2>${l.practice.map((q,k)=>`<div class="q" data-pr="${k}"><p class="qq">${k+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fbx"></div></div>`).join('')}</section>
+  <section class="box" id="s-quiz" style="padding:0;border:0;background:none"><div class="paper"><div class="ph"><h2>امتحان على الدرس</h2><span class="chip">الدرجة الكلية: ${quizMax(l)}</span></div><div class="pb" id="paper"></div></div></section>
+  </main>`;
+  window.scrollTo(0,0);
+  app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+  const tb=$('#hideT'),tw=$('#terms');
+  tb.addEventListener('click',()=>{const on=tw.classList.toggle('hide');tb.setAttribute('aria-pressed',on);tb.textContent=on?'أظهر كل التعريفات':'اختبر نفسك';tw.querySelectorAll('.term').forEach(t=>t.classList.remove('open'))});
+  tw.querySelectorAll('.term').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+  app.querySelectorAll('.lx').forEach(x=>x.addEventListener('click',()=>{const o=x.classList.toggle('open');x.setAttribute('aria-expanded',o)}));
+  l.examples.forEach((e,k)=>{let n=0;const ol=document.getElementById('st'+k),b=app.querySelector(`[data-step="${k}"]`),ba=app.querySelector(`[data-all="${k}"]`);
+    const show=()=>{ol.insertAdjacentHTML('beforeend',`<li><b class="s">${n+1}</b>${e.a[n]}</li>`);n++;if(n>=e.a.length){b.disabled=true;ba.disabled=true;b.textContent='اكتمل الحل'}else b.textContent='الخطوة التالية'};
+    b.addEventListener('click',show);ba.addEventListener('click',()=>{while(n<e.a.length)show()})});
+  app.querySelectorAll('[data-pr]').forEach(box=>{const q=l.practice[+box.dataset.pr];box.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    if(box.dataset.done)return;box.dataset.done=1;const j=+o.dataset.j,ok=j===q.a;
+    box.querySelectorAll('.opt').forEach((x,xi)=>{if(xi===q.a)x.classList.add('right');else if(xi===j)x.classList.add('wrong');x.setAttribute('aria-disabled','true')});
+    box.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?'إجابة صحيحة.':'إجابة غير صحيحة، الصحيح: '+LET[q.a]+'.'}</b> <span>${q.w||''}</span></div>`}))});
+  quiz(l);
+}
+function quiz(l){
+  const P=$('#paper'),Q=l.quiz;let ans={};
+  const render=()=>{P.innerHTML=`<p style="margin-top:0;color:var(--mute)">أجب عن كل الأسئلة ثم اضغط «سلّم الإجابة». الاختيار من متعدد يصحح تلقائيًا، والأسئلة المقالية تقارن إجابتك فيها بنموذج الإجابة وتحسب درجتك بنفسك.</p>
+    <div class="sec">أولًا: اختر الإجابة الصحيحة (${Q.mcq.length} درجات)</div>${Q.mcq.map((q,k)=>`<div class="q" data-mq="${k}"><p class="qq">${k+1}. ${q.q} <span class="mk">(درجة)</span></p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fbx"></div></div>`).join('')}
+    <div class="sec">ثانيًا: أجب عن الأسئلة الآتية (${Q.wr.reduce((a,w)=>a+w.m,0)} درجة)</div>${Q.wr.map((w,k)=>`<div class="q" data-wq="${k}"><p class="qq">${Q.mcq.length+k+1}. <span style="color:var(--gold)">[${w.k}]</span> ${w.q} <span class="mk">(${w.m} درجات)</span></p><label for="ta${k}" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">إجابتك</label><textarea id="ta${k}" placeholder="اكتب إجابتك هنا…"></textarea><div class="schx"></div></div>`).join('')}
+    <div class="row"><button class="btn pri" id="submit">سلّم الإجابة</button></div><div id="res"></div>`;
+    P.querySelectorAll('[data-mq]').forEach(box=>box.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(P.dataset.sub)return;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');ans[box.dataset.mq]=+o.dataset.j})));
+    $('#submit').addEventListener('click',submit)};
+  const submit=()=>{
+    const un=Q.mcq.length-Object.keys(ans).length;
+    const btn=$('#submit');
+    if(un>0&&!btn.dataset.warned){btn.dataset.warned=1;btn.textContent=`باقي ${un} سؤال اختيار بلا إجابة، اضغط مرة أخرى للتسليم`;return}
+    P.dataset.sub=1;btn.remove();let mc=0;
+    P.querySelectorAll('[data-mq]').forEach(box=>{const k=+box.dataset.mq,q=Q.mcq[k],j=ans[k],ok=j===q.a;if(ok)mc++;
+      box.querySelectorAll('.opt').forEach((x,xi)=>{if(xi===q.a)x.classList.add('right');else if(xi===j)x.classList.add('wrong')});
+      box.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?'صحيح (1/1)':j==null?'لم تُجب (0/1)':'خطأ (0/1)، الصحيح: '+LET[q.a]}</b> <span>${q.w||''}</span></div>`});
+    P.querySelectorAll('[data-wq]').forEach(box=>{const w=Q.wr[+box.dataset.wq];box.querySelector('textarea').readOnly=true;
+      box.querySelector('.schx').innerHTML=`<div class="scheme"><h4>نموذج الإجابة وتوزيع الدرجات: علّم النقاط الموجودة في إجابتك</h4>${w.s.map((s,si)=>`<label><input type="checkbox" data-pts="${(s.match(/\((\d)\)\s*\.?$/)||[0,1])[1]}">${s}</label>`).join('')}</div>`});
+    const upd=()=>{let wr=0;P.querySelectorAll('[data-pts]').forEach(c=>{if(c.checked)wr+=+c.dataset.pts});const tot=mc+wr,m=quizMax(l);
+      const p=prog[l.id]||{};p.last=tot;p.best=Math.max(p.best??0,tot);prog[l.id]=p;store.set('prog',prog);
+      const pct=tot/m;$('#res').innerHTML=`<div class="score"><div class="n">${tot} / ${m}</div><div>الاختيار من متعدد: <b>${mc}/${Q.mcq.length}</b> · المقالي: <b>${wr}/${m-Q.mcq.length}</b><br>${pct>=.85?'ممتاز، أنت جاهز لامتحان هذا الدرس.':pct>=.6?'جيد. راجع النقاط التي فاتتك في نموذج الإجابة ثم أعد المحاولة.':'راجع «أهم النقاط» و«الحيل» ثم أعد الامتحان.'}</div></div><div class="row"><button class="btn" id="again">أعد الامتحان</button><button class="btn" data-go2="s-pts">راجع أهم النقاط</button></div>`;
+      $('#again').addEventListener('click',()=>{delete P.dataset.sub;ans={};render();$('#s-quiz').scrollIntoView()});
+      app.querySelector('[data-go2]').addEventListener('click',()=>$('#s-pts').scrollIntoView())};
+    P.querySelectorAll('[data-pts]').forEach(c=>c.addEventListener('change',upd));upd()};
+  render()}
+function route(){const h=CUR||location.hash.slice(1);app.classList.remove('static');if(byId[h])lesson(byId[h]);else home()}
+window.addEventListener('scroll',()=>{if(!CUR&&!byId[location.hash.slice(1)])store.set('homeY',window.scrollY)},{passive:true});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
