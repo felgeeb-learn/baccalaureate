@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>وا إسلاماه | شرح اللغة العربية</title>
+<meta content="دليل مذاكرة تفاعلي لمادة اللغة العربية للصف الثاني بالبكالوريا المصرية: كل دروس الوحدات الست وروائع الأدب. كل درس صفحة فيها الفكرة الرئيسة والنص خطوة بخطوة والمفردات والقواعد النحوية والبلاغية والإملائية والحيل وأمثلة محلولة وتدريب بتصحيح فوري وامتحان نهاية الدرس بنموذج إجابة وتوزيع درجات." name="claude:search"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Reem+Kufi:wght@500;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE everyday study companion: calm, exam-focused, proud of the subject
+   IDEA a manuscript study guide: the year as a strip of unit colour fields, each lesson a station on it
+   PICTURE home = curriculum strip band, units as colour fields, lessons as stations; lesson = a study panel then an exam paper
+   COLOUR lapis #1b2f78 bands, limestone ground, faience turquoise accent, carnelian for mistakes
+   TYPE Reem Kufi display + IBM Plex Sans Arabic text
+   LAYOUT one column up to 1040px; sticky back bar with section chips; stacks cleanly on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#0b112a);--panel:light-dark(#ffffff,#141c3d);--ink:light-dark(#141a33,#e9ecf7);
+--mute:light-dark(#555d78,#a6aecb);--line:light-dark(#ddd6c6,#28325d);--band:#1b2f78;--band2:#132259;
+--acc:light-dark(#0b8a80,#3fd1c3);--accbg:light-dark(#e2f4f1,#0f2f39);--bad:light-dark(#b8361f,#ff8a73);--badbg:light-dark(#fbe9e4,#3a1a1c);
+--ok:light-dark(#0b7a4f,#56d69a);--okbg:light-dark(#e3f5ec,#123226);--gold:light-dark(#9a6a00,#f0c454);--soft:light-dark(#faf8f3,#10173a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.2;text-wrap:balance;margin:0;font-weight:700}
+b{font-weight:700;color:light-dark(#10205e,#ffffff)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{background:var(--band);color:#fff;padding:clamp(26px,4vw,48px) 0 0}
+.band h1{font-size:clamp(32px,5.2vw,50px)}
+.band p{color:#c9d2f2;max-width:64ch;margin:.5em 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 13px;font-size:14px;color:#fff;white-space:nowrap}
+.ringbox{display:flex;align-items:center;gap:12px;color:#dfe5fb;font-size:14px}
+.ring{width:96px;height:96px}
+.river{margin-top:26px;padding-bottom:14px}
+.rlabel{font-size:14px;color:#c9d2f2;margin-bottom:8px}
+.eras{display:flex;border-radius:12px;overflow:hidden;height:96px;position:relative}
+.era{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;border-inline-start:1px solid rgba(255,255,255,.18)}
+.era:first-child{border:0}
+.era .en{font:700 14px "Reem Kufi",sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.era .ed{font-size:13px;color:rgba(255,255,255,.78);white-space:nowrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--band);font:700 13px "IBM Plex Sans Arabic";display:grid;place-items:center;text-decoration:none;border:2px solid rgba(255,255,255,.6)}
+.dot.done{background:#3fd1c3;color:#06263a}
+.dot:hover,.dot:focus-visible{outline:3px solid #3fd1c3;outline-offset:2px}
+.nile{height:10px;background:linear-gradient(90deg,#3fd1c3,#5b8cff 60%,#3fd1c3);border-radius:0 0 8px 8px;opacity:.9}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:22px 0 4px}
+input[type=search]:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.part{margin:28px 0 0;font:700 15px "Reem Kufi";color:var(--gold)}
+.unit{margin:10px 0 8px}
+.unit h2{font-size:22px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.unit h2 small{font:500 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px 13px;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.card .no{font:700 14px "Reem Kufi";color:var(--acc)}
+.card h3{font-size:18.5px;margin:3px 0 4px}
+.card .t2{color:var(--mute);font-size:14.5px}
+.card .st{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:13.5px;color:var(--mute)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.top{position:sticky;top:0;z-index:5;background:var(--band);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.top .wrap{display:flex;gap:10px;align-items:center;padding-block:8px}
+.btn{font:600 15px "IBM Plex Sans Arabic",system-ui,sans-serif;min-height:44px;padding:9px 16px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#06263a)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.top .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.top .ttl{flex:1;font:700 15px "Reem Kufi",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secnav{display:flex;gap:6px;overflow-x:auto;padding:0 max(4vw,16px) 9px;max-width:1040px;margin:0 auto;scrollbar-width:none}
+.secnav button{flex:none;color:#dbe2fb;font:500 14px "IBM Plex Sans Arabic";padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.09);border:0;cursor:pointer;min-height:34px}
+.secnav button:hover,.secnav button:focus-visible{background:#3fd1c3;color:#06263a;outline:none}
+.lhead{background:var(--band2);color:#fff;padding:26px 0 24px}
+.lhead .no{font:700 15px "Reem Kufi";color:#3fd1c3}
+.lhead h1{font-size:clamp(28px,4.4vw,42px);margin:4px 0 8px}
+.lhead .era{display:inline-block;font-size:14px;color:#c9d2f2;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:2px 12px}
+.big{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.big>div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;color:#eef1fc}
+.big h3{font-size:15px;color:#3fd1c3;margin-bottom:4px}
+.big b{color:#ffd88a}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.6vw,26px);margin:16px 0}
+.box>h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.box>h2 small{font:500 15px "IBM Plex Sans Arabic";color:var(--mute)}
+.pts{list-style:none;margin:0;padding:0;counter-reset:p;display:grid;gap:12px}
+.pts li{counter-increment:p;position:relative;padding:12px 16px 12px 16px;padding-inline-start:52px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.pts li::before{content:counter(p);position:absolute;inset-inline-start:12px;top:13px;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font:700 14px "IBM Plex Sans Arabic";display:grid;place-items:center}
+.pts h3{font-size:18px;margin-bottom:4px;color:light-dark(#1b2f78,#9fb3ff)}
+.pts p{margin:0}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);cursor:pointer;text-align:start;font:inherit;color:inherit;min-height:44px}
+.term strong{display:block;font:700 17px "Reem Kufi";color:var(--acc)}
+.term span{display:block;font-size:15px;color:var(--ink);margin-top:4px}
+.hide .term span{filter:blur(6px);user-select:none}
+.hide .term.open span{filter:none}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}
+.tl .d{font:700 15.5px "Reem Kufi";color:var(--gold);white-space:nowrap}
+.lang{display:grid;gap:14px}
+.lg{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.lg h3{font-size:19px;margin:6px 0 8px;color:light-dark(#1b2f78,#9fb3ff)}
+.tag{display:inline-block;font:700 13px "IBM Plex Sans Arabic";padding:2px 11px;border-radius:99px;color:#fff;background:#556}
+.t-n{background:#2c4aa8}.t-b{background:#7a3fa0}.t-m{background:#a5492f}.t-k{background:#2f7a4a}.t-r{background:#1e7f86}
+.lsteps{margin:0 0 8px;padding-inline-start:22px;display:grid;gap:6px}
+.lsteps li::marker{color:var(--acc);font-weight:700}
+.lbody{margin:6px 0}
+.lbody table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+.lbody th,.lbody td{border:1px solid var(--line);padding:6px 9px;text-align:start;vertical-align:top}
+.lbody th{background:var(--accbg)}
+.lex{display:grid;gap:8px;margin-top:8px}
+.lx{display:block;text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px dashed var(--acc);border-radius:10px;padding:9px 13px;cursor:pointer;min-height:44px;width:100%}
+.lx .lq{display:block;font-weight:600}
+.lx .lq::before{content:"مثال: ";color:var(--gold);font-weight:700}
+.lx .la{display:none;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--ink)}
+.lx .la::before{content:"التحليل: ";color:var(--acc);font-weight:700}
+.lx.open .la{display:block}
+.lx:not(.open)::after{content:"اضغط لترى التحليل";display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.bayt{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:18px;margin:8px 0;padding:8px 12px;background:var(--panel);border-radius:10px;border:1px solid var(--line)}
+.bayt span:nth-child(odd){text-align:start}.bayt span:nth-child(even){text-align:end}
+@media (max-width:560px){.bayt{grid-template-columns:1fr}.bayt span:nth-child(even){text-align:start;padding-inline-start:18px}}
+.free{font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:18px;line-height:2;margin:8px 0;padding:8px 14px;background:var(--panel);border-radius:10px;border:1px solid var(--line)}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{background:var(--accbg);border-radius:12px;padding:12px 16px;border-inline-start:0}
+.tips li::before{content:"حيلة: ";font-weight:700;color:var(--acc)}
+.ex{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;background:var(--soft)}
+.ex .k{display:inline-block;font-size:13.5px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.ex .q{font-weight:600;margin:0 0 10px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;animation:pop .3s ease}
+.steps li b.s{color:var(--acc);margin-inline-end:6px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.steps li{animation:none}.card{transition:none}}
+.q{margin-top:14px}
+.qq{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:start;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 14px;cursor:pointer;min-height:44px;width:100%}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:14px;font-weight:700}
+.opt.sel{border-color:var(--band);background:light-dark(#eef1fb,#1c2757)}
+.opt.sel .l{background:var(--band);color:#fff;border-color:var(--band)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:8px;padding:9px 13px;border-radius:10px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink)}
+.paper{border:2px solid var(--band);border-radius:16px;overflow:hidden}
+.paper .ph{background:var(--band);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.paper .ph h2{font-size:22px}
+.paper .pb{padding:clamp(14px,2.4vw,24px);background:var(--panel)}
+.sec{font:700 17px "Reem Kufi";color:var(--gold);margin:18px 0 4px}
+.sec:first-child{margin-top:0}
+textarea{width:100%;min-height:92px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--acc)}
+.mk{font-size:13.5px;color:var(--mute);font-weight:500;white-space:nowrap}
+.scheme{margin-top:8px;border:1px dashed var(--acc);border-radius:10px;padding:10px 12px;background:var(--accbg)}
+.scheme h4{margin:0 0 4px;font-size:15px;color:var(--acc)}
+.scheme label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;cursor:pointer;font-size:15px}
+.scheme input{width:20px;height:20px;flex:none;margin-top:4px;accent-color:var(--acc)}
+.score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:var(--accbg);margin-top:16px}
+.score .n{font:700 clamp(30px,5vw,42px) "Reem Kufi";color:var(--acc);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 40px}
+.pn a{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pn a:hover{border-color:var(--acc)}
+.pn small{color:var(--mute);display:block}
+.pn .nx{text-align:end}
+.empty{color:var(--mute);padding:20px 0}
+.foot{color:var(--mute);font-size:14px;padding:26px 0 40px;text-align:center}
+@media(max-width:720px){.big{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ringbox{justify-content:flex-start}}
+@media(max-width:600px){.eras{height:auto;flex-direction:column}.era{flex:none!important;flex-direction:row;align-items:center;gap:10px;border-inline-start:0;border-top:1px solid rgba(255,255,255,.18);padding:8px 10px}.era .ed{order:2}.dots{margin-inline-start:auto}.nile{display:none}.tl li{grid-template-columns:1fr;gap:2px}.pn{grid-template-columns:1fr}body{font-size:16px}}
+.static .sl{display:none;padding-block:16px}.static .sl:target{display:block}
+.static .stoc ul{display:grid;gap:6px;padding-inline-start:20px}.static .stoc a{font-weight:600;color:var(--acc)}
+.static .box{margin:14px 0}.static details{margin:4px 0 12px;padding:6px 10px;border:1px dashed var(--line);border-radius:8px}
+.static summary{cursor:pointer;color:var(--acc);font-weight:700}.static .so{list-style:none;padding:0;margin:4px 0}
+#jserr{position:fixed;bottom:0;inset-inline:0;background:#a5492f;color:#fff;font-size:13px;padding:6px 10px;z-index:99}
+</style>
+</head>
+<body>
+<script>window.addEventListener('error',function(e){try{var d=document.getElementById('jserr')||document.body.appendChild(document.createElement('div'));d.id='jserr';d.textContent='تعذر تشغيل الجزء التفاعلي، والمحتوى معروض بالأسفل. ('+e.message+' '+(e.lineno||'')+':'+(e.colno||'')+')'}catch(_){}});</script>
+<div class="static" id="app"><section class="sl wrap" id="r2-l2" style="display:block"><h1>وا إسلاماه</h1><p class="t2">روائع الأدب · رواية تاريخية · علي أحمد باكثير · روائع الأدب العربي (الفصل الثاني)</p><div class="box"><h2>الفكرة الرئيسة</h2><p>«وا إسلاماه» ملحمة <b>قطز</b> من أمير صغير مشرد إلى <b>عبد</b> يُباع في أسواق دمشق ثم <b>سلطان لمصر</b> يقهر التتار في <b>عين جالوت</b>. والرسالة الكبرى: <b>الهزيمة ليست قدرًا</b>، بل قد تكون نتيجة قرار لم يُتخذ؛ والأمم <b>لا تنهض حين تختفي الأخطار بل حين تتعلم كيف تواجهها</b>. والنصر الحقيقي يبدأ <b>بتغيير الإنسان من الداخل</b>.</p><p><b>سؤال للتفكير:</b> هل كان النصر نتيجة حتمية للظروف، أم إن إرادة بعض الشخصيات كانت هي الحاسمة؟</p></div><div class="box"><h2>الأحداث خطوة بخطوة</h2><ol><li><h3>تعريف بالكاتب</h3><p>علي أحمد باكثير (1910–1969) وُلد في <b>إندونيسيا</b> لأبوين من <b>حضرموت</b>، واستقر في مصر والتحق بـ<b>جامعة فؤاد الأول</b> (القاهرة). <b>أول من أدخل الشعر المرسل</b> إلى العربية بترجمته «روميو وجولييت»، ثم <b>الشعر الحر</b> في مسرحية «أخناتون ونفرتيتي»، وله ريادة في <b>المسرح الشعري الإسلامي</b>. من أعماله: «الثائر الأحمر»، «مأساة أوديب».</p></li><li><h3>منهجه: أدبنة التاريخ</h3><p>واجه يأس الشباب وفقدان الثقة لا بسرد تاريخي جاف، بل بـ<b>«أدبنة التاريخ»</b>: تحويل الأحداث الكبرى إلى <b>دراما إنسانية حية</b> فيها الخوف والتردد والأمل؛ ليثبت أن الأبطال <b>لم يولدوا بلا خوف بل تجاوزوه بالقرار والفعل</b>. وكان <b>يقرأ الحاضر من خلال الماضي</b>، محذرًا من التفرق وداعيًا إلى الوحدة.</p></li><li><h3>بطاقة العمل</h3><p>رواية تاريخية في <b>عشرين فصلًا</b>، صدرت طبعتها الأولى عن «مكتبة مصر» (1944م بحسب الكتاب)، أحداثها في <b>مصر والشام في عصر المماليك</b>. بطلها «<b>محمود</b>» (<b>سيف الدين قطز</b>) من طفولته في بلاد خاله <b>جلال الدين الخوارزمي</b> حتى عرش مصر و<b>عين جالوت</b> (658هـ/1260م). <b>القيم:</b> الشجاعة وإدارة الخوف، اليقين، تحمل المسئولية، الثبات، التغيير الداخلي أساس تغيير الواقع.</p></li><li><h3>1: سقوط المُلك والشيخ سلامة</h3><p>التهم التتار مُلك جلال الدين، فبرز <b>الشيخ سلامة</b> «الأب الروحي» الذي أدرك أن <b>إنقاذ النسل أهم من التمسك بأطلال الملك</b>: خبأ محمودًا وابنة خاله <b>جهاد</b>، وعلمهما الصبر، ثم باعهما رقيقًا في <b>سوق دمشق</b> باسمين مستعارين <b>«قطز» و«جلنار»</b> لينقذهما من سيوف التتار، وغرس فيهما <b>يقينًا</b> بأن لهما شأنًا.</p></li><li><h3>2: العبودية والحب</h3><p><b>جلنار</b> لم تكن رفيقة قيد فقط بل <b>العزاء الوحيد</b> في حياة العبودية. افترقا في <b>أسواق النخاسة</b>، فلم يمت الحب بل تحول إلى <b>دافع</b>؛ وأدرك قطز أن <b>استرداد كرامته وهويته هو الطريق لاسترداد من يحب</b>، وكأن هذا الحب حفظ إنسانيته من أن تمحى.</p></li><li><h3>3: صراع القصور</h3><p>شب قطز في مصر وسط مؤامرات المماليك، وشهد «<b>حمام الدم</b>»: مقتل <b>توران شاه</b>، ثم أستاذه <b>المعز أيبك</b>، ونهاية <b>شجر الدر</b> المأساوية بالقباقيب. وظهر تنافسه مع <b>بيبرس</b>: مدرسة «<b>الدهاء والقسوة</b>» مقابل مدرسة قطز «<b>الإيمان والعدل</b>»؛ والاختبار: كيف يجمع شتات الأقوياء دون أن يفقد بوصلة مبادئه.</p></li><li><h3>4: الخوف والتحول الداخلي</h3><p>صار خطر التتار واقعًا، و<b>الإحساس بالعجز</b> يكبر بالتكرار «حتى بدا كأنه الحقيقة الوحيدة». الفرق بين الناس في <b>طريقة الفهم</b> لا في المعرفة: رأى كثيرون نهاية تقترب، ورأى قطز لحظة تجبر الإنسان أن يختار: <b>شاهدًا أم صاحب موقف؟</b> فصار مرجعًا للناس، و«القيادة لا تُمنح لمن يطلبها».</p></li><li><h3>5: العز بن عبد السلام</h3><p>«<b>سلطان العلماء</b>» الذي لم يخش في الحق لومة لائم: حين احتاج الجيش إلى المال أفتى بـ<b>أخذ أموال الأمراء قبل فرض الضرائب على الرعية</b>. كان موقفه «زلزالًا» علّم قطز أن <b>القيادة تبدأ بالخضوع للحق</b>، وأن النصر لا ينال إلا <b>بطهارة الوسيلة قبل شرف الغاية</b>.</p></li><li><h3>6: الاستعداد والمواجهة</h3><p>تحولت الفكرة إلى استعداد ثم حركة: «صار الحديث أقل والعمل أكثر». سُئل قطز: هل نستطيع؟ فقال: «<b>إذا لم نحاول.. فلن نعرف</b>». وقبل المعركة: «<b>لن يأتي أحد لينقذنا.. وإن انتظرنا سنلقى نفس المصير</b>»، وأقر بقوة العدو: «<b>نعم.. أقوى. لكننا إن لم نقف سنكون أضعف من أن نحاول</b>». وكان بينهم لا فوقهم: «نحن في هذا معًا».</p></li><li><h3>7: النصر وما بعده</h3><p>انتهت المواجهة بهدوء يحمل <b>الفهم</b>: لم يفرحوا لأنهم غلبوا عدوًا فقط بل لأنهم <b>لم يعودوا كما كانوا</b>. قيل: «لقد فعلناها»، فقال قطز: «<b>بل بدأنا</b>». و«<b>لم ينتصروا لأن العدو ضعف، بل لأنهم هم تغيروا</b>». (ومن الرواية الأصلية: صيحة قطز «وا إسلاماه» في عين جالوت، واستشهاد جلنار في المعركة.)</p></li></ol></div><div class="box"><h2>الشخصيات</h2><ul><li><b>محمود / سيف الدين قطز:</b> ابن أخت جلال الدين؛ عبد صار سلطانًا. يتجاوز الخوف بالقرار، ويقود من بين الناس.</li><li><b>جهاد / جلنار:</b> ابنة خاله ورفيقة قيده؛ الحب الذي حفظ إنسانيته وصار دافعًا لاسترداد كرامته.</li><li><b>الشيخ سلامة:</b> الأب الروحي والمربي؛ أنقذ النسل وغرس اليقين.</li><li><b>العز بن عبد السلام:</b> سلطان العلماء؛ رمز استقلال العالم وجرأته في الحق.</li><li><b>بيبرس:</b> رفيق الدرب ومنافسه؛ مدرسة الدهاء والقسوة.</li><li><b>المعز أيبك وشجر الدر:</b> رموز صراع القصور والمؤامرات المملوكية.</li><li><b>التتار:</b> الخطر الخارجي؛ والأخطر منه الشعور بأن قوتهم لا تُواجه.</li></ul></div><div class="box"><h2>القضايا والسمات الفنية</h2><h3>[قضية] الخوف أخطر من العدو</h3><ol><li>الخطر الحقيقي ليس قوة التتار وحدها، بل الشعور بالعجز أمامها.</li><li>العجز يكبر بالتكرار حتى يبدو الحقيقة الوحيدة.</li><li>الشجاعة لا تعني غياب الخوف، بل ألا يكون هو من يحدد الطريق.</li></ol><details><summary>مثال: لماذا قد يسيطر الخوف على الناس حتى قبل أن يواجهوا الخطر؟</summary><p>لأن الأخبار المتكررة تضخم الإحساس بالعجز فيبدو حقيقة، فيُهزم الإنسان من الداخل قبل المواجهة.</p></details><h3>[قضية] القيادة والمسئولية</h3><ol><li>القيادة لا تُمنح لمن يطلبها، بل لمن يتحمل.</li><li>القائد واحد من الناس لا فوقهم.</li><li>القيادة الحقيقية تبدأ بالخضوع للحق (موقف العز).</li><li>إنسان واحد يقرر قد يغير مسار جماعة.</li></ol><details><summary>مثال: ما الذي يجعل إنسانًا واحدًا قادرًا على تغيير مسار جماعة بأكملها؟</summary><p>وضوح الموقف واتخاذ القرار حين يتردد الآخرون، ومشاركتهم الخطر، وصدق الإيمان الذي يعيد إليهم الثقة.</p></details><h3>[فن] أدبنة التاريخ والرواية التاريخية</h3><ol><li>أحداث تاريخية حقيقية (التتار، عين جالوت، شجر الدر).</li><li>تحويلها إلى دراما نفسية: خوف، تردد، قرار، فعل.</li><li>إسقاط على الحاضر: التحذير من التفرق والدعوة للوحدة.</li><li>الحوار القصير الحاسم: «بل بدأنا».</li></ol><details><summary>مثال: «لقد فعلناها». – «بل بدأنا».</summary><p>حوار مكثف يحمل فكرة أن الإنجاز ليس نهاية بل بداية، وأن النتائج الكبيرة تأتي من سلسلة قرارات.</p></details><h3>[فن] المقابلات والتصوير</h3><ol><li>التضاد: شاهد / صاحب موقف، الكلام / الفعل.</li><li>مدرسة الدهاء والقسوة / مدرسة الإيمان والعدل.</li><li>التشخيص: «القلق يتسلل إلى النفوس دون استئذان».</li></ol><details><summary>مثال: «صار الحديث أقل والعمل أكثر».</summary><p>مقابلة (الحديث أقل / العمل أكثر) توضح التحول من الكلام إلى الفعل.</p></details><details><summary>مثال: «يمتزج فيه القلق بالعزم، والتردد بالقرار».</summary><p>طباق بين المتضادات يصور الصراع النفسي قبل المعركة.</p></details></div><div class="box"><h2>Tips &amp; Tricks</h2><ul><li>الأسماء: <b>محمود = قطز</b>، <b>جهاد = جلنار</b>؛ الخال: <b>جلال الدين الخوارزمي</b>.</li><li>باكثير: <b>أول من أدخل الشعر المرسل</b> (روميو وجولييت) و<b>الشعر الحر</b> (أخناتون ونفرتيتي)؛ منهجه <b>أدبنة التاريخ</b>.</li><li>حمام الدم بالترتيب: <b>توران شاه ← أيبك ← شجر الدر</b>.</li><li>فتوى العز: <b>أموال الأمراء قبل ضرائب الرعية</b>.</li><li>جمل قطز: «إذا لم نحاول فلن نعرف»، «لن يأتي أحد لينقذنا»، «بل بدأنا».</li><li>المحور: <b>لم ينتصروا لأن العدو ضعف، بل لأنهم هم تغيروا</b>.</li></ul></div><div class="box"><h2>أمثلة محلولة</h2><p><b>[تتبع]</b> تتبع تطور شخصية قطز حتى أصبح قادرًا على تحمل المسئولية.</p><details><summary>الحل</summary><ol><li>طفل أمير يفقد ملكه وهويته ويباع عبدًا.</li><li>تحفظ الحب واليقين إنسانيته في العبودية.</li><li>يتعلم الحذر من صراع القصور ويتمسك بالإيمان والعدل.</li><li>يختار أن يكون صاحب موقف لا شاهدًا.</li><li>يتعلم من العز الخضوع للحق، فيقود الناس من بينهم إلى النصر.</li></ol></details><p><b>[تحليل شخصية]</b> حلل الأبعاد النفسية والاجتماعية لشخصية العز بن عبد السلام.</p><details><summary>الحل</summary><ol><li>نفسيًا: شجاع لا يخشى في الحق لومة لائم، ثابت اليقين.</li><li>اجتماعيًا: منحاز للرعية؛ يرفض تحميلهم الضرائب قبل أموال الأمراء.</li><li>أثره: أيقظ الضمائر، وعلّم قطز طهارة الوسيلة.</li></ol></details><p><b>[مقارنة]</b> وازن بين قطز وبيبرس كما صورهما النص.</p><details><summary>الحل</summary><ol><li>بيبرس: مدرسة الدهاء والقسوة.</li><li>قطز: مدرسة الإيمان والعدل.</li><li>التحدي: أن يجمع قطز الأقوياء ويحتوي طموحهم دون أن يفقد مبادئه.</li></ol></details></div><div class="box"><h2>تدريب</h2><p><b>1.</b> الاسم الحقيقي لقطز:</p><ol class="so"><li><b>أ)</b> جلال الدين</li><li><b>ب)</b> سلامة</li><li><b>ج)</b> بيبرس</li><li><b>د)</b> محمود</li></ol><details><summary>الإجابة</summary><p><b>(د) محمود</b> · محمود ابن أخت جلال الدين.</p></details><p><b>2.</b> باع الشيخ سلامة الطفلين في سوق:</p><ol class="so"><li><b>أ)</b> حلب</li><li><b>ب)</b> دمشق</li><li><b>ج)</b> القاهرة</li><li><b>د)</b> بغداد</li></ol><details><summary>الإجابة</summary><p><b>(ب) دمشق</b> · بأسماء مستعارة.</p></details><p><b>3.</b> يُعد باكثير أول من أدخل إلى العربية:</p><ol class="so"><li><b>أ)</b> الموشح</li><li><b>ب)</b> المقامة</li><li><b>ج)</b> الشعر المرسل</li><li><b>د)</b> القصة القصيرة</li></ol><details><summary>الإجابة</summary><p><b>(ج) الشعر المرسل</b> · بترجمة روميو وجولييت.</p></details><p><b>4.</b> الانتصار على التتار كان في معركة:</p><ol class="so"><li><b>أ)</b> القادسية</li><li><b>ب)</b> عين جالوت</li><li><b>ج)</b> المنصورة</li><li><b>د)</b> حطين</li></ol><details><summary>الإجابة</summary><p><b>(ب) عين جالوت</b> · 1260م.</p></details><p><b>5.</b> «سلطان العلماء» هو:</p><ol class="so"><li><b>أ)</b> الشيخ سلامة</li><li><b>ب)</b> العز بن عبد السلام</li><li><b>ج)</b> ابن سينا</li><li><b>د)</b> المنفلوطي</li></ol><details><summary>الإجابة</summary><p><b>(ب) العز بن عبد السلام</b> · صاحب الفتوى الجريئة.</p></details><p><b>6.</b> منهج باكثير في التعامل مع التاريخ:</p><ol class="so"><li><b>أ)</b> الواقعية السحرية</li><li><b>ب)</b> أدبنة التاريخ</li><li><b>ج)</b> الخيال العلمي</li><li><b>د)</b> التأريخ الجاف</li></ol><details><summary>الإجابة</summary><p><b>(ب) أدبنة التاريخ</b> · دراما إنسانية حية.</p></details></div><div class="box"><h2>امتحان الدرس</h2><h3>أولًا: اختر الإجابة الصحيحة</h3><p><b>1.</b> مدرسة بيبرس كما صورها النص:</p><ol class="so"><li><b>أ)</b> الإيمان والعدل</li><li><b>ب)</b> العلم</li><li><b>ج)</b> الزهد</li><li><b>د)</b> الدهاء والقسوة</li></ol><details><summary>الإجابة</summary><p><b>(د) الدهاء والقسوة</b> · في مقابل مدرسة قطز.</p></details><p><b>2.</b> فتوى العز بن عبد السلام:</p><ol class="so"><li><b>أ)</b> الصلح مع التتار</li><li><b>ب)</b> فرض الضرائب على الرعية</li><li><b>ج)</b> تأجيل الحرب</li><li><b>د)</b> أخذ أموال الأمراء قبل فرض الضرائب على الرعية</li></ol><details><summary>الإجابة</summary><p><b>(د) أخذ أموال الأمراء قبل فرض الضرائب على الرعية</b> · طهارة الوسيلة.</p></details><p><b>3.</b> «الشجاعة لا تعني غياب الخوف بل…»:</p><ol class="so"><li><b>أ)</b> أن نتجنب الخطر</li><li><b>ب)</b> ألا يكون الخوف هو من يحدد الطريق</li><li><b>ج)</b> أن ننتظر</li><li><b>د)</b> أن يختفي الخوف تمامًا</li></ol><details><summary>الإجابة</summary><p><b>(ب) ألا يكون الخوف هو من يحدد الطريق</b> · من تأملات النص.</p></details><p><b>4.</b> رد قطز على «لقد فعلناها»:</p><ol class="so"><li><b>أ)</b> لن نعود</li><li><b>ب)</b> بل بدأنا</li><li><b>ج)</b> الحمد لله</li><li><b>د)</b> انتهى كل شيء</li></ol><details><summary>الإجابة</summary><p><b>(ب) بل بدأنا</b> · الإنجاز بداية.</p></details><p><b>5.</b> «يمتزج فيه القلق بالعزم» المحسن:</p><ol class="so"><li><b>أ)</b> تورية</li><li><b>ب)</b> جناس</li><li><b>ج)</b> طباق</li><li><b>د)</b> سجع</li></ol><details><summary>الإجابة</summary><p><b>(ج) طباق</b> · القلق/العزم متضادان معنى.</p></details><p><b>6.</b> سر النصر في رأي الكاتب:</p><ol class="so"><li><b>أ)</b> الحظ</li><li><b>ب)</b> ضعف العدو</li><li><b>ج)</b> كثرة العدد</li><li><b>د)</b> أنهم تغيروا من الداخل</li></ol><details><summary>الإجابة</summary><p><b>(د) أنهم تغيروا من الداخل</b> · «لم ينتصروا لأن العدو ضعف».</p></details><p><b>7.</b> الحب بين قطز وجلنار صار في العبودية:</p><ol class="so"><li><b>أ)</b> عائقًا</li><li><b>ب)</b> شيئًا منسيًا</li><li><b>ج)</b> سببًا لضعفه</li><li><b>د)</b> دافعًا لاسترداد كرامته وهويته</li></ol><details><summary>الإجابة</summary><p><b>(د) دافعًا لاسترداد كرامته وهويته</b> · حفظ إنسانيته.</p></details><p><b>8.</b> ترتيب «حمام الدم»:</p><ol class="so"><li><b>أ)</b> توران شاه ثم شجر الدر ثم أيبك</li><li><b>ب)</b> شجر الدر ثم أيبك ثم توران شاه</li><li><b>ج)</b> أيبك ثم توران شاه ثم شجر الدر</li><li><b>د)</b> توران شاه ثم أيبك ثم شجر الدر</li></ol><details><summary>الإجابة</summary><p><b>(د) توران شاه ثم أيبك ثم شجر الدر</b> · من نص الكتاب.</p></details><h3>ثانيًا: أجب عن الأسئلة الآتية</h3><p><b>9.</b> [تتبع] تتبع كيف تغيرت أحوال الناس مع تصاعد الخطر، وكيف انعكس ذلك على مشاعرهم وسلوكهم. (5 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>في البداية: الأخبار تروى بدهشة ثم بقلق يتسلل. (1)</li><li>تضخم الإحساس بالعجز حتى بدا الحقيقة الوحيدة. (1)</li><li>بظهور قطز والعز: يقظة الضمائر وتحول الفكرة إلى استعداد. (1)</li><li>قبل المعركة: صمت واتفاق وقرار؛ الخوف حاضر لكنه ليس الصوت الوحيد. (1)</li><li>بعد النصر: ثقة مستعادة وإدراك أنهم تغيروا. (1)</li></ul></details><p><b>10.</b> [رأي] هل يمكن للأمم أن تنهض في أوقات الشدة، أم إن الأزمات تضعفها دائمًا؟ علل. (3 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>موقف واضح. (1)</li><li>دليل من الرواية: نهوض الأمة أمام التتار. (1)</li><li>تعليل: الأمم تنهض حين تتعلم المواجهة لا حين تختفي الأخطار. (1)</li></ul></details><p><b>11.</b> [فن] ما المقصود بـ«أدبنة التاريخ»؟ وكيف ظهرت في الرواية؟ (3 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>تحويل الأحداث التاريخية إلى دراما إنسانية حية. (1)</li><li>إبراز مشاعر الخوف والتردد والأمل في الأبطال. (1)</li><li>مثال: قطز يتجاوز خوفه بالقرار، أو حواراته قبل المعركة. (1)</li></ul></details><p><b>12.</b> [إبداع] تخيل أنك بين أن تكتفي بالمشاهدة أو تتحمل مسئولية الفعل. اكتب 3–4 أسطر بما تختار ولماذا. (2 درجات)</p><details><summary>نموذج الإجابة</summary><ul><li>اختيار واضح معلل. (1)</li><li>توظيف فكرة من الرواية بلغة سليمة. (1)</li></ul></details></div></section></div>
+<script>
+{
+const D=[{"id": "r2-l2", "unit": 8, "no": 2, "story": true, "title": "وا إسلاماه", "src": "رواية تاريخية · علي أحمد باكثير · روائع الأدب العربي (الفصل الثاني)", "big": "«وا إسلاماه» ملحمة <b>قطز<\/b> من أمير صغير مشرد إلى <b>عبد<\/b> يُباع في أسواق دمشق ثم <b>سلطان لمصر<\/b> يقهر التتار في <b>عين جالوت<\/b>. والرسالة الكبرى: <b>الهزيمة ليست قدرًا<\/b>، بل قد تكون نتيجة قرار لم يُتخذ؛ والأمم <b>لا تنهض حين تختفي الأخطار بل حين تتعلم كيف تواجهها<\/b>. والنصر الحقيقي يبدأ <b>بتغيير الإنسان من الداخل<\/b>.", "q": "هل كان النصر نتيجة حتمية للظروف، أم إن إرادة بعض الشخصيات كانت هي الحاسمة؟", "points": [["تعريف بالكاتب", "علي أحمد باكثير (1910–1969) وُلد في <b>إندونيسيا<\/b> لأبوين من <b>حضرموت<\/b>، واستقر في مصر والتحق بـ<b>جامعة فؤاد الأول<\/b> (القاهرة). <b>أول من أدخل الشعر المرسل<\/b> إلى العربية بترجمته «روميو وجولييت»، ثم <b>الشعر الحر<\/b> في مسرحية «أخناتون ونفرتيتي»، وله ريادة في <b>المسرح الشعري الإسلامي<\/b>. من أعماله: «الثائر الأحمر»، «مأساة أوديب»."], ["منهجه: أدبنة التاريخ", "واجه يأس الشباب وفقدان الثقة لا بسرد تاريخي جاف، بل بـ<b>«أدبنة التاريخ»<\/b>: تحويل الأحداث الكبرى إلى <b>دراما إنسانية حية<\/b> فيها الخوف والتردد والأمل؛ ليثبت أن الأبطال <b>لم يولدوا بلا خوف بل تجاوزوه بالقرار والفعل<\/b>. وكان <b>يقرأ الحاضر من خلال الماضي<\/b>، محذرًا من التفرق وداعيًا إلى الوحدة."], ["بطاقة العمل", "رواية تاريخية في <b>عشرين فصلًا<\/b>، صدرت طبعتها الأولى عن «مكتبة مصر» (1944م بحسب الكتاب)، أحداثها في <b>مصر والشام في عصر المماليك<\/b>. بطلها «<b>محمود<\/b>» (<b>سيف الدين قطز<\/b>) من طفولته في بلاد خاله <b>جلال الدين الخوارزمي<\/b> حتى عرش مصر و<b>عين جالوت<\/b> (658هـ/1260م). <b>القيم:<\/b> الشجاعة وإدارة الخوف، اليقين، تحمل المسئولية، الثبات، التغيير الداخلي أساس تغيير الواقع."], ["1: سقوط المُلك والشيخ سلامة", "التهم التتار مُلك جلال الدين، فبرز <b>الشيخ سلامة<\/b> «الأب الروحي» الذي أدرك أن <b>إنقاذ النسل أهم من التمسك بأطلال الملك<\/b>: خبأ محمودًا وابنة خاله <b>جهاد<\/b>، وعلمهما الصبر، ثم باعهما رقيقًا في <b>سوق دمشق<\/b> باسمين مستعارين <b>«قطز» و«جلنار»<\/b> لينقذهما من سيوف التتار، وغرس فيهما <b>يقينًا<\/b> بأن لهما شأنًا."], ["2: العبودية والحب", "<b>جلنار<\/b> لم تكن رفيقة قيد فقط بل <b>العزاء الوحيد<\/b> في حياة العبودية. افترقا في <b>أسواق النخاسة<\/b>، فلم يمت الحب بل تحول إلى <b>دافع<\/b>؛ وأدرك قطز أن <b>استرداد كرامته وهويته هو الطريق لاسترداد من يحب<\/b>، وكأن هذا الحب حفظ إنسانيته من أن تمحى."], ["3: صراع القصور", "شب قطز في مصر وسط مؤامرات المماليك، وشهد «<b>حمام الدم<\/b>»: مقتل <b>توران شاه<\/b>، ثم أستاذه <b>المعز أيبك<\/b>، ونهاية <b>شجر الدر<\/b> المأساوية بالقباقيب. وظهر تنافسه مع <b>بيبرس<\/b>: مدرسة «<b>الدهاء والقسوة<\/b>» مقابل مدرسة قطز «<b>الإيمان والعدل<\/b>»؛ والاختبار: كيف يجمع شتات الأقوياء دون أن يفقد بوصلة مبادئه."], ["4: الخوف والتحول الداخلي", "صار خطر التتار واقعًا، و<b>الإحساس بالعجز<\/b> يكبر بالتكرار «حتى بدا كأنه الحقيقة الوحيدة». الفرق بين الناس في <b>طريقة الفهم<\/b> لا في المعرفة: رأى كثيرون نهاية تقترب، ورأى قطز لحظة تجبر الإنسان أن يختار: <b>شاهدًا أم صاحب موقف؟<\/b> فصار مرجعًا للناس، و«القيادة لا تُمنح لمن يطلبها»."], ["5: العز بن عبد السلام", "«<b>سلطان العلماء<\/b>» الذي لم يخش في الحق لومة لائم: حين احتاج الجيش إلى المال أفتى بـ<b>أخذ أموال الأمراء قبل فرض الضرائب على الرعية<\/b>. كان موقفه «زلزالًا» علّم قطز أن <b>القيادة تبدأ بالخضوع للحق<\/b>، وأن النصر لا ينال إلا <b>بطهارة الوسيلة قبل شرف الغاية<\/b>."], ["6: الاستعداد والمواجهة", "تحولت الفكرة إلى استعداد ثم حركة: «صار الحديث أقل والعمل أكثر». سُئل قطز: هل نستطيع؟ فقال: «<b>إذا لم نحاول.. فلن نعرف<\/b>». وقبل المعركة: «<b>لن يأتي أحد لينقذنا.. وإن انتظرنا سنلقى نفس المصير<\/b>»، وأقر بقوة العدو: «<b>نعم.. أقوى. لكننا إن لم نقف سنكون أضعف من أن نحاول<\/b>». وكان بينهم لا فوقهم: «نحن في هذا معًا»."], ["7: النصر وما بعده", "انتهت المواجهة بهدوء يحمل <b>الفهم<\/b>: لم يفرحوا لأنهم غلبوا عدوًا فقط بل لأنهم <b>لم يعودوا كما كانوا<\/b>. قيل: «لقد فعلناها»، فقال قطز: «<b>بل بدأنا<\/b>». و«<b>لم ينتصروا لأن العدو ضعف، بل لأنهم هم تغيروا<\/b>». (ومن الرواية الأصلية: صيحة قطز «وا إسلاماه» في عين جالوت، واستشهاد جلنار في المعركة.)"]], "terms": [["محمود / سيف الدين قطز", "ابن أخت جلال الدين؛ عبد صار سلطانًا. يتجاوز الخوف بالقرار، ويقود من بين الناس."], ["جهاد / جلنار", "ابنة خاله ورفيقة قيده؛ الحب الذي حفظ إنسانيته وصار دافعًا لاسترداد كرامته."], ["الشيخ سلامة", "الأب الروحي والمربي؛ أنقذ النسل وغرس اليقين."], ["العز بن عبد السلام", "سلطان العلماء؛ رمز استقلال العالم وجرأته في الحق."], ["بيبرس", "رفيق الدرب ومنافسه؛ مدرسة الدهاء والقسوة."], ["المعز أيبك وشجر الدر", "رموز صراع القصور والمؤامرات المملوكية."], ["التتار", "الخطر الخارجي؛ والأخطر منه الشعور بأن قوتهم لا تُواجه."]], "lang": [{"k": "قضية", "t": "الخوف أخطر من العدو", "steps": ["الخطر الحقيقي ليس قوة التتار وحدها، بل الشعور بالعجز أمامها.", "العجز يكبر بالتكرار حتى يبدو الحقيقة الوحيدة.", "الشجاعة لا تعني غياب الخوف، بل ألا يكون هو من يحدد الطريق."], "ex": [["لماذا قد يسيطر الخوف على الناس حتى قبل أن يواجهوا الخطر؟", "لأن الأخبار المتكررة تضخم الإحساس بالعجز فيبدو حقيقة، فيُهزم الإنسان من الداخل قبل المواجهة."]]}, {"k": "قضية", "t": "القيادة والمسئولية", "steps": ["القيادة لا تُمنح لمن يطلبها، بل لمن يتحمل.", "القائد واحد من الناس لا فوقهم.", "القيادة الحقيقية تبدأ بالخضوع للحق (موقف العز).", "إنسان واحد يقرر قد يغير مسار جماعة."], "ex": [["ما الذي يجعل إنسانًا واحدًا قادرًا على تغيير مسار جماعة بأكملها؟", "وضوح الموقف واتخاذ القرار حين يتردد الآخرون، ومشاركتهم الخطر، وصدق الإيمان الذي يعيد إليهم الثقة."]]}, {"k": "فن", "t": "أدبنة التاريخ والرواية التاريخية", "steps": ["أحداث تاريخية حقيقية (التتار، عين جالوت، شجر الدر).", "تحويلها إلى دراما نفسية: خوف، تردد، قرار، فعل.", "إسقاط على الحاضر: التحذير من التفرق والدعوة للوحدة.", "الحوار القصير الحاسم: «بل بدأنا»."], "ex": [["«لقد فعلناها». – «بل بدأنا».", "حوار مكثف يحمل فكرة أن الإنجاز ليس نهاية بل بداية، وأن النتائج الكبيرة تأتي من سلسلة قرارات."]]}, {"k": "فن", "t": "المقابلات والتصوير", "steps": ["التضاد: شاهد / صاحب موقف، الكلام / الفعل.", "مدرسة الدهاء والقسوة / مدرسة الإيمان والعدل.", "التشخيص: «القلق يتسلل إلى النفوس دون استئذان»."], "ex": [["«صار الحديث أقل والعمل أكثر».", "مقابلة (الحديث أقل / العمل أكثر) توضح التحول من الكلام إلى الفعل."], ["«يمتزج فيه القلق بالعزم، والتردد بالقرار».", "طباق بين المتضادات يصور الصراع النفسي قبل المعركة."]]}], "tips": ["الأسماء: <b>محمود = قطز<\/b>، <b>جهاد = جلنار<\/b>؛ الخال: <b>جلال الدين الخوارزمي<\/b>.", "باكثير: <b>أول من أدخل الشعر المرسل<\/b> (روميو وجولييت) و<b>الشعر الحر<\/b> (أخناتون ونفرتيتي)؛ منهجه <b>أدبنة التاريخ<\/b>.", "حمام الدم بالترتيب: <b>توران شاه ← أيبك ← شجر الدر<\/b>.", "فتوى العز: <b>أموال الأمراء قبل ضرائب الرعية<\/b>.", "جمل قطز: «إذا لم نحاول فلن نعرف»، «لن يأتي أحد لينقذنا»، «بل بدأنا».", "المحور: <b>لم ينتصروا لأن العدو ضعف، بل لأنهم هم تغيروا<\/b>."], "examples": [{"k": "تتبع", "q": "تتبع تطور شخصية قطز حتى أصبح قادرًا على تحمل المسئولية.", "a": ["طفل أمير يفقد ملكه وهويته ويباع عبدًا.", "تحفظ الحب واليقين إنسانيته في العبودية.", "يتعلم الحذر من صراع القصور ويتمسك بالإيمان والعدل.", "يختار أن يكون صاحب موقف لا شاهدًا.", "يتعلم من العز الخضوع للحق، فيقود الناس من بينهم إلى النصر."]}, {"k": "تحليل شخصية", "q": "حلل الأبعاد النفسية والاجتماعية لشخصية العز بن عبد السلام.", "a": ["نفسيًا: شجاع لا يخشى في الحق لومة لائم، ثابت اليقين.", "اجتماعيًا: منحاز للرعية؛ يرفض تحميلهم الضرائب قبل أموال الأمراء.", "أثره: أيقظ الضمائر، وعلّم قطز طهارة الوسيلة."]}, {"k": "مقارنة", "q": "وازن بين قطز وبيبرس كما صورهما النص.", "a": ["بيبرس: مدرسة الدهاء والقسوة.", "قطز: مدرسة الإيمان والعدل.", "التحدي: أن يجمع قطز الأقوياء ويحتوي طموحهم دون أن يفقد مبادئه."]}], "practice": [{"q": "الاسم الحقيقي لقطز:", "o": ["جلال الدين", "سلامة", "بيبرس", "محمود"], "a": 3, "w": "محمود ابن أخت جلال الدين."}, {"q": "باع الشيخ سلامة الطفلين في سوق:", "o": ["حلب", "دمشق", "القاهرة", "بغداد"], "a": 1, "w": "بأسماء مستعارة."}, {"q": "يُعد باكثير أول من أدخل إلى العربية:", "o": ["الموشح", "المقامة", "الشعر المرسل", "القصة القصيرة"], "a": 2, "w": "بترجمة روميو وجولييت."}, {"q": "الانتصار على التتار كان في معركة:", "o": ["القادسية", "عين جالوت", "المنصورة", "حطين"], "a": 1, "w": "1260م."}, {"q": "«سلطان العلماء» هو:", "o": ["الشيخ سلامة", "العز بن عبد السلام", "ابن سينا", "المنفلوطي"], "a": 1, "w": "صاحب الفتوى الجريئة."}, {"q": "منهج باكثير في التعامل مع التاريخ:", "o": ["الواقعية السحرية", "أدبنة التاريخ", "الخيال العلمي", "التأريخ الجاف"], "a": 1, "w": "دراما إنسانية حية."}], "quiz": {"mcq": [{"q": "مدرسة بيبرس كما صورها النص:", "o": ["الإيمان والعدل", "العلم", "الزهد", "الدهاء والقسوة"], "a": 3, "w": "في مقابل مدرسة قطز."}, {"q": "فتوى العز بن عبد السلام:", "o": ["الصلح مع التتار", "فرض الضرائب على الرعية", "تأجيل الحرب", "أخذ أموال الأمراء قبل فرض الضرائب على الرعية"], "a": 3, "w": "طهارة الوسيلة."}, {"q": "«الشجاعة لا تعني غياب الخوف بل…»:", "o": ["أن نتجنب الخطر", "ألا يكون الخوف هو من يحدد الطريق", "أن ننتظر", "أن يختفي الخوف تمامًا"], "a": 1, "w": "من تأملات النص."}, {"q": "رد قطز على «لقد فعلناها»:", "o": ["لن نعود", "بل بدأنا", "الحمد لله", "انتهى كل شيء"], "a": 1, "w": "الإنجاز بداية."}, {"q": "«يمتزج فيه القلق بالعزم» المحسن:", "o": ["تورية", "جناس", "طباق", "سجع"], "a": 2, "w": "القلق/العزم متضادان معنى."}, {"q": "سر النصر في رأي الكاتب:", "o": ["الحظ", "ضعف العدو", "كثرة العدد", "أنهم تغيروا من الداخل"], "a": 3, "w": "«لم ينتصروا لأن العدو ضعف»."}, {"q": "الحب بين قطز وجلنار صار في العبودية:", "o": ["عائقًا", "شيئًا منسيًا", "سببًا لضعفه", "دافعًا لاسترداد كرامته وهويته"], "a": 3, "w": "حفظ إنسانيته."}, {"q": "ترتيب «حمام الدم»:", "o": ["توران شاه ثم شجر الدر ثم أيبك", "شجر الدر ثم أيبك ثم توران شاه", "أيبك ثم توران شاه ثم شجر الدر", "توران شاه ثم أيبك ثم شجر الدر"], "a": 3, "w": "من نص الكتاب."}], "wr": [{"k": "تتبع", "q": "تتبع كيف تغيرت أحوال الناس مع تصاعد الخطر، وكيف انعكس ذلك على مشاعرهم وسلوكهم.", "m": 5, "s": ["في البداية: الأخبار تروى بدهشة ثم بقلق يتسلل. (1)", "تضخم الإحساس بالعجز حتى بدا الحقيقة الوحيدة. (1)", "بظهور قطز والعز: يقظة الضمائر وتحول الفكرة إلى استعداد. (1)", "قبل المعركة: صمت واتفاق وقرار؛ الخوف حاضر لكنه ليس الصوت الوحيد. (1)", "بعد النصر: ثقة مستعادة وإدراك أنهم تغيروا. (1)"]}, {"k": "رأي", "q": "هل يمكن للأمم أن تنهض في أوقات الشدة، أم إن الأزمات تضعفها دائمًا؟ علل.", "m": 3, "s": ["موقف واضح. (1)", "دليل من الرواية: نهوض الأمة أمام التتار. (1)", "تعليل: الأمم تنهض حين تتعلم المواجهة لا حين تختفي الأخطار. (1)"]}, {"k": "فن", "q": "ما المقصود بـ«أدبنة التاريخ»؟ وكيف ظهرت في الرواية؟", "m": 3, "s": ["تحويل الأحداث التاريخية إلى دراما إنسانية حية. (1)", "إبراز مشاعر الخوف والتردد والأمل في الأبطال. (1)", "مثال: قطز يتجاوز خوفه بالقرار، أو حواراته قبل المعركة. (1)"]}, {"k": "إبداع", "q": "تخيل أنك بين أن تكتفي بالمشاهدة أو تتحمل مسئولية الفعل. اكتب 3–4 أسطر بما تختار ولماذا.", "m": 2, "s": ["اختيار واضح معلل. (1)", "توظيف فكرة من الرواية بلغة سليمة. (1)"]}]}}];
+const UNITS=[{"n": 1, "part": 1, "s": "العلم والضمير", "t": "العلم والضمير"}, {"n": 2, "part": 1, "s": "الكلمة الرقمية", "t": "سلطان الكلمة الرقمية"}, {"n": 3, "part": 1, "s": "الإنسان وكرامته", "t": "الإنسان وكرامته"}, {"n": 7, "part": 1, "s": "روائع الأدب (1)", "t": "روائع الأدب العربي: أعمال الفصل الدراسي الأول"}, {"n": 4, "part": 2, "s": "بناء الوعي", "t": "بناء الوعي"}, {"n": 5, "part": 2, "s": "التفاوض والقيادة", "t": "فن التفاوض والقيادة"}, {"n": 6, "part": 2, "s": "الثقافة", "t": "الثقافة أسلوب حياة"}, {"n": 8, "part": 2, "s": "روائع الأدب (2)", "t": "روائع الأدب العربي: أعمال الفصل الدراسي الثاني"}];
+const CUR="r2-l2",MP=true;
+const LINK=id=>MP?(CUR?'':'l/')+id+'.html':'#'+id;
+const HOME=MP?(CUR?'../index.html':'#'):'#home';
+const COL=['#2c4aa8','#1e7f86','#7a3fa0','#a5492f','#2f7a4a','#8a6a12','#5a4b8a','#3d6b8f'];
+const $=s=>document.querySelector(s);
+const app=document.getElementById('app');
+const store={get(k,d){try{const v=localStorage.getItem('arab-eb:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('arab-eb:'+k,JSON.stringify(v))}catch(e){}}};
+let prog=store.get('prog',{});
+const LET=['أ','ب','ج','د'];
+const byId=Object.fromEntries(D.map(l=>[l.id,l]));
+const TAGS={'نحو':'n','بلاغة':'b','إملاء':'m','كتابة':'k','قراءة':'r','صرف':'n','تحدث':'k','قضية':'r','فن':'b'};
+const uname=u=>u.n>6?'روائع الأدب':'الوحدة '+u.n;
+const quizMax=l=>l.quiz.mcq.length+l.quiz.wr.reduce((a,w)=>a+w.m,0);
+const pr=id=>prog[id]||{};
+const lessonsDone=()=>D.filter(l=>pr(l.id).best!=null).length;
+function ring(p){const r=40,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${r}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="#3fd1c3" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 48 48)"/><text x="48" y="55" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" font-family="IBM Plex Sans Arabic">${Math.round(p*100)}%</text></svg>`}
+function home(){
+  document.title='شرح اللغة العربية التفاعلي';
+  const done=lessonsDone();
+  const river=UNITS.map((u,i)=>{const ls=D.filter(l=>l.unit===u.n);return `<div class="era" style="flex:${Math.max(ls.length,3)};background:${COL[i%COL.length]}"><div class="en" title="${u.t}">${u.s}</div><div class="dots">${ls.map(l=>`<a class="dot ${pr(l.id).best!=null?'done':''}" href="${LINK(l.id)}" title="${l.title}" aria-label="${uname(u)} الدرس ${l.no}: ${l.title}">${l.no}</a>`).join('')}</div><div class="ed">${u.part===1?'الفصل الأول':'الفصل الثاني'}</div></div>`}).join('');
+  app.innerHTML=`<header class="band"><div class="wrap"><div class="hero"><div><h1>شرح اللغة العربية التفاعلي</h1><p>كل درس من كتاب الوزارة في صفحة واحدة: الفكرة الرئيسة، النص خطوة بخطوة، المفردات، النحو والبلاغة والإملاء والكتابة، الحيل، أمثلة محلولة بأسلوب أسئلة البكالوريا، تدريب بتصحيح فوري، وامتحان في نهاية الدرس بنموذج إجابة وتوزيع درجات.</p><div class="stats"><span class="chip">6 وحدات + روائع الأدب</span><span class="chip">${D.length} درسًا</span><span class="chip">${D.reduce((a,l)=>a+l.quiz.mcq.length+l.quiz.wr.length,0)} سؤال امتحان</span></div></div><div class="ringbox">${ring(done/D.length)}<div>أنهيت امتحان<br><b style="color:#fff">${done} من ${D.length}</b> درسًا</div></div></div>
+  <div class="river"><div class="rlabel">خريطة المنهج: اضغط على رقم أي درس لتفتحه</div><div class="eras">${river}</div><div class="nile"></div></div></div></header>
+  <main class="wrap"><label for="q" class="sr" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">ابحث</label><input type="search" id="q" placeholder="ابحث عن درس أو قاعدة أو كاتب… مثل: الأسماء الخمسة، الكناية، الهمزة، عودة الروح" autocomplete="off"><div id="list"></div></main><div class="foot">المحتوى مأخوذ من كتاب اللغة العربية (البكالوريا المصرية، الصف الثاني، الجزءان الأول والثاني) وكتاب روائع الأدب العربي وكتاب الأداءات والتقييمات، مع شرح وإضافات من المعلم. تقدمك يحفظ على هذا الجهاز فقط.</div>`;
+  const draw=term=>{
+    const t=(term||'').trim();
+    let html='',lastPart=0;
+    UNITS.forEach(u=>{
+      const ls=D.filter(l=>l.unit===u.n&&(!t||(l.title+l.src+l.big+l.points.map(p=>p[0]+p[1]).join(' ')+l.terms.map(x=>x[0]).join(' ')+l.lang.map(x=>x.k+' '+x.t).join(' ')).includes(t)));
+      if(!ls.length)return;
+      if(u.part!==lastPart){html+=`<div class="part">${u.part===1?'الجزء الأول (الفصل الدراسي الأول)':'الجزء الثاني (الفصل الدراسي الثاني)'}</div>`;lastPart=u.part}
+      html+=`<section class="unit"><h2>${uname(u)}: ${u.t}<small>${ls.length} دروس</small></h2><div class="grid">${ls.map(card).join('')}</div></section>`});
+    $('#list').innerHTML=html||`<p class="empty">لا توجد نتائج لـ«${t.replace(/[<>&"]/g,'')}». جرّب كلمة أخرى.</p>`};
+  const q=$('#q');q.value=store.get('search','');draw(q.value);
+  q.addEventListener('input',()=>{store.set('search',q.value);draw(q.value)});
+  window.scrollTo(0,store.get('homeY',0));
+}
+function card(l){const p=pr(l.id),m=quizMax(l);const pct=p.best!=null?Math.round(p.best/m*100):0;
+  return `<a class="card" href="${LINK(l.id)}"><div class="no">الدرس ${l.no}</div><h3>${l.title}</h3><div class="t2">${l.src}</div><div class="st"><span>${l.lang.length} قواعد · ${l.examples.length} أمثلة · امتحان ${m} درجة</span><span>${p.best!=null?`<b style="color:var(--ok)">أفضل نتيجة ${p.best}/${m}</b>`:'لم يُمتحن بعد'}</span></div><div class="bar"><i style="width:${pct}%"></i></div></a>`}
+function lesson(l){
+  document.title=l.title+' | شرح اللغة العربية';
+  const u=UNITS.find(x=>x.n===l.unit),i=D.indexOf(l),prev=D[i-1],next=D[i+1];
+  const secs=[['s-big','الفكرة'],['s-pts',l.story?'الأحداث':'النص خطوة بخطوة'],['s-terms',l.story?'الشخصيات':'المفردات'],['s-tl',l.story?'القضايا والفن':'القواعد والمهارات'],['s-tips','حيل وتريكات'],['s-ex','أمثلة محلولة'],['s-pr','تدريب'],['s-quiz','امتحان الدرس']];
+  app.innerHTML=`<div class="top"><div class="wrap"><div class="ttl">القصة · ${l.title}</div></div><nav class="secnav" aria-label="أقسام الدرس">${secs.map(s=>`<button data-go="${s[0]}">${s[1]}</button>`).join('')}</nav></div>
+  <header class="lhead" id="s-big"><div class="wrap"><div class="no">القصة · الفصل الدراسي الثاني · الدرس ٢</div><h1>${l.title}</h1><span class="era">${l.src}</span><div class="big"><div><h3>الفكرة الرئيسة</h3>${l.big}</div><div><h3>${l.story?'سؤال للتفكير':'السؤال المحوري'}</h3>${l.q}</div></div></div></header>
+  <main class="wrap">
+  <section class="box" id="s-pts"><h2>${l.story?'الأحداث خطوة بخطوة':'النص خطوة بخطوة'}<small>${l.points.length} خطوات</small></h2><ol class="pts">${l.points.map(p=>`<li><h3>${p[0]}</h3><p>${p[1]}</p></li>`).join('')}</ol></section>
+  <section class="box" id="s-terms"><h2>${l.story?'الشخصيات':'المفردات والسياق'}<small>اضغط «اختبر نفسك» لإخفاء المعاني</small></h2><div class="row" style="margin:0 0 12px"><button class="btn" id="hideT" aria-pressed="false">اختبر نفسك</button></div><div class="terms" id="terms">${l.terms.map(t=>`<button class="term"><strong>${t[0]}</strong><span>${t[1]}</span></button>`).join('')}</div></section>
+  <section class="box" id="s-tl"><h2>${l.story?'القضايا والسمات الفنية':'القواعد والمهارات اللغوية'}<small>${l.story?'':'اقرأ القاعدة خطوة بخطوة ثم اضغط على المثال لترى تحليله'}</small></h2><div class="lang">${l.lang.map((g,gi)=>`<article class="lg"><span class="tag t-${TAGS[g.k]||'x'}">${g.k}</span><h3>${g.t}</h3>${g.steps?`<ol class="lsteps">${g.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`:''}${g.body?`<div class="lbody">${g.body}</div>`:''}${g.ex&&g.ex.length?`<div class="lex">${g.ex.map(x=>`<button class="lx" aria-expanded="false"><span class="lq">${x[0]}</span><span class="la">${x[1]}</span></button>`).join('')}</div>`:''}</article>`).join('')}</div></section>
+  <section class="box" id="s-tips"><h2>Tips &amp; Tricks<small>حيل للحفظ وتجنب أخطاء الامتحان</small></h2><ul class="tips">${l.tips.map(t=>`<li>${t}</li>`).join('')}</ul></section>
+  <section class="box" id="s-ex"><h2>أمثلة محلولة<small>اضغط لكشف خطوات الحل واحدة تلو الأخرى</small></h2>${l.examples.map((e,k)=>`<div class="ex"><span class="k">${e.k}</span><p class="q">${e.q}</p><ol class="steps" id="st${k}"></ol><div class="row" style="margin-top:10px"><button class="btn pri" data-step="${k}">اكشف الخطوة الأولى</button><button class="btn" data-all="${k}">اكشف الحل كاملًا</button></div></div>`).join('')}</section>
+  <section class="box" id="s-pr"><h2>تدريب سريع<small>تصحيح فوري مع التفسير</small></h2>${l.practice.map((q,k)=>`<div class="q" data-pr="${k}"><p class="qq">${k+1}. ${q.q}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fbx"></div></div>`).join('')}</section>
+  <section class="box" id="s-quiz" style="padding:0;border:0;background:none"><div class="paper"><div class="ph"><h2>امتحان على الدرس</h2><span class="chip">الدرجة الكلية: ${quizMax(l)}</span></div><div class="pb" id="paper"></div></div></section>
+  </main>`;
+  window.scrollTo(0,0);
+  app.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+  const tb=$('#hideT'),tw=$('#terms');
+  tb.addEventListener('click',()=>{const on=tw.classList.toggle('hide');tb.setAttribute('aria-pressed',on);tb.textContent=on?'أظهر كل التعريفات':'اختبر نفسك';tw.querySelectorAll('.term').forEach(t=>t.classList.remove('open'))});
+  tw.querySelectorAll('.term').forEach(t=>t.addEventListener('click',()=>t.classList.toggle('open')));
+  app.querySelectorAll('.lx').forEach(x=>x.addEventListener('click',()=>{const o=x.classList.toggle('open');x.setAttribute('aria-expanded',o)}));
+  l.examples.forEach((e,k)=>{let n=0;const ol=document.getElementById('st'+k),b=app.querySelector(`[data-step="${k}"]`),ba=app.querySelector(`[data-all="${k}"]`);
+    const show=()=>{ol.insertAdjacentHTML('beforeend',`<li><b class="s">${n+1}</b>${e.a[n]}</li>`);n++;if(n>=e.a.length){b.disabled=true;ba.disabled=true;b.textContent='اكتمل الحل'}else b.textContent='الخطوة التالية'};
+    b.addEventListener('click',show);ba.addEventListener('click',()=>{while(n<e.a.length)show()})});
+  app.querySelectorAll('[data-pr]').forEach(box=>{const q=l.practice[+box.dataset.pr];box.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+    if(box.dataset.done)return;box.dataset.done=1;const j=+o.dataset.j,ok=j===q.a;
+    box.querySelectorAll('.opt').forEach((x,xi)=>{if(xi===q.a)x.classList.add('right');else if(xi===j)x.classList.add('wrong');x.setAttribute('aria-disabled','true')});
+    box.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?'إجابة صحيحة.':'إجابة غير صحيحة، الصحيح: '+LET[q.a]+'.'}</b> <span>${q.w||''}</span></div>`}))});
+  quiz(l);
+}
+function quiz(l){
+  const P=$('#paper'),Q=l.quiz;let ans={};
+  const render=()=>{P.innerHTML=`<p style="margin-top:0;color:var(--mute)">أجب عن كل الأسئلة ثم اضغط «سلّم الإجابة». الاختيار من متعدد يصحح تلقائيًا، والأسئلة المقالية تقارن إجابتك فيها بنموذج الإجابة وتحسب درجتك بنفسك.</p>
+    <div class="sec">أولًا: اختر الإجابة الصحيحة (${Q.mcq.length} درجات)</div>${Q.mcq.map((q,k)=>`<div class="q" data-mq="${k}"><p class="qq">${k+1}. ${q.q} <span class="mk">(درجة)</span></p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="l">${LET[j]}</span><span>${o}</span></button>`).join('')}</div><div class="fbx"></div></div>`).join('')}
+    <div class="sec">ثانيًا: أجب عن الأسئلة الآتية (${Q.wr.reduce((a,w)=>a+w.m,0)} درجة)</div>${Q.wr.map((w,k)=>`<div class="q" data-wq="${k}"><p class="qq">${Q.mcq.length+k+1}. <span style="color:var(--gold)">[${w.k}]</span> ${w.q} <span class="mk">(${w.m} درجات)</span></p><label for="ta${k}" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">إجابتك</label><textarea id="ta${k}" placeholder="اكتب إجابتك هنا…"></textarea><div class="schx"></div></div>`).join('')}
+    <div class="row"><button class="btn pri" id="submit">سلّم الإجابة</button></div><div id="res"></div>`;
+    P.querySelectorAll('[data-mq]').forEach(box=>box.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{if(P.dataset.sub)return;box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');ans[box.dataset.mq]=+o.dataset.j})));
+    $('#submit').addEventListener('click',submit)};
+  const submit=()=>{
+    const un=Q.mcq.length-Object.keys(ans).length;
+    const btn=$('#submit');
+    if(un>0&&!btn.dataset.warned){btn.dataset.warned=1;btn.textContent=`باقي ${un} سؤال اختيار بلا إجابة، اضغط مرة أخرى للتسليم`;return}
+    P.dataset.sub=1;btn.remove();let mc=0;
+    P.querySelectorAll('[data-mq]').forEach(box=>{const k=+box.dataset.mq,q=Q.mcq[k],j=ans[k],ok=j===q.a;if(ok)mc++;
+      box.querySelectorAll('.opt').forEach((x,xi)=>{if(xi===q.a)x.classList.add('right');else if(xi===j)x.classList.add('wrong')});
+      box.querySelector('.fbx').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b style="color:inherit">${ok?'صحيح (1/1)':j==null?'لم تُجب (0/1)':'خطأ (0/1)، الصحيح: '+LET[q.a]}</b> <span>${q.w||''}</span></div>`});
+    P.querySelectorAll('[data-wq]').forEach(box=>{const w=Q.wr[+box.dataset.wq];box.querySelector('textarea').readOnly=true;
+      box.querySelector('.schx').innerHTML=`<div class="scheme"><h4>نموذج الإجابة وتوزيع الدرجات: علّم النقاط الموجودة في إجابتك</h4>${w.s.map((s,si)=>`<label><input type="checkbox" data-pts="${(s.match(/\((\d)\)\s*\.?$/)||[0,1])[1]}">${s}</label>`).join('')}</div>`});
+    const upd=()=>{let wr=0;P.querySelectorAll('[data-pts]').forEach(c=>{if(c.checked)wr+=+c.dataset.pts});const tot=mc+wr,m=quizMax(l);
+      const p=prog[l.id]||{};p.last=tot;p.best=Math.max(p.best??0,tot);prog[l.id]=p;store.set('prog',prog);
+      const pct=tot/m;$('#res').innerHTML=`<div class="score"><div class="n">${tot} / ${m}</div><div>الاختيار من متعدد: <b>${mc}/${Q.mcq.length}</b> · المقالي: <b>${wr}/${m-Q.mcq.length}</b><br>${pct>=.85?'ممتاز، أنت جاهز لامتحان هذا الدرس.':pct>=.6?'جيد. راجع النقاط التي فاتتك في نموذج الإجابة ثم أعد المحاولة.':'راجع «أهم النقاط» و«الحيل» ثم أعد الامتحان.'}</div></div><div class="row"><button class="btn" id="again">أعد الامتحان</button><button class="btn" data-go2="s-pts">راجع أهم النقاط</button></div>`;
+      $('#again').addEventListener('click',()=>{delete P.dataset.sub;ans={};render();$('#s-quiz').scrollIntoView()});
+      app.querySelector('[data-go2]').addEventListener('click',()=>$('#s-pts').scrollIntoView())};
+    P.querySelectorAll('[data-pts]').forEach(c=>c.addEventListener('change',upd));upd()};
+  render()}
+function route(){const h=CUR||location.hash.slice(1);app.classList.remove('static');if(byId[h])lesson(byId[h]);else home()}
+window.addEventListener('scroll',()=>{if(!CUR&&!byId[location.hash.slice(1)])store.set('homeY',window.scrollY)},{passive:true});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
