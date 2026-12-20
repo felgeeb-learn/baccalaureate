@@ -4,11 +4,28 @@
 *{box-sizing:border-box}body{margin:0;background:#edf2f8;color:var(--ink);font:16px/1.7 system-ui,sans-serif}[hidden]{display:none!important}.wrap{max-width:790px;margin:auto;padding:0 1rem}header{background:var(--navy);color:#fff;border-top:5px solid var(--mint);padding:1.25rem 0 1.5rem}header b{color:var(--mint)}h1{font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.35;margin:.4rem 0}p,h2,h3{margin:.35rem 0}nav{display:grid;gap:.42rem;margin:1rem 0 1.25rem}nav a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:.6rem;color:var(--ink);text-decoration:none;font-weight:700;padding:.38rem .7rem;min-height:44px}nav a[aria-current]{background:#daf4ef;border-color:#318a7e}nav small{white-space:nowrap;color:#375673}.lesson{scroll-margin-top:1rem}.intro,.meta,.help,footer{color:var(--muted)}.intro{margin-bottom:.65rem}
 article{background:white;border:1px solid var(--line);border-radius:.8rem;padding:.84rem;margin:.75rem 0 1rem;overflow-wrap:anywhere;scroll-margin-top:.8rem}article h3{font-size:1.125rem;line-height:1.62;white-space:pre-wrap;margin:.52rem 0 .68rem}article .index{color:#31506d;font-weight:700}.meta{font-size:.83rem}.passage{padding:.65rem .7rem;margin:.65rem 0 .9rem;background:var(--wash);border-inline-start:3px solid #8da9c8;border-radius:.5rem}.passage p,.answer p,.answer li,.opt span{white-space:pre-wrap}.passage p{margin:.25rem 0}.poem{line-height:1.85}
 fieldset{border:0;margin:0;padding:0;min-width:0}legend,.write{font-weight:750;font-size:.97rem;margin-bottom:.25rem}.opt{display:flex;gap:.6rem;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:.58rem;padding:.38rem .64rem;margin:.42rem 0;cursor:pointer}.opt:has(:checked){background:#e6f2fb;border-color:#26669a}.opt.right{background:#e2f3ec;border-color:#2d8e70}.opt.wrong{background:#fdf0ee;border-color:#aa544c}.opt input{width:18px;height:18px;flex:0 0 18px;accent-color:#245f90;margin:0}textarea{display:block;width:100%;min-height:7.1rem;padding:.62rem .7rem;border:1px solid #91a8c3;border-radius:.58rem;resize:vertical;background:#fbfdff;font:inherit;font-size:16px;color:inherit}textarea[readonly]{background:#f6f9fc}.actions{display:flex;gap:.55rem;flex-wrap:wrap;margin:.65rem 0 .3rem;align-items:center}button{font:inherit;font-weight:700;border-radius:.56rem;min-height:44px;padding:.35rem .72rem;border:1px solid #0f4555;background:#125565;color:white;cursor:pointer}button:disabled{color:#4a5b70;background:#edf2f7;border-color:#c8d4e4;cursor:default}.retry{background:white;color:#1c4b61;border-color:var(--line)}.help{font-size:.86rem;margin:.15rem 0}.answer{margin:.72rem 0 .35rem;background:#e2f2ec;border-inline-start:4px solid #278672;padding:.55rem .7rem;border-radius:.5rem;color:#153e39;scroll-margin-top:1rem}.answer.bad{background:#fcf0ee;border-color:#a7544c;color:#552824}.answer ul{padding-inline-start:1.3rem}.answer h4{font-size:1rem;margin:.16rem 0}.answer .self{display:flex;gap:.55rem;align-items:baseline;margin:.25rem 0}.answer input{accent-color:#278672;width:17px;height:17px;flex:0 0 17px}.opt:has(:focus-visible),button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #216f7a;outline-offset:2px}footer{padding:1rem 0 1.8rem}footer a{color:#14495e}
+
+nav .mock-link{background:#164d61;color:white;border-color:#164d61}nav .mock-link[aria-current]{background:#134155;border-color:#247d78;color:white}nav .mock-link small{color:#d6f5ed}.exam-panel{background:white;border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin:.7rem 0 1rem}.exam-panel h3{margin:0 0 .33rem}.exam-panel label{font-weight:700}.exam-panel select{font:inherit;color:var(--ink);border:1px solid #8fa6be;border-radius:.55rem;background:white;padding:.3rem .6rem;min-height:44px}.exam-panel select:focus-visible{outline:3px solid #216f7a;outline-offset:2px}.exam-settings{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:.7rem 0}.exam-note{color:#4a6079}.exam-progress{display:block;color:#23475d;font-weight:740}.exam-status{display:grid;gap:.2rem}.exam-review{background:#e1f4ef;border-color:#76b7ab}.exam-alert{background:#fff1d8;border:1px solid #d1a864;border-radius:.55rem;padding:.55rem .75rem;margin:.55rem 0;color:#573817}.exam-bar{margin-bottom:1.1rem}.exam-form{scroll-margin-top:1rem}
 </style></head><body><header id="top"><div class="wrap"><b>في الجيب · اللغة العربية</b><h1>أسئلة الوحدة الأولى وحلولها</h1><p>اقرأ السؤال كاملًا، جاوب بنفسك، وبعدها اعرض الحل.</p></div></header><main class="wrap"><nav aria-label="دروس الوحدة">
 <a href="#l1"><span>العلم بين القانون والضمير</span><small>٥٩ سؤالًا</small></a>
 <a href="#l2"><span>الخُلُق جوهر الفضيلة</span><small>٣٩ سؤالًا</small></a>
 <a href="#l3"><span>العِلْمُ نُورٌ</span><small>٤٢ سؤالًا</small></a>
-</nav><noscript><p>فعّل JavaScript لاختيار إجابتك وعرض الحل.</p></noscript>
+<a href="#exam" class="mock-link"><span>امتحان عشوائي للوحدة</span><small>من الدروس الثلاثة</small></a></nav><noscript><p>فعّل JavaScript لاختيار إجابتك وعرض الحل.</p></noscript>
+<section id="exam" class="lesson" aria-labelledby="exam-title" hidden>
+ <h2 id="exam-title">امتحان عشوائي للوحدة الأولى</h2>
+ <div id="exam-setup" class="exam-panel">
+  <p>كل امتحان بيجمع تشكيلة عشوائية من الأسئلة من الدروس الثلاثة بالتساوي: اختيار من متعدد، صح أو خطأ، ومقالي.</p>
+  <div class="exam-settings"><label for="exam-length">عدد الأسئلة</label><select id="exam-length"><option value="6">٦ أسئلة</option><option value="12" selected>١٢ سؤالًا</option><option value="18">١٨ سؤالًا</option><option value="24">٢٤ سؤالًا</option></select></div>
+  <button type="button" id="exam-start">ابدأ امتحان عشوائي</button>
+  <p class="help">الإجابات والنماذج مش هتظهر غير بعد تسليم الامتحان.</p>
+ </div>
+ <div id="exam-run" hidden>
+  <div class="exam-panel exam-status" id="exam-top"><h3 id="exam-heading" tabindex="-1">ورقة الامتحان</h3><span class="exam-progress" id="exam-count"></span><p class="exam-note" id="exam-note">جاوب على قد ما تقدر، وبعدها سلّم الامتحان عشان تراجع الحل.</p><div class="actions"><a href="#exam-submit-box" id="exam-end">انتقل إلى التسليم</a><button type="button" class="retry" id="exam-new" hidden>ولّد امتحانًا جديدًا</button></div></div>
+  <div id="exam-results" class="exam-panel exam-review" tabindex="-1" hidden><h3>نتيجة الامتحان</h3><p id="exam-score"></p><p id="exam-essay"></p><p class="exam-note">الحلول ونماذج الإجابة تحت كل سؤال.</p></div>
+  <div id="exam-sheet" aria-labelledby="exam-heading"></div>
+  <div id="exam-submit-box" class="exam-panel exam-form"><h3>سلّم الامتحان</h3><p id="exam-bottom-count"></p><button type="button" id="exam-submit" disabled>سلّم الامتحان واعرض الحلول</button><div id="exam-alert" class="exam-alert" hidden><p id="exam-warning" role="status"></p><div class="actions"><button type="button" id="exam-confirm">سلّم على أي حال</button><button type="button" id="exam-continue" class="retry">كمّل الحل</button></div></div></div>
+ </div>
+</section>
 <section id="l1" class="lesson" aria-labelledby="lesson-title-1"><h2 id="lesson-title-1">١. العلم بين القانون والضمير</h2><p class="intro">٥٩ سؤالًا · الوحدة الأولى</p>
 <article id="q1-1-1" aria-labelledby="q1-1-1-prompt"><div class="meta"><span class="index">السؤال ١ من ٥٩</span> · اختيار من متعدد · كتاب الأداءات والتقييمات</div><h3 id="q1-1-1-prompt" class="prompt">المعنى الدقيق لكلمة «مُستعصية» بحسب سياقها في قول الكاتب: «فقد أصبح بإمكان العلماء علاج أمراض مستعصية»:</h3>
 <fieldset><legend>اختَر إجابتك</legend><label class="opt"><input type="radio" name="q1-1-1-choice" value="0"><span>نادرة الحدوث والانتشار</span></label><label class="opt"><input type="radio" name="q1-1-1-choice" value="1"><span>شديدة الخطورة والعدوى</span></label><label class="opt"><input type="radio" name="q1-1-1-choice" value="2"><span>مزمنة وتحتاج وقتًا طويلًا</span></label><label class="opt"><input type="radio" name="q1-1-1-choice" value="3"><span>صعبة الشفاء والعلاج</span></label></fieldset>
@@ -1045,7 +1062,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}legend,.write{font-weight:750;f
 const lessons=[...document.querySelectorAll('.lesson')], nav=[...document.querySelectorAll('nav a')];
 function showLesson(scroll){
  const anchor=location.hash.slice(1), target=anchor?document.getElementById(anchor):null;
- const lesson=target?.closest('.lesson')||lessons[0];
+ const lesson=target?.closest('.lesson')||lessons.find(l=>l.id==='l1');
  for(const l of lessons) l.hidden=l!==lesson;
  nav.forEach(a=>{if(a.hash==='#'+lesson.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  if(scroll&&target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
@@ -1074,4 +1091,78 @@ for(const q of document.querySelectorAll('article')){
   sync();
  });
 }
+const id=x=>document.getElementById(x);
+const shuffle=x=>{const a=[...x];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fmtN=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+const sources=lessons.filter(l=>l.id!=='exam').map(l=>({title:l.querySelector('h2').textContent.replace(/^\S+\.\s*/,''),cards:[...l.querySelectorAll('article')]}));
+const setup=id('exam-setup'),run=id('exam-run'),sheet=id('exam-sheet'),result=id('exam-results'),box=id('exam-submit-box'),alertBox=id('exam-alert');
+let lastKey='',current=[],done=false;
+function sample(total){
+ const per=total/3, essays=Math.max(1,Math.floor(per/4)), tfLesson=Math.floor(Math.random()*sources.length);
+ return shuffle(sources.flatMap((l,i)=>{
+  const tf=i===tfLesson?shuffle(l.cards.filter(q=>q.querySelectorAll('.opt').length===2)).slice(0,1):[];
+  const mcq=shuffle(l.cards.filter(q=>q.querySelectorAll('.opt').length>2)).slice(0,per-essays-tf.length);
+  const wr=shuffle(l.cards.filter(q=>q.querySelector('textarea'))).slice(0,essays);
+  return [...tf,...mcq,...wr].map(q=>({q,l,i}));
+ }));
+}
+function currentChoice(q){return q.querySelector('.opt input:checked');}
+function attempted(q){return Boolean(q.querySelector('textarea')?.value.trim()||currentChoice(q));}
+function syncExam(){
+ const n=current.filter(attempted).length;const text=`جاوبت على ${fmtN(n)} من ${fmtN(current.length)} سؤالًا`;
+ id('exam-count').textContent=text;id('exam-bottom-count').textContent=text;id('exam-submit').disabled=n===0;
+ alertBox.hidden=true;
+}
+function begin(){
+ const total=Number(id('exam-length').value);if(![6,12,18,24].includes(total))return;
+ const key=x=>x.map(({q})=>q.id).sort().join(',');let chosen=sample(total);
+ for(let i=0;i<8&&key(chosen)===lastKey;i++) chosen=sample(total);
+ if(key(chosen)===lastKey){
+  const j=chosen.findIndex(({q})=>q.querySelectorAll('.opt').length>2), prev=chosen[j];
+  const other=prev.l.cards.find(q=>q.querySelectorAll('.opt').length>2&&!chosen.some(x=>x.q===q));
+  if(other)chosen[j]={...prev,q:other};
+ }
+ lastKey=key(chosen);done=false;
+ current=chosen.map(({q,l,i},j)=>{
+  const unique='mock-'+q.id,copy=q.cloneNode(true);copy.id=unique;copy.dataset.source=q.id;copy.dataset.lesson=String(i+1);
+  for(const node of [copy,...copy.querySelectorAll('[id],[for],[name],[aria-labelledby]')]){
+   if(node!==copy&&node.id)node.id='mock-'+node.id;
+   for(const attr of ['for','name','aria-labelledby'])if(node.hasAttribute(attr))node.setAttribute(attr,'mock-'+node.getAttribute(attr));
+  }
+  copy.querySelector('.meta').textContent=`السؤال ${fmtN(j+1)} من ${fmtN(total)} · ${l.title}`;
+  copy.querySelector('.actions').remove();copy.querySelector('.help').remove();
+  const area=copy.querySelector('textarea');if(area){area.value='';area.readOnly=false;area.textContent='';}
+  for(const inp of copy.querySelectorAll('input')){inp.checked=false;inp.disabled=false;}
+  copy.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+  const ans=copy.querySelector('.answer');ans.hidden=true;ans.classList.remove('bad');
+  return copy;
+ });
+ sheet.replaceChildren(...current);setup.hidden=true;run.hidden=false;result.hidden=true;box.hidden=false;alertBox.hidden=true;id('exam-new').hidden=true;id('exam-end').hidden=false;id('exam-note').hidden=false;syncExam();id('exam-heading').focus({preventScroll:true});id('exam-top').scrollIntoView({block:'start'});
+}
+function finish(){
+ if(done)return;done=true;let score=0,obj=0,essays=0;
+ for(const q of current){const answer=q.querySelector('.answer'),draft=q.querySelector('textarea');
+  if(draft){draft.readOnly=true;essays++;}
+  else{
+   obj++;const selected=currentChoice(q),correct=answer.dataset.correct,ok=selected?.value===correct;
+   if(ok)score++;
+   answer.querySelector('.result').textContent=!selected?'لم تُجب عن هذا السؤال':ok?'إجابة صحيحة':'إجابة غير صحيحة';answer.classList.toggle('bad',!ok);
+   for(const r of q.querySelectorAll('.opt input')){r.disabled=true;r.closest('.opt').classList.toggle('right',r.value===correct);r.closest('.opt').classList.toggle('wrong',r.checked&&!ok);}
+  }
+  answer.hidden=false;
+ }
+ id('exam-score').textContent=`الأسئلة الموضوعية: ${fmtN(score)} من ${fmtN(obj)} إجابات صحيحة.`;
+ id('exam-essay').textContent=`الأسئلة المقالية (${fmtN(essays)}): قارن إجاباتك بالنماذج وحدّد النقاط اللي ذكرتها. المقال مش داخل في الدرجة التلقائية.`;
+ result.hidden=false;box.hidden=true;alertBox.hidden=true;id('exam-new').hidden=false;id('exam-end').hidden=true;id('exam-note').hidden=true;result.focus({preventScroll:true});result.scrollIntoView({block:'start'});
+}
+id('exam-start').addEventListener('click',begin);
+sheet.addEventListener('input',()=>{if(!done)syncExam();});
+id('exam-submit').addEventListener('click',()=>{
+ const blanks=current.filter(q=>!attempted(q)).length;
+ if(blanks){id('exam-warning').textContent=`لسه فيه ${fmtN(blanks)} سؤال من غير إجابة. تحب تكمل ولا تسلّم دلوقتي؟`;alertBox.hidden=false;id('exam-continue').focus();}
+ else finish();
+});
+id('exam-confirm').addEventListener('click',finish);
+id('exam-continue').addEventListener('click',()=>{alertBox.hidden=true;const first=current.find(q=>!attempted(q));if(first){first.scrollIntoView({block:'start'});first.querySelector('textarea,.opt input')?.focus({preventScroll:true});}});
+id('exam-new').addEventListener('click',()=>{run.hidden=true;setup.hidden=false;location.hash='exam';id('exam-length').focus();});
 </script></body></html>
