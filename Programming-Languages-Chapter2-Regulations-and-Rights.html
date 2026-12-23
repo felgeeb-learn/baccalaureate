@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Regulations and Rights in the Information Society | Programming Summary Sec 1 (Languages)</title>
+<meta name="description" content="Programming Sec 1 (Languages) — Chapters 1, 2, 3, 6 and 7 only; Chapters 4 and 5 are cancelled. Summary, practice and auto-marked exams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fc,#0b1020);--ink:light-dark(#152036,#e8edf7);--mut:light-dark(#56627a,#9aa7c0);
+--card:light-dark(#ffffff,#121a30);--line:light-dark(#dde3ef,#253154);
+--pri:light-dark(#3b4fd8,#7b8cff);--pri2:light-dark(#eef0ff,#1b2350);--acc:light-dark(#0f9d8a,#3fd8c0);--acc2:light-dark(#e3f7f3,#10302c);
+--warn:light-dark(#b86e00,#ffbf5a);--warn2:light-dark(#fff4e0,#33260f);
+--ok:light-dark(#18804a,#62d68f);--ok2:light-dark(#e5f6ec,#123222);--bad:light-dark(#c0362c,#ff8a80);--bad2:light-dark(#fdeceb,#3a1716);
+--hero1:#1b2559;--hero2:#3b4fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.3;margin:0 0 .4em}
+code,.mono{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:42px;padding:8px 16px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{background:var(--pri);color:#fff;font-weight:700}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:15px}
+.muted{color:var(--mut)}
+b,strong{color:light-dark(#2a3bb5,#a9b4ff)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.top .brand{font-family:sans-serif;font-weight:700;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);min-width:42px;padding:6px 10px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4.6vw,46px)}
+.hero p{max-width:40em;opacity:.95;margin:.3em 0}
+.hero b{color:#ffd27a}
+.hero .bits{position:absolute;inset:0;opacity:.09;font:14px/1.4 "JetBrains Mono",monospace;white-space:pre;overflow:hidden;pointer-events:none;direction:ltr}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative}
+.stat{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 16px}
+.stat strong{display:block;font-size:24px;color:#fff;font-family:sans-serif;line-height:1.2}
+.pbar{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:14px;max-width:420px}
+.pbar i{display:block;height:100%;background:#ffd27a;border-radius:9px;transition:width .4s}
+/* home list */
+.search{display:flex;gap:10px;margin:22px 0 8px}
+.search input{flex:1;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.unit{margin:26px 0}
+.unit h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.unit h2 .tag{background:var(--pri2);color:var(--pri);border-radius:10px;padding:2px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);transition:transform .15s,box-shadow .15s;position:relative}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(30,40,120,.45);border-color:var(--pri)}
+.lcard .num{font:700 14px "JetBrains Mono",monospace;color:var(--pri);background:var(--pri2);border-radius:8px;padding:1px 9px;align-self:flex-start}
+.lcard h3{font-size:18px;margin:2px 0 0}
+.lcard p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.6}
+.lcard .badge{position:absolute;top:12px;inset-inline-end:12px;font-size:13px;border-radius:9px;padding:1px 9px;font-weight:700}
+.badge.done{background:var(--ok2);color:var(--ok)}.badge.seen{background:var(--warn2);color:var(--warn)}
+/* lesson */
+.lhead{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:26px 0 22px}
+.lhead .crumb{opacity:.85;font-size:15px}
+.lhead h1{font-size:clamp(24px,4vw,38px);margin:.2em 0}
+.lhead p{margin:0;max-width:44em;opacity:.95}
+.subnav{position:sticky;top:58px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.subnav a:hover{border-color:var(--pri);color:var(--pri)}
+section.blk{margin:30px 0;scroll-margin-top:130px}
+section.blk>h2{font-size:24px;display:flex;align-items:center;gap:10px}
+section.blk>h2 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--pri2);color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;animation:pop .35s ease}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace}
+.step h3{font-size:19px;margin-bottom:.25em}
+.step p{margin:.3em 0}
+.step ul,.card ul{margin:.3em 0;padding-inline-start:1.3em}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:.5em 0;font-size:15.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--pri2);color:var(--pri)}
+.scroll{overflow-x:auto}
+/* key points */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.key{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:12px;padding:12px 16px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.flip{perspective:900px;height:150px;cursor:pointer;background:none;padding:0;border-radius:14px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:grid;place-items:center;text-align:center;overflow:auto}
+.flip .f{background:var(--pri);color:#fff;font:700 18px sans-serif}
+.flip .b{background:var(--card);border:2px solid var(--pri);color:var(--ink);transform:rotateY(180deg);font-size:14.5px;line-height:1.55}
+/* tips */
+.tips{display:grid;gap:12px}
+.tip{background:var(--warn2);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.tip .i{font-size:20px}
+.tip.trap{background:var(--bad2);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+/* examples */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.ex .q{font-weight:700}
+.ex .sol{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--acc2);border:1px dashed var(--acc)}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:14px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.qgh{font:700 19px sans-serif;color:var(--pri);margin:10px 0 -4px;border-bottom:2px solid var(--pri2);padding-bottom:4px}
+.qq .qt{font-weight:700;margin-bottom:8px;display:flex;gap:8px}
+.qq .qt .qn{flex:none;background:var(--pri2);color:var(--pri);border-radius:8px;padding:0 9px;font:700 15px "JetBrains Mono",monospace;height:28px;display:grid;place-items:center}
+.qq .kind{font-size:13px;color:var(--mut);font-weight:500;display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--ink);min-height:44px}
+.opt:hover{border-color:var(--pri)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:700}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.ok{border-color:var(--ok);background:var(--ok2)}
+.opt.no{border-color:var(--bad);background:var(--bad2)}
+.tf{display:flex;gap:10px}
+.tf .opt{flex:1;justify-content:center;font-weight:700}
+.fillin{display:flex;gap:8px;flex-wrap:wrap}
+.fillin input{flex:1;min-width:160px;padding:9px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fillin input.ok{border-color:var(--ok);background:var(--ok2)}.fillin input.no{border-color:var(--bad);background:var(--bad2)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:6px 0}
+.mrow select{padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.mrow select.ok{border-color:var(--ok)}.mrow select.no{border-color:var(--bad)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:11px;font-size:15.5px}
+.fb.ok{background:var(--ok2);color:var(--ok)}.fb.no{background:var(--bad2);color:var(--bad)}
+.fb .ex2{display:block;color:var(--ink);margin-top:3px}
+.qctl{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+/* exam */
+.examhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--pri2);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.result{background:var(--card);border:2px solid var(--pri);border-radius:18px;padding:20px;margin-top:16px;animation:pop .4s}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace}
+.rtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border-radius:999px;padding:2px 12px;font-size:14px;background:var(--pri2);color:var(--pri)}
+/* lab */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.lab input,.lab select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:"JetBrains Mono",monospace;direction:ltr;max-width:220px}
+.lab .out{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;border:1px dashed var(--line)}
+.bitrow{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:center;margin:8px 0}
+.bitbox{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bitbox button{width:44px;height:48px;padding:0;font:700 22px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.bitbox button.on{background:var(--acc);color:#fff}
+.bitbox small{font:12px "JetBrains Mono",monospace;color:var(--mut)}
+.gate{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}
+.led{width:64px;height:64px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace;transition:.2s}
+.led.on{background:#ffcc33;color:#3a2a00;box-shadow:0 0 22px #ffcc33}
+.tog{width:64px;height:64px;font:700 24px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.tog.on{background:var(--acc);color:#fff}
+.pixgrid{display:grid;gap:2px;direction:ltr;width:max-content;margin:8px auto}
+.pixgrid i{width:22px;height:22px;display:block;border-radius:3px}
+.calcrow{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:center;white-space:pre;line-height:1.5;font-size:19px;overflow-x:auto}
+/* footer nav */
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:34px 0 50px}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+main{padding-bottom:70px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:640px){body{font-size:16px}.mrow{grid-template-columns:1fr}.step{grid-template-columns:1fr}.step .n{width:36px;height:36px}}
+@media print{.top,.subnav,.fab,.stepctl,.qctl{display:none!important}.hidden{display:block!important}}
+
+/* ---- summary extras ---- */
+.hero .uni{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 14px;font-size:15px;margin-bottom:8px}
+.minute{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 18px;margin-top:16px;max-width:760px;position:relative}
+.minute h3{font-size:17px;margin:0 0 4px;color:#ffd27a}
+.minute ul{margin:0;padding-inline-start:1.2em}
+.lmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px;position:relative}
+.lmap a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;line-height:1.5}
+.lmap a:hover{background:rgba(255,255,255,.2)}
+.lmap a .mono{color:#ffd27a;font-size:13px}
+.lmap a.done{border-color:#7ee0a6}
+.lmap a.done::after{content:" ✓";color:#7ee0a6;font-weight:700}
+.lsec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px clamp(14px,3vw,28px);margin:28px 0;scroll-margin-top:120px}
+.lsec>.lt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lsec>.lt .num{font:700 15px "JetBrains Mono",monospace;background:var(--pri);color:#fff;border-radius:10px;padding:3px 11px}
+.lsec>.lt h2{font-size:clamp(21px,3vw,27px);margin:0;flex:1}
+.lsec>.lt .rt{font-size:14px;color:var(--mut)}
+.hook{font-size:clamp(18px,2.4vw,21px);font-weight:700;background:linear-gradient(90deg,var(--pri2),transparent);border-inline-start:5px solid var(--pri);border-radius:12px;padding:12px 16px;margin:14px 0}
+.part{margin-top:22px}
+.part>h3{font-size:19px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+details.st{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--bg);overflow:hidden}
+details.st>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+details.st>summary::-webkit-details-marker{display:none}
+details.st>summary .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace}
+details.st>summary::after{content:"+";margin-inline-start:auto;font:700 22px "JetBrains Mono",monospace;color:var(--pri)}
+details.st[open]>summary::after{content:"−"}
+details.st>.bd{padding:0 18px 14px}
+.zeit{background:linear-gradient(135deg,#f6e7a8,#d7ec9b);color:#26310a;border-radius:18px;padding:16px 20px;position:relative}
+:root[data-theme=dark] .zeit,.dark-auto .zeit{color:#26310a}
+.zeit h3{color:#2f4a07!important}
+.zeit ol{margin:.2em 0;padding-inline-start:1.4em}
+.zeit li{margin:4px 0;font-weight:500}
+.zeit b{color:#3d5b00}
+.mist{display:grid;gap:10px}
+.mrow2{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mrow2>div{padding:10px 14px}
+.mrow2 .w{background:var(--bad2)}.mrow2 .w::before{content:"❌ ";}
+.mrow2 .r{background:var(--ok2)}.mrow2 .r::before{content:"✅ ";}
+.trap{background:var(--bad2);border-radius:12px;padding:10px 14px}
+.trap::before{content:"⚠️ "}
+.labwrap>summary{cursor:pointer;font-weight:700;padding:12px 16px;border-radius:14px;background:var(--acc2);color:var(--acc);list-style:none}
+.labwrap>summary::-webkit-details-marker{display:none}
+.labwrap[open]>summary{margin-bottom:10px}
+.donebtn{margin-top:20px}
+.donebtn.on{background:var(--ok);}
+.cheat{width:100%;border-collapse:collapse;font-size:15.5px}
+.cheat th,.cheat td{border:1px solid var(--line);padding:8px 12px;text-align:start;vertical-align:top}
+.cheat th{background:var(--pri2);color:var(--pri)}
+.cheat td:first-child{font-weight:700;white-space:nowrap}
+.pat{display:grid;gap:10px}
+.pat .p{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pat .p .q{font-weight:700}
+.pat .p .a{margin-top:4px}
+.pat .p .a::before{content:"👈 ";}
+.plan{counter-reset:pl;list-style:none;padding:0;display:grid;gap:8px}
+.plan li{counter-increment:pl;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.plan li::before{content:counter(pl);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.bigend{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:24px clamp(14px,3vw,28px);margin:30px 0}
+.bigend h2{color:#fff}
+.bigend .card{color:var(--ink)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.toolbar button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+@media(max-width:640px){.mrow2{grid-template-columns:1fr}.cheat td:first-child{white-space:normal}}
+@media print{.toolbar,.labwrap,.donebtn,.subnav,.top{display:none!important}details.st{break-inside:avoid}details.st>.bd{display:block!important}.lsec{break-inside:auto}}
+/* ---- question bank / exam (mobile-first) ---- */
+.coverage{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;margin-top:14px;max-width:760px;position:relative}
+.qcard{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.qcard.qok{border-color:var(--ok)}.qcard.qno{border-color:var(--bad)}.qcard.qpart{border-color:var(--warn)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.qnum{font-weight:700;color:var(--pri)}.qmarks{margin-inline-start:auto}
+.qtext{font-weight:700;font-size:18px;margin:4px 0 12px}
+.qcard .opt{width:100%;min-height:48px}
+.qcard .tf{display:flex;gap:8px}.qcard .tf .opt{width:auto}
+.fillin{display:flex}.fillin input{flex:1;font-size:16px;min-height:48px}
+.qchip{cursor:pointer;border:1px solid var(--line);min-height:40px}
+.mrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center;margin:8px 0}
+.mrow select{min-height:48px;font-size:16px}
+.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 20px}
+.qctl .btn{min-height:48px}
+.stickyctl{position:sticky;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);z-index:5}
+.examhead select{min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.report{background:var(--pri2);border:1.5px solid var(--pri);border-radius:18px;padding:18px;margin:20px 0}
+.bigscore{font-size:22px}
+.bar{display:inline-block;width:90px;height:10px;background:var(--line);border-radius:99px;vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.exsol{margin-top:10px}
+@media(max-width:640px){.mrow{grid-template-columns:1fr}.qctl .btn{flex:1}.examhead{flex-direction:column;align-items:stretch}.examhead .btn{width:100%}.qtext{font-size:17px}.bar{width:60px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand" id="brand"></div>
+  <button class="iconbtn" id="themeBtn" aria-label="theme">🌓</button>
+</div></div>
+<main id="app"></main>
+<script>
+const T={"lang":"en","title":"Programming & AI Interactive Explainer | Sec 1 Term 1 (Languages)","brand":"💻 Programming & AI · Sec 1 (Languages)","brandShort":"Programming & AI Explainer","letters":["A","B","C","D","E","F","G","H"],"heroTitle":"Programming & AI<br>Step-by-Step Interactive Explainer","heroSub":"<b>First Secondary<\/b>, Term 1, <b>Languages curriculum<\/b> (منهج اللغات). Pick any lesson from the list: you get a step-by-step explanation, key points, <b>Tips & Tricks<\/b>, solved examples, an interactive lab, instant practice, and an end-of-lesson exam in the Thanaweya style with a mark scheme and a result report. Key terms come with their Arabic meaning (المعنى بالعربي) to help you.","sLessons":"lessons","sUnits":"chapters","sQuestions":"questions & drills","sDone":"lessons tested","search":"Search lessons… (e.g. binary, password, logic gates)","howto":"Tap a lesson to open its page. The «Back» button at the top brings you back to this list.","noRes":"No lessons match your search.","seen":"opened","footer":"Based on the Ministry book «Programming and Artificial Intelligence» for First Secondary 2025/2026 and the question styles of external books and assessments. Your progress is saved on this device.","back":"← Back","backList":"☰ Lessons list","prev":"← Previous","next":"Next →","secSteps":"Step-by-step","secKeys":"Key points","secTips":"Tips & Tricks","secEx":"Solved examples","secLab":"Interactive lab","secPrac":"Practice","secExam":"Lesson exam","nextStep":"Next step →","allSteps":"Show all steps","stepOf":"Step {a} of {b}","flash":"Term flashcards","flashHint":"Tap a card to flip it and see the definition (with the Arabic meaning).","example":"Example","showSol":"Show solution","hideSol":"Hide solution","pracHint":"Answer, then press «Check» to see instantly if you are right, with an explanation.","check":"Check","retry":"Try again","pickFirst":"Choose an answer first.","kinds":{"mcq":"Choose the correct answer","tf":"Put (✓) or (✗)","fill":"Complete / Write the term","match":"Match column (A) with column (B)"},"marks":"marks","qOrd":["Question 1","Question 2","Question 3","Question 4","Question 5"],"true":"True","false":"False","typeAns":"Type your answer here","choose":"— choose —","correct":"Correct ✔","wrong":"Wrong ✘","partial":"Partly correct","rightIs":"Model answer","examTitle":"Lesson exam (Thanaweya style)","examInfo":"{n} questions · total {m} marks · ordered like a real exam paper: MCQ, true/false, complete, match.","bestScore":"Your best score","submit":"Submit & mark","submitAnyway":"Submit anyway","newTry":"New attempt","unanswered":"{n} question(s) still unanswered. Press «Submit anyway» to mark as is.","yourScore":"Your score","time":"Time","g1":"Excellent! 🌟 You have mastered this lesson","g2":"Very good 👍 just a bit more revision","g3":"Pass, but revise the lesson again","g4":"Study the lesson again from the start and retake the exam","weakAt":"Weak areas:","reviewAdvice":"Revise the «Key points» and «Tips» and redo the practice.","allGood":"Balanced performance in all question types. Move on to the next lesson.","markScheme":"The mark scheme is shown under each question in green, with an explanation.","w":{"unitsT":"How many possibilities can n bits represent?","nbits":"Number of bits (n):","possib":"Possibilities","convT":"Data unit converter","binT":"Bit board: tap any box to flip it between 0 and 1","binHint":"Each position has a weight = 2 to the power of its place. Decimal value = sum of the weights of the 1s.","d2bT":"Decimal → binary by repeated division by 2","convert":"Convert","num":"Number","quot":"Quotient","rem":"Remainder","readUp":"Read the remainders <b>from bottom to top<\/b> (last remainder first):","hexT":"Converter: binary ↔ hexadecimal ↔ decimal","fromHex":"From hexadecimal","fromBin":"From binary","fromDec":"From decimal","invalid":"This value does not fit the chosen system.","tooBig":"Try a smaller number (up to 65535).","group":"4-bit groups","asciiT":"Type any English word and see its ASCII codes","ch":"Character","notAscii":"Some characters (like Arabic letters) are not in ASCII, so they use Unicode.","asciiTip":"Notice: capital A = 41 and small a = 61 (difference 20 in hex = 32 in decimal).","addT":"Binary addition & subtraction machine","calc":"Calculate","carry":"Carry","check":"Decimal check","negNote":"The result is negative; in the syllabus we subtract the smaller from the larger or use complements.","borrowTip":"When a digit is not enough, borrow 1 from the next digit, which becomes (10)₂ = 2.","compT":"1's and 2's complement","orig":"Original","invert":"Invert bits","plus1":"Add 1","subT":"Subtraction using 2's complement","ignore":"ignore the extra leftmost digit","negNote2":"negative result, shown in complement form.","tenT":"9's and 10's complement (decimal)","imgT":"Image size calculator","w":"Width (pixels):","h":"Height (pixels):","bpp":"Bits per pixel:","levels":"Number of gradation levels (colors)","pixT":"See how resolution and gradation change an image","res":"Resolution:","grad":"Gradation:","pixHint":"Higher resolution and gradation give a smoother image, but the data size increases.","rgbT":"Additive colour mixing (RGB) – 24-bit","gateT":"Logic gate simulator: tap the inputs","gateTip":{"AND":"AND is like multiplication: output 1 only if all inputs are 1.","OR":"OR: output 1 if at least one input is 1.","NOT":"NOT inverts: 0 → 1 and 1 → 0.","HA":"Half adder: S (sum) = A XOR B (1 only when the inputs differ), C (carry) = A AND B."},"sortHint":"Classify each item into the correct group.","sortDone":"Done! Your score:","nextQ":"Next →","invalidBin":"Type a binary number (only 0 and 1, up to 12 digits)."}};
+const S={"brand":"🫒 Programming Summaries · Sec 1 (Languages)","subject":"Programming & AI","footer":"Summary based on the Ministry book «Programming and Artificial Intelligence», Sec 1, 2025/2026, plus question styles from external books and governorate exams. «Got it» ticks are saved on your device.","t":{"minute":"⚡ The chapter in 1 minute","bigZeit":"The big Zeitouna (الزيتونة) of the chapter","openAll":"📖 Open all explanations","closeAll":"📕 Close all explanations","print":"Print summary","read":"{m} min read","explain":"Explain it to me, step by step","explainHint":"Tap any point to open it. One at a time, no rush.","keys":"Key points","zeit":"Zeitouna (الزيتونة) – the core","tips":"Tips & Tricks","mist":"Mistakes most students make","terms":"Terms (flip the card)","flipHint":"Tap a card to flip it and see the definition + Arabic meaning.","lab":"Try it yourself (interactive lab)","doneOff":"☐ Got this lesson","doneOn":"✅ Got this lesson","bigHint":"Only 10 minutes before the exam? This is the page to revise.","concept":"Concept","remember":"Remember it like this","patterns":"Questions that keep coming & how to answer","plan":"Study plan for this chapter"},"lessons":{"2-1":{"hook":"If info can lead to one specific living person, it’s personal information, even if it’s just a number.","zeit":["Four Basic Items: <b>name – address – date of birth – gender<\/b>.","National ID / passport / licence numbers = <b>Personal Identification Codes<\/b>.","Criminal record, medical history, creed = <b>Special Care-Required<\/b>.","No sharing without consent… except: laws; national security/public interest; protecting life/body/property; public health/children; cooperating with government or a court order; performing a contract/protecting rights.","Image rights = everyone. Publicity rights = celebs ($$). Prior approval = before service. Objection = runs until you say stop."],"mist":[["A deceased person’s info is personal information","The law protects <b>living<\/b> people"],["Personal info is protected 50 years after death","That 50 years is for <b>copyright<\/b>"],["A name in the newspaper isn’t personal info anymore","Still <b>personal information<\/b>"],["Group photo of my family? I’ll post it","You need their <b>permission<\/b> (image rights)"]]},"2-2":{"hook":"Invention or logo? Register it (Formality). Novel or app? It’s yours the moment you make it (Non-Formality).","zeit":["IP rights = <b>Industrial property<\/b> + <b>Copyrights<\/b>.","Periods: Patent <b>20<\/b> – Utility model <b>7<\/b> – Design <b>10<\/b> (renewable once for 5 more years) – Trademark <b>10 from registration<\/b>.","Copyright: creator’s life + <b>50 years<\/b>; includes computer programs.","Moral = your name on your work. Property = the money. Neighboring = singers, actors, record labels."],"mist":[["Trademark lasts 10 years from the application","From <b>registration<\/b>"],["A minor has no rights on their drawing","Rights start <b>the moment it’s created<\/b>"],["Copyright must be registered","It’s <b>Non-Formality<\/b>, no registration"],["Design rights protect technical ideas","That’s a <b>patent<\/b>; design = shape & patterns"]]},"2-3":{"hook":"Use others’ work the right way: take a small part, put it in quotation marks, name the source.","zeit":["Copyright aims at <b>fair use + protection of rights<\/b>.","Exceptions without permission: private use – inside schools – non-profit performances.","Quotation: your work is main, necessity, quotation marks, source, no alteration.","CC: <b>BY<\/b> credit – <b>NC<\/b> non-commercial – <b>ND<\/b> no changes – <b>SA<\/b> same licence."],"mist":[["In quotation the quoted part is the main part","<b>Your<\/b> work is main; the quote is subordinate"],["Quotation needs the author’s permission","Correct quotation needs <b>no permission<\/b>, only the source"],["NC = No Credit","NC = <b>Non-Commercial<\/b>"],["ND = No Download","ND = <b>No Derivatives<\/b> (no changes)"]]}},"units":{"u2":{"intro":"A rights-and-laws chapter: memorise periods and tell rights apart. Put it in one table and you’re done.","minute":["Personal information, its types and exceptions.","Privacy, image rights, publicity rights.","Industrial property (Formality) vs copyright (Non-Formality).","Periods: 20 – 7 – 10 – 10 and +50.","Quotation and CC licences."],"cheat":[["Four Basic Items","Name, address, date of birth, gender"],["Personal Identification Codes","National ID, passport, licence"],["Special Care-Required","Race, creed, health, criminal record"],["Publicity rights","Celebs + economic interest"],["Prior approval / Objection","Before service / until you object"],["Patent","20 years from application"],["Utility model","7 years"],["Design","10 years (renewable once, +5 years)"],["Trademark","10 years from registration"],["Copyright","Life + 50 years"],["CC","BY credit – NC non-commercial – ND no changes – SA same licence"]],"patterns":[["Choose what counts as personal info (email, fingerprint, deceased person’s address, passport number).","Everything except the <b>deceased<\/b>; weather etc. is not personal."],["Match each right with its period.","20 patent, 7 utility, 10 design, 10 trademark, +50 copyright."],["Complete: the principle requiring registration…","Formality = industrial. Non-Formality = copyright."],["Can a CC BY-NC photo be sold?","No: NC = non-commercial."]],"plan":["Draw the periods table by hand once.","Play the rights and data sorting games.","Focus on image rights vs publicity rights vs privacy.","Revise the big Zeitouna before the exam."]}}};
+const UNIT={"id":"u2","tag":"Chapter 2","name":"Regulations and Rights in the Information Society"};
+const LESSONS=[{"id":"2-1","unit":"u2","title":"Personal Information","en":"البيانات الشخصية","sum":"What personal information is, its types, the protection act, privacy, image and publicity rights, and approval systems.","intro":"Your personal information (بياناتك الشخصية) is valuable and protected by law. We learn its types, when it can be shared without consent, and the rights of privacy and image.","steps":[{"h":"Definition of personal information","b":"<p><b>Personal information:<\/b> any data or information related to a natural person who can be <b>identified directly or indirectly<\/b> by linking it with other data.<\/p><p>Examples: name, address, date of birth, gender, phone number, national ID, passport number, driving licence, fingerprint, iris.<\/p><p>⚠️ Information about <b>deceased<\/b> individuals is <b>not<\/b> personal information (it is about <b>living<\/b> individuals).<\/p>"},{"h":"Categories of personal information","b":"<ul><li><b>Four Basic Items:<\/b> name, address, date of birth, gender.<\/li><li><b>Personal Identification Codes:<\/b> numbers on passports, driver’s licences, National IDs. Just digits, but they identify a person.<\/li><li><b>Special Care-Required Personal Information (البيانات الحساسة):<\/b> race, creed, social status, medical history, criminal record… needs careful handling to prevent prejudice.<\/li><\/ul>"},{"h":"Act on the Protection of Personal Information","b":"<p><b>Act on the Protection of Personal Information:<\/b> a law that stipulates the proper handling of personal information. Rule: personal info <b>cannot be provided to a third party without the individual’s consent<\/b>.<\/p><p>Exceptions (allowed without consent) — the same list in the Arabic and Languages versions:<\/p><ol><li>Based on laws and regulations.<\/li><li>Protection of national security or public interest.<\/li><li>Protection of human life, body, health, or property.<\/li><li>Public health or healthy development of children.<\/li><li>Cooperating with national/local governments, or complying with a court order / investigation request.<\/li><li>Performing a contract with the person or protecting their rights.<\/li><\/ol>"},{"h":"Privacy, image rights and publicity rights","b":"<ul><li><b>Right to Privacy:<\/b> protecting personal information you don’t want others to know.<\/li><li><b>Image Rights (حق الصورة):<\/b> preventing others from photographing or using your face or appearance without permission.<\/li><li><b>Publicity Rights (حق الدعاية):<\/b> protects the <b>economic interests<\/b> of celebrities in their likeness.<\/li><\/ul>"},{"h":"Protection in companies and organisations","b":"<ul><li><b>Privacy policy:<\/b> how a company manages personal information.<\/li><li><b>Personal Data Protection Center License:<\/b> licence obtained from the regulator to ensure compliance with the law.<\/li><li><b>Prior Approval System:<\/b> no data collection or service <b>unless prior consent<\/b> is given.<\/li><li><b>Objection System:<\/b> service continues <b>until the user requests<\/b> it to stop.<\/li><\/ul>"}],"keys":["Personal info = identifies a <b>living<\/b> person, directly or by linking with other data.","<b>Four Basic Items<\/b>: name, address, date of birth, gender.","Passport / licence / National ID numbers = <b>Personal Identification Codes<\/b>.","Criminal record, medical history, creed = <b>Special Care-Required<\/b>.","Image rights → everyone. <b>Publicity rights<\/b> → celebrities’ <b>economic<\/b> interests.","<b>Prior approval<\/b>: no service before consent. <b>Objection<\/b>: service until you object."],"terms":[["Personal information","Data related to a natural person who can be identified directly or by linking with other data. (البيانات الشخصية)"],["Four Basic Items","Name, address, date of birth and gender. (البيانات الأساسية)"],["Personal Identification Codes","Numbers on passports, driver’s licences and National IDs. (أرقام الهوية)"],["Special Care-Required","Race, creed, medical history, criminal record… (بيانات حساسة)"],["Image Rights","Right to prevent others photographing or using your face without permission. (حق الصورة)"],["Publicity Rights","Protects the economic interests of celebrities in their likeness. (حق الدعاية)"],["Prior Approval System","No data collection or service unless prior consent is given."],["Objection System","Service continues until the user asks the provider to stop."]],"tips":["Quick test: «Can this lead to one specific person?» Yes → personal information (even if it’s just digits or a fingerprint).","!Trap: «Names already published in newspapers are not personal information» → <b>×<\/b>.","!Trap: «Personal information is protected until 50 years after death» → <b>×<\/b> (50 years is for copyright!).","Weather and air temperature → <b>not<\/b> personal info. Biometric data (iris, fingerprints) → personal info.","Uploading a group photo of friends (even family) without permission → violates <b>image rights<\/b>.","Printing a celebrity’s photo on T-shirts to sell → violates <b>publicity rights<\/b>."],"examples":[{"q":"Which are personal information? A) email address B) fingerprint data C) address of a deceased person D) passport number.","a":"<b>A, B and D<\/b>. A deceased person’s information is not personal information."},{"q":"Mark ○ or ×: «A driver’s license number is merely digits, so it is not personal information.»","a":"<b>×<\/b>: it is a Personal Identification Code and identifies the individual when combined with other info."},{"q":"A newsletter keeps arriving until you click «Unsubscribe». Which system?","a":"<b>Objection System<\/b>."}],"lab":"sort","sort":{"title":"Classify the data","cats":["Four Basic Items","Personal Identification Code","Special Care-Required","Not personal information"],"items":[["Name",0],["Date of birth",0],["National ID number",1],["Passport number",1],["Criminal record",2],["Medical history",2],["Air temperature",3],["Gender",0],["Driver’s licence number",1],["Creed (religion)",2]]},"practice":[{"t":"fill","q":"Name, address, date of birth and gender are called the ……","a":["four basic items","basic items","البيانات الأساسية"]},{"t":"mcq","q":"A right that protects the economic interests of celebrities in their likeness:","o":["Right to privacy","Image rights","Publicity rights","Copyrights"],"a":2},{"t":"tf","q":"If everyone in a photo is your family member, you can upload it to social media without permission.","a":false,"e":"It violates image rights."},{"t":"mcq","q":"The system where services are not provided without prior consent:","o":["Objection System","Prior Approval System","Privacy policy","License"],"a":1}],"quiz":[{"t":"mcq","q":"Which is <b>NOT<\/b> personal information?","o":["Iris data","A nickname that identifies the person","Weather conditions","Phone number"],"a":2},{"t":"mcq","q":"Criminal record and medical history are:","o":["Four Basic Items","Personal Identification Codes","Special Care-Required Personal Information","Public data"],"a":2},{"t":"mcq","q":"The right to prevent others from photographing or using your face without permission:","o":["Publicity rights","Image rights","Right to privacy","Neighboring rights"],"a":1},{"t":"mcq","q":"A policy that stipulates how companies manage personal information:","o":["Information security policy","Privacy policy","Objection System","Trade licence"],"a":1},{"t":"tf","q":"Personal information can be provided without consent when necessary to protect human life.","a":true},{"t":"tf","q":"Posting personal information of a rumored criminal on social media to aid the investigation is not a violation.","a":false},{"t":"tf","q":"Personal information is protected until 50 years after the individual’s death.","a":false,"e":"Deceased persons’ info is not personal information."},{"t":"fill","q":"Numbers such as those on passports, driver’s licences or National IDs are known as ……","a":["personal identification codes","personal identification code","أرقام الهوية الشخصية"]},{"t":"fill","q":"The system where a service continues until the user requests the provider to stop is the …… system.","a":["objection","objection system"]},{"t":"match","q":"Match:","pairs":[["Right to Privacy","Protects info you don’t want others to know"],["Image Rights","Prevents being photographed without permission"],["Publicity Rights","Economic interests of celebrities"]],"m":3}]},{"id":"2-2","unit":"u2","title":"Intellectual Property Rights","en":"حقوق الملكية الفكرية","sum":"Industrial property rights (patent, utility model, design, trademark), copyrights, moral rights and neighboring rights.","intro":"Every invention or creative work has rights. We split intellectual property into two types, memorise the protection periods, and compare the Formality and Non-Formality principles.","steps":[{"h":"Intellectual property and its two types","b":"<p><b>Intellectual Property Rights:<\/b> rights that protect creations and ideas generated by human intellectual activities. Mainly divided into:<\/p><ol><li><b>Industrial Property Rights<\/b> (الملكية الصناعية)<\/li><li><b>Copyrights<\/b> (حقوق المؤلف)<\/li><\/ol>"},{"h":"Industrial property & the Formality principle","b":"<p>Rights come into effect once an application is <b>filed with and registered by<\/b> the <b>Egypt Patent Office<\/b>. This is the <b>Formality Principle (مبدأ الشكلية)<\/b>.<\/p>"},{"h":"Types of industrial property and protection periods","b":"<div class=\"scroll\"><table class=\"tbl\"><tr><th>Name<\/th><th>Subject<\/th><th>Protection period<\/th><\/tr><tr><td>Patent Rights<\/td><td>Advanced technological ideas and inventions<\/td><td><b>20 years<\/b> from application<\/td><\/tr><tr><td>Utility Model Rights<\/td><td>Shape or structure of a product<\/td><td><b>7 years<\/b> from application<\/td><\/tr><tr><td>Design Rights<\/td><td>Design: shape and patterns of a product<\/td><td><b>10 years<\/b> from application (renewable <b>once<\/b> for 5 more years)<\/td><\/tr><tr><td>Trademark Rights<\/td><td>Product names, logos, text, sound<\/td><td><b>10 years<\/b> from <u>registration<\/u> (updated)<\/td><\/tr><\/table><\/div>"},{"h":"Copyrights & the Non-Formality principle","b":"<p><b>Copyrights:<\/b> creative works such as novels, movies, paintings, photographs, music and <b>computer programs<\/b>.<\/p><p><b>Non-Formality Principle (مبدأ عدم الشكلية):<\/b> rights are established <b>the moment the work is created<\/b>, no registration, even if the creator is an amateur or a minor.<\/p>"},{"h":"Creator rights, neighboring rights, protection period","b":"<ul><li><b>Moral rights of creator:<\/b> protect the <b>personal<\/b> interests of the creator.<\/li><li><b>Copyrights (property rights):<\/b> protect the <b>economic<\/b> interests.<\/li><li><b>Neighboring Rights (الحقوق المجاورة):<\/b> for those who communicate works: singers, actors, directors, record companies, broadcasters.<\/li><\/ul><p>Protection period: <b>lifetime of the creator + 50 years<\/b>. Using a work without <b>permission<\/b> = <b>copyright infringement<\/b>.<\/p>"}],"keys":["IP rights = <b>Industrial property<\/b> + <b>Copyrights<\/b>.","Industrial: registration needed → <b>Formality<\/b>. Copyright: automatic → <b>Non-Formality<\/b>.","Patent 20 – Utility model 7 – Design 10 (renewable once for 5 more years) – Trademark 10 from registration.","Copyright protects <b>computer programs<\/b> too.","Moral rights = personal. Property rights = economic.","Copyright lasts <b>life + 50 years<\/b>."],"terms":[["Formality Principle","Rights start after filing and registration (industrial property). (مبدأ الشكلية)"],["Non-Formality Principle","Rights start the moment the work is created (copyright). (مبدأ عدم الشكلية)"],["Patent Rights","Advanced technological inventions – 20 years. (براءة الاختراع)"],["Utility Model Rights","Shape or structure of a product – 7 years. (نموذج المنفعة)"],["Trademark Rights","Product names, logos, sound – 10 years from registration. (العلامة التجارية)"],["Moral rights","Protect the personal interests of the creator. (الحقوق المعنوية)"],["Neighboring Rights","Rights of performers, record companies and broadcasters. (الحقوق المجاورة)"]],"tips":["Memorise the periods as <b>20 – 7 – 10 – 10<\/b> (Patent – Utility – Design – Trademark).","!Trap: Trademark 10 years counts from <b>registration<\/b>; the others from the <b>application<\/b>.","!Trap: «A minor has no copyright on a drawing» → <b>×<\/b>: rights start at creation.","A singer performing someone else’s song → <b>neighboring rights<\/b>.","A company logo or a jingle sound → <b>trademark<\/b>. The special shape of a bottle → <b>design<\/b>."],"examples":[{"q":"A company invents a new battery technology. Which right and for how long?","a":"<b>Patent rights<\/b>, <b>20 years<\/b> from the application; registration required (Formality)."},{"q":"A student writes a story on a blog. Must it be registered to be protected?","a":"No. Copyright follows the <b>Non-Formality Principle<\/b>."},{"q":"An author died in 2000. When do the economic rights end?","a":"2000 + 50 = <b>2050<\/b>."}],"lab":"sort","sort":{"title":"Which right is it?","cats":["Patent","Utility model","Design","Trademark","Copyright"],"items":[["A new advanced phone-charging technology",0],["A small improvement to the structure of a ruler",1],["Shape and patterns of a perfume bottle",2],["A company logo",3],["A novel",4],["A computer program",4],["A distinctive product name",3],["A photograph",4]]},"practice":[{"t":"mcq","q":"Protection period of patent rights:","o":["7 years","10 years","20 years","50 years"],"a":2},{"t":"fill","q":"The principle under which copyright is established at the moment of creation is the …… principle.","a":["non-formality","nonformality","non formality"]},{"t":"tf","q":"Industrial property rights require registration with the Egypt Patent Office.","a":true},{"t":"mcq","q":"Rights granted to singers, actors and record companies:","o":["Moral rights","Neighboring rights","Publicity rights","Patent rights"],"a":1}],"quiz":[{"t":"mcq","q":"Rights to the shape or structure of a product, protected for 7 years:","o":["Patent","Utility model","Design","Trademark"],"a":1},{"t":"mcq","q":"Copyright protection period:","o":["20 years from creation","Lifetime of the creator + 50 years","10 years from registration","Lifetime only"],"a":1},{"t":"mcq","q":"Rights that protect the economic interests of the creator:","o":["Moral rights","Copyrights (property rights)","Neighboring rights","Image rights"],"a":1},{"t":"mcq","q":"Which is protected by copyright?","o":["A company logo","Computer programs","A technical invention","A product shape"],"a":1},{"t":"tf","q":"Trademark rights are protected for 10 years from registration.","a":true},{"t":"tf","q":"Design rights protect advanced technological ideas.","a":false,"e":"That is patents; design protects shape and patterns."},{"t":"tf","q":"A minor does not have copyright over their work.","a":false},{"t":"fill","q":"Rights come into effect once an application is filed and registered. This is the …… principle.","a":["formality"]},{"t":"fill","q":"Using a work without permission constitutes copyright ……","a":["infringement","copyright infringement"]},{"t":"match","q":"Match each right with its period:","pairs":[["Patent","20 years"],["Utility model","7 years"],["Copyright","Life + 50 years"],["Design","10 years (renewable once for 5 more years)"]],"m":4}]},{"id":"2-3","unit":"u2","title":"Utilization and Disclosure of Information","en":"استخدام المعلومات والكشف عنها","sum":"The purpose of copyright, exceptions, quotation rules, and Creative Commons (CC) licences.","intro":"When can you use someone else’s work without permission? How do you quote correctly? And what do the CC marks on photos and videos mean?","steps":[{"h":"Purpose of copyright","b":"<p>Contribute to cultural development by ensuring the <b>fair use<\/b> of copyrighted works and the <b>protection of rights<\/b>.<\/p>"},{"h":"Exceptions","b":"<p>Use is allowed <b>without permission<\/b> in cases such as:<\/p><ul><li>Reproduction for private use.<\/li><li>Reproduction within educational institutions.<\/li><li>Non-profit performances.<\/li><\/ul>"},{"h":"Quotation (الاقتباس) and its rules","b":"<p>Using a <b>portion<\/b> of another person’s work in your own work. Allowed without permission if:<\/p><ol><li>Your work is the <b>main<\/b> part; the quoted work is <b>subordinate<\/b>.<\/li><li>There is a <b>necessity<\/b> to quote.<\/li><li>The quote is <b>clearly identifiable<\/b> (in quotation marks).<\/li><li>The <b>source is clearly specified<\/b>.<\/li><li>The quoted material is <b>not altered<\/b>.<\/li><\/ol>"},{"h":"Duration of protection","b":"<p>The economic rights of the author expire <b>50 years<\/b> after the creator’s death.<\/p>"},{"h":"Creative Commons licences (CC)","b":"<div class=\"scroll\"><table class=\"tbl\"><tr><th>Mark<\/th><th>Condition<\/th><th>Content<\/th><\/tr><tr><td><code>BY<\/code><\/td><td>Credit to creator<\/td><td>Display the title and the creator’s name<\/td><\/tr><tr><td><code>NC<\/code><\/td><td>Non-commercial<\/td><td>Do not use for commercial purposes<\/td><\/tr><tr><td><code>ND<\/code><\/td><td>No derivatives<\/td><td>Do not alter the original work<\/td><\/tr><tr><td><code>SA<\/code><\/td><td>Same terms for adaptations<\/td><td>Publish under the same licences as the original<\/td><\/tr><\/table><\/div>"}],"keys":["Copyright purpose: <b>fair use<\/b> + <b>protection of rights<\/b>.","Exceptions: private use, educational institutions, non-profit performances.","Quotation: your work is main, necessity, quotation marks, source, no alteration.","CC: <b>BY<\/b> credit – <b>NC<\/b> non-commercial – <b>ND<\/b> no changes – <b>SA<\/b> same terms.","Economic rights expire <b>50 years<\/b> after death."],"terms":[["Fair use","Fair use of copyrighted works to support cultural development. (الاستخدام العادل)"],["Quotation","Using a portion of another’s work in your own work. (الاقتباس)"],["CC License","A mark indicating the conditions for using copyrighted works. (المشاع الإبداعي)"],["BY","Display the title of the work and the creator’s name."],["NC","Do not use for commercial purposes."],["ND","Do not alter the original work."],["SA","Publish adaptations under the same licence."]],"tips":["Memory trick: <b>BY<\/b> = by whom? – <b>NC<\/b> = No Cash – <b>ND<\/b> = No Doing changes – <b>SA<\/b> = Same As.","!Trap: in quotation the quoted part is <b>subordinate<\/b>, not the main part.","!Trap: correct quotation does <b>not<\/b> need the author’s permission, but it needs the source.","You want to edit a photo marked ND → not allowed."],"examples":[{"q":"A photo is licensed <code>CC BY-NC<\/code>. Can you use it in a shop advertisement?","a":"No: <b>NC<\/b> = non-commercial. You can use it in a school project with credit (BY)."},{"q":"A student copied a paragraph into a report, in quotation marks, unchanged, with the book and author named. Correct?","a":"Yes, it meets the quotation rules (as long as the report is the main work)."}],"practice":[{"t":"mcq","q":"The mark meaning «do not use for commercial purposes»:","o":["BY","NC","ND","SA"],"a":1},{"t":"tf","q":"In quotation, the quoted work must be the main part.","a":false,"e":"Your own work is the main part."},{"t":"fill","q":"Using a portion of another person’s copyrighted work in your own work is called ……","a":["quotation","الاقتباس"]},{"t":"match","q":"Match:","pairs":[["BY","Credit to creator"],["ND","No derivatives"],["SA","Same terms for adaptations"]],"m":3}],"quiz":[{"t":"mcq","q":"Copyright aims to contribute to cultural development by ensuring:","o":["Commercial profit only","Fair use and protection of rights","Banning all copying","Registering the work officially"],"a":1},{"t":"mcq","q":"An exception where a work can be used without permission:","o":["Commercial sale","Reproduction within educational institutions","Posting on a profit website","Altering the work and claiming it"],"a":1},{"t":"mcq","q":"ND in Creative Commons means:","o":["Credit the creator by name","Non-commercial use only","Do not alter the original work","Same licence terms"],"a":2},{"t":"mcq","q":"Which is <b>NOT<\/b> a quotation rule?","o":["Specify the source","There is a necessity","Alter the quoted material","Use quotation marks"],"a":2},{"t":"tf","q":"The economic rights of the author expire 50 years after the creator’s death.","a":true},{"t":"tf","q":"SA means publishing adaptations under the same licence as the original.","a":true},{"t":"tf","q":"Quotation always requires the author’s permission.","a":false},{"t":"fill","q":"A mark indicating the conditions for using copyrighted works is the …… License.","a":["creative commons","cc","creative commons license"]},{"t":"fill","q":"The CC mark …… means display the title of the work and the creator’s name.","a":["BY"],"bank":["BY","NC","ND","SA"]},{"t":"match","q":"Match:","pairs":[["NC","Non-commercial"],["BY","Credit to creator"],["ND","No derivatives"],["SA","Same terms for adaptations"]],"m":4}]}];
+</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), app=$('#app');
+const LET=T.letters;
+const store={get(k,d){try{const v=localStorage.getItem('ictsum_'+T.lang+'_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ictsum_'+T.lang+'_'+k,JSON.stringify(v))}catch(e){}}};
+const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th;
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n)};
+$('#brand').textContent=S.brand;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const done=store.get('done_'+UNIT.id,{});
+const U=S.units[UNIT.id];
+let h=`<div class="hero"><div class="wrap" style="position:relative">
+ <span class="uni">${UNIT.tag} · ${S.subject}</span>
+ <h1>${UNIT.name}</h1><p>${U.intro}</p>
+ <div class="minute"><h3>${S.t.minute}</h3><ul>${U.minute.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="lmap">${LESSONS.map(l=>`<a href="#L${l.id}" data-id="${l.id}" class="${done[l.id]?'done':''}"><span class="mono">${l.id}</span><br>${l.title}</a>`).join('')}<a href="#END"><span class="mono">★</span><br>${S.t.bigZeit}</a></div>
+ <div class="coverage">${T.lang==='ar'?'📌 التغطية: الوحدات 1 و2 و3 و6 و7 فقط — الوحدتان 4 و5 ملغيتان وغير موجودتين في هذه الملفات.':'📌 Coverage: Chapters 1, 2, 3, 6 and 7 only — Chapters 4 and 5 are cancelled and not included.'}</div><div class="toolbar"><button id="examJump">${T.lang==='ar'?'📝 امتحان شامل على الوحدة':'📝 Full chapter exam'}</button><button id="openAll">${S.t.openAll}</button><button id="printBtn">🖨️ ${S.t.print}</button></div>
+</div></div>
+<nav class="subnav"><div class="wrap">${LESSONS.map(l=>`<a href="#L${l.id}">${l.id}</a>`).join('')}<a href="#END">★ ${S.t.bigZeit}</a></div></nav>
+<div class="wrap">`;
+LESSONS.forEach(L=>{
+  const X=S.lessons[L.id];
+  const tips=L.tips.filter(t=>!t.startsWith('!')), traps=L.tips.filter(t=>t.startsWith('!')).map(t=>t.slice(1));
+  const mins=Math.max(4,Math.round(L.steps.length*1.6+L.keys.length*.4));
+  h+=`<section class="lsec" id="L${L.id}"><div class="lt"><span class="num">${L.id}</span><h2>${L.title}</h2><span class="rt">⏱ ${S.t.read.replace('{m}',mins)}</span></div>
+  <div class="hook">💬 ${X.hook}</div>
+  <div class="part"><h3>📖 ${S.t.explain}</h3><p class="muted" style="margin-top:-6px">${S.t.explainHint}</p>${L.steps.map((s,i)=>`<details class="st"${i===0?' open':''}><summary><span class="n">${i+1}</span>${s.h}</summary><div class="bd">${s.b}</div></details>`).join('')}</div>
+  <div class="part"><h3>📌 ${S.t.keys}</h3><div class="keys">${L.keys.map(k=>`<div class="key">${k}</div>`).join('')}</div></div>
+  <div class="part zeit"><h3>🫒 ${S.t.zeit}</h3><ol>${X.zeit.map(z=>`<li>${z}</li>`).join('')}</ol></div>
+  <div class="part"><h3>💡 ${S.t.tips}</h3><div class="tips">${tips.concat(X.tips||[]).map(t=>`<div class="tip"><span class="i">💡</span><div>${t}</div></div>`).join('')}</div></div>
+  <div class="part"><h3>🚫 ${S.t.mist}</h3><div class="mist">${X.mist.map(m=>`<div class="mrow2"><div class="w">${m[0]}</div><div class="r">${m[1]}</div></div>`).join('')}${traps.map(t=>`<div class="trap">${t}</div>`).join('')}</div></div>
+  ${L.terms&&L.terms.length?`<div class="part"><h3>🃏 ${S.t.terms}</h3><p class="muted" style="margin:-6px 0 0">${S.t.flipHint}</p><div class="terms">${L.terms.map(t=>`<button class="flip"><div class="in"><div class="f">${t[0]}</div><div class="b">${t[1]}</div></div></button>`).join('')}</div></div>`:''}
+  ${L.lab?`<div class="part"><details class="labwrap"><summary>🧪 ${S.t.lab}</summary>${[].concat(L.lab).map((x,i)=>`<div class="lab" id="lab_${L.id}_${i}" data-lab="${x}" data-l="${L.id}" style="margin-bottom:12px"></div>`).join('')}</details></div>`:''}
+  ${L.examples&&L.examples.length?`<div class="part"><h3>✏️ ${T.lang==='ar'?'أمثلة محلولة (فكّر الأول)':'Worked examples (think first)'}</h3><p class="muted">${T.lang==='ar'?'فكّر الأول… وبعدين افتح الحل وقارن بطريقتك.':'Think first… then open the solution and compare.'}</p>${L.examples.map(x=>`<div class="qcard"><p class="qtext">${x.q}</p><button type="button" class="btn sm ghost exbtn">${T.showSol}</button><div class="exsol" hidden>${x.a}</div></div>`).join('')}</div>`:''}
+  <div class="part"><h3>🎯 ${T.lang==='ar'?'تدريبات الدرس — جاوب وصحّح فورًا':'Lesson practice — answer, then check instantly'}</h3><div data-practice="${L.id}"></div></div>
+  <div class="part"><h3>📝 ${T.lang==='ar'?'امتحان الدرس':'Lesson exam'}</h3><div data-lexam="${L.id}"></div></div>
+  <button class="btn donebtn ${done[L.id]?'on':''}" data-id="${L.id}">${done[L.id]?S.t.doneOn:S.t.doneOff}</button>
+  </section>`;
+});
+h+=`<section class="lsec" id="EXAM"><div class="lt"><span class="num">★</span><h2>${T.lang==='ar'?'امتحان شامل على الوحدة':'Full chapter exam'}</h2></div><p class="muted">${T.lang==='ar'?'أسئلة من كل دروس الوحدة، إجابات مخلوطة ومواضع صحيحة متوازنة، تصحيح فوري وتقرير وتدريب على أخطائك.':'Questions from every lesson in this chapter, shuffled options with balanced correct positions, instant marking, a report, and practice-my-mistakes.'}</p><div id="chapterExam"></div></section>
+<section class="bigend" id="END"><h2>★ ${S.t.bigZeit}</h2><p style="opacity:.9;margin-top:0">${S.t.bigHint}</p>
+ <div class="card" style="overflow-x:auto"><table class="cheat"><tr><th>${S.t.concept}</th><th>${S.t.remember}</th></tr>${U.cheat.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+ <h3 style="margin-top:22px;color:#fff">🎯 ${S.t.patterns}</h3><div class="card"><div class="pat">${U.patterns.map(p=>`<div class="p"><div class="q">${p[0]}</div><div class="a">${p[1]}</div></div>`).join('')}</div></div>
+ <h3 style="margin-top:22px;color:#fff">🗓️ ${S.t.plan}</h3><div class="card"><ol class="plan">${U.plan.map(p=>`<li><div>${p}</div></li>`).join('')}</ol></div>
+</section>
+<footer>${S.footer}</footer></div>`;
+app.innerHTML=h;
+app.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+app.querySelectorAll('.donebtn').forEach(b=>b.onclick=()=>{const id=b.dataset.id;done[id]=!done[id];store.set('done_'+UNIT.id,done);b.classList.toggle('on',!!done[id]);b.textContent=done[id]?S.t.doneOn:S.t.doneOff;const a=app.querySelector(`.lmap a[data-id="${id}"]`);if(a)a.classList.toggle('done',!!done[id]);});
+$('#openAll').onclick=()=>{const all=[...app.querySelectorAll('details.st')];const anyClosed=all.some(d=>!d.open);all.forEach(d=>d.open=anyClosed);$('#openAll').textContent=anyClosed?S.t.closeAll:S.t.openAll};
+$('#printBtn').onclick=()=>{app.querySelectorAll('details.st').forEach(d=>d.open=true);window.print()};
+app.querySelectorAll('.labwrap').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open||d.dataset.init)return;d.dataset.init=1;d.querySelectorAll('.lab').forEach(box=>{const L=LESSONS.find(l=>l.id===box.dataset.l);LABS[box.dataset.lab]&&LABS[box.dataset.lab](box,L)})}));
+app.querySelectorAll('.subnav a,.lmap a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+const ej=$('#examJump');if(ej)ej.onclick=()=>{const t=document.querySelector('#EXAM');if(t)t.scrollIntoView({behavior:'smooth'})};
+/* ===== Question bank engine (practice + exams) ===== */
+const QAR=T.lang==='ar';
+const QS=QAR?{think:'فكّر الأول… وبعدين افتح الحل وقارن بطريقتك.',examples:'أمثلة محلولة (فكّر الأول)',practice:'تدريبات الدرس — جاوب وصحّح فورًا',practiceHint:'اختر/اكتب إجابتك الأول، وبعدين دوس «تحقق». الإجابة الصحيحة مش باينة قبل ما تجاوب.',exam:'امتحان الدرس',chapterExam:'امتحان شامل على الوحدة',start:'ابدأ الامتحان',submit:'سلّم وصحّح',submitAnyway:'سلّم برضه',unanswered:'في أسئلة لسه من غير إجابة:',check:'تحقق',retry:'حاول تاني',pickFirst:'اختار أو اكتب إجابة الأول.',correct:'إجابة صحيحة ✔',wrong:'إجابة خاطئة ✘',partial:'إجابة جزئية ◐',rightIs:'الإجابة الصحيحة:',yourScore:'درجتك',report:'تقرير النتيجة',byLesson:'حسب الدرس',byType:'حسب نوع السؤال',weak:'نقاط تحتاج مراجعة:',allGood:'ممتاز — مفيش نقطة ضعف واضحة في المحاولة دي.',mistakes:'تدرّب على أخطائي',newTry:'محاولة جديدة (أسئلة وإجابات مخلوطة)',best:'أفضل درجة محفوظة على جهازك:',noMistakes:'مفيش أخطاء تتدرّب عليها 🎉',marks:'درجة',q:'سؤال',of:'من',choose:'اختر…',typeAns:'اكتب إجابتك هنا',size:'عدد الأسئلة',all:'الكل',review:'راجع الإجابات تحت — الصح متعلّم بالأخضر وغلطك بالأحمر.',coverage:'التغطية: الوحدات 1 و2 و3 و6 و7 فقط — الوحدتان 4 و5 ملغيتان وغير موجودتين هنا.',examHint:'الإجابات مخلوطة ومواضع الصحيحة متوازنة، والتصحيح فوري بعد التسليم.'}
+:{think:'Think first… then open the solution and compare with your method.',examples:'Worked examples (think first)',practice:'Lesson practice — answer, then check instantly',practiceHint:'Choose/type your answer first, then press Check. The correct answer stays hidden until you answer.',exam:'Lesson exam',chapterExam:'Full chapter exam',start:'Start exam',submit:'Submit & mark',submitAnyway:'Submit anyway',unanswered:'Some questions are still unanswered:',check:'Check',retry:'Try again',pickFirst:'Choose or type an answer first.',correct:'Correct ✔',wrong:'Wrong ✘',partial:'Partially correct ◐',rightIs:'Correct answer:',yourScore:'Your score',report:'Result report',byLesson:'By lesson',byType:'By question type',weak:'Needs revision:',allGood:'Excellent — no clear weak area in this attempt.',mistakes:'Practice my mistakes',newTry:'New attempt (reshuffled)',best:'Best score saved on this device:',noMistakes:'No mistakes to practise 🎉',marks:'marks',q:'Question',of:'of',choose:'Choose…',typeAns:'Type your answer here',size:'Number of questions',all:'All',review:'Review below — correct answers are green, your mistakes are red.',coverage:'Coverage: Chapters 1, 2, 3, 6 and 7 only — Chapters 4 and 5 are cancelled and not included.',examHint:'Options are shuffled with balanced correct-answer positions; marking is instant on submit.'};
+/*QPURE*/
+function qNorm(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[.,;:!?؟،؛"'«»()\[\]{}_\-\/\\|]/g,' ').replace(/\s+/g,' ').trim()}
+function qMarks(q){return q.m||(q.t==='match'?(q.pairs?q.pairs.length:1):1)}
+function qShuffle(a,rnd){a=a.slice();rnd=rnd||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function qPrepare(list,rnd){
+  rnd=rnd||Math.random;
+  const order={mcq:0,tf:1,fill:2,match:3};
+  const sorted=list.slice().sort((a,b)=>(order[a.t]-order[b.t]));
+  let mcqCount=0;const offset=Math.floor(rnd()*4);
+  return sorted.map(src=>{
+    const q=Object.assign({},src);
+    if(q.t==='mcq'){
+      const correct=q.o[q.a];
+      const distractors=qShuffle(q.o.filter((_,i)=>i!==q.a),rnd);
+      const target=(offset+mcqCount)%q.o.length;mcqCount++;
+      const opts=[];let d=0;
+      for(let i=0;i<q.o.length;i++)opts.push(i===target?correct:distractors[d++]);
+      q.opts=opts;q.correctIndex=target;
+    }
+    if(q.t==='match'){q.rights=qShuffle(q.pairs.map(p=>p[1]),rnd)}
+    if(q.t==='fill'&&q.bank){q.bankShuffled=qShuffle(q.bank,rnd)}
+    return q;
+  });
+}
+function qGrade(q,ans){
+  const total=qMarks(q);
+  if(q.t==='mcq'){const ok=ans===q.correctIndex;return{score:ok?total:0,total,ok,answered:ans!=null}}
+  if(q.t==='tf'){const ok=ans===q.a;return{score:ok?total:0,total,ok,answered:ans!=null}}
+  if(q.t==='fill'){
+    const given=qNorm(ans);
+    if(!given)return{score:0,total,ok:false,answered:false};
+    const variants=(Array.isArray(q.a)?q.a:[q.a]).map(qNorm);
+    let ok=variants.indexOf(given)>=0;
+    if(!ok){const num=s=>{const n=Number(String(s).replace(/,/g,''));return isNaN(n)?null:n};const g=num(given);if(g!=null)ok=variants.some(v=>num(v)===g)}
+    return{score:ok?total:0,total,ok,answered:true};
+  }
+  if(q.t==='match'){
+    const arr=Array.isArray(ans)?ans:[];
+    let right=0,answered=0;
+    q.pairs.forEach((p,i)=>{if(arr[i])answered++;if(arr[i]===p[1])right++});
+    const score=Math.round((right/q.pairs.length)*total*100)/100;
+    return{score,total,ok:right===q.pairs.length,partial:right>0&&right<q.pairs.length,answered:answered>0,answeredAll:answered===q.pairs.length};
+  }
+  return{score:0,total,ok:false,answered:false};
+}
+function qRightText(q){
+  if(q.t==='mcq')return q.opts?q.opts[q.correctIndex]:q.o[q.a];
+  if(q.t==='tf')return q.a?(QAR?'صح ✓':'True ✓'):(QAR?'خطأ ✗':'False ✗');
+  if(q.t==='fill')return (Array.isArray(q.a)?q.a[0]:q.a);
+  if(q.t==='match')return q.pairs.map(p=>p[0]+' ← '+p[1]).join(' · ');
+  return '';
+}
+/*/QPURE*/
+function qCardHTML(q,i,totalN){
+  const kind=(T.kinds&&T.kinds[q.t])||q.t;
+  let body='';
+  if(q.t==='mcq'){
+    body='<div class="opts" role="group">'+q.opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span class="l">'+LET[k]+'</span><span>'+o+'</span></button>').join('')+'</div>';
+  }else if(q.t==='tf'){
+    body='<div class="opts tf"><button type="button" class="opt" data-k="true"><span>'+(QAR?'صح':'True')+' ✓</span></button><button type="button" class="opt" data-k="false"><span>'+(QAR?'خطأ':'False')+' ✗</span></button></div>';
+  }else if(q.t==='fill'){
+    body='<div class="fillin"><input type="text" autocomplete="off" placeholder="'+QS.typeAns+'" aria-label="'+QS.typeAns+'"></div>'+(q.bankShuffled?'<div class="chips">'+q.bankShuffled.map(b=>'<button type="button" class="chip qchip">'+esc(b)+'</button>').join('')+'</div>':'');
+  }else if(q.t==='match'){
+    body=q.pairs.map((p,r)=>'<div class="mrow"><span>'+p[0]+'</span><select data-r="'+r+'" aria-label="'+esc(p[0])+'"><option value="">'+QS.choose+'</option>'+q.rights.map(x=>'<option value="'+esc(x)+'">'+x+'</option>').join('')+'</select></div>').join('');
+  }
+  return '<article class="qcard" data-i="'+i+'"><div class="qhead"><span class="qnum">'+QS.q+' '+(i+1)+' '+QS.of+' '+totalN+'</span><span class="qkind">'+kind+'</span><span class="qmarks">'+qMarks(q)+' '+QS.marks+'</span>'+(q.lessonTitle?'<span class="qkind">'+esc(q.lessonId+' · '+q.lessonTitle)+'</span>':'')+'</div><p class="qtext">'+q.q+'</p>'+body+'<div class="qfb" aria-live="polite"></div></article>';
+}
+function qReadAnswer(card,q){
+  if(q.t==='mcq'){const s=card.querySelector('.opt.sel');return s?+s.dataset.k:null}
+  if(q.t==='tf'){const s=card.querySelector('.opt.sel');return s?s.dataset.k==='true':null}
+  if(q.t==='fill'){return card.querySelector('input').value}
+  if(q.t==='match'){return q.pairs.map((_,r)=>card.querySelector('select[data-r="'+r+'"]').value)}
+  return null;
+}
+function qMarkCard(card,q,res){
+  card.classList.add(res.ok?'qok':(res.partial?'qpart':'qno'));
+  if(q.t==='mcq'||q.t==='tf'){
+    const correctK=q.t==='mcq'?String(q.correctIndex):String(q.a);
+    card.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===correctK)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('no')});
+  }
+  if(q.t==='fill'){const inp=card.querySelector('input');inp.disabled=true;inp.classList.add(res.ok?'ok':'no');card.querySelectorAll('.qchip').forEach(c=>c.disabled=true)}
+  if(q.t==='match'){card.querySelectorAll('select').forEach((s,r)=>{s.disabled=true;s.classList.add(s.value===q.pairs[r][1]?'ok':'no')})}
+  const fb=card.querySelector('.qfb');
+  fb.innerHTML='<div class="fb '+(res.ok?'ok':'no')+'"><b>'+(res.ok?QS.correct:(res.partial?QS.partial:QS.wrong))+'</b> ('+res.score+'/'+res.total+')'+(res.ok?'':'<span class="ex2">'+QS.rightIs+' <b>'+qRightText(q)+'</b></span>')+(q.e?'<span class="ex2">💡 '+q.e+'</span>':'')+'</div>';
+}
+function qWireCard(card,q,onChange){
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{card.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(onChange)onChange()});
+  card.querySelectorAll('.qchip').forEach(c=>c.onclick=()=>{card.querySelector('input').value=c.textContent;if(onChange)onChange()});
+  const inp=card.querySelector('input');if(inp)inp.oninput=()=>{if(onChange)onChange()};
+  card.querySelectorAll('select').forEach(s=>s.onchange=()=>{if(onChange)onChange()});
+}
+function initPractice(box,lesson){
+  const list=qPrepare((lesson.practice||[]).map(q=>Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title})));
+  box.innerHTML='<p class="muted">'+QS.practiceHint+'</p>'+list.map((q,i)=>qCardHTML(q,i,list.length)+'<div class="qctl"><button type="button" class="btn sm qcheck" data-i="'+i+'">'+QS.check+'</button><button type="button" class="btn sm ghost qretry" data-i="'+i+'" hidden>'+QS.retry+'</button></div>').join('');
+  list.forEach((q,i)=>{
+    const card=box.querySelector('.qcard[data-i="'+i+'"]');
+    qWireCard(card,q);
+    const checkBtn=box.querySelector('.qcheck[data-i="'+i+'"]'),retryBtn=box.querySelector('.qretry[data-i="'+i+'"]');
+    checkBtn.onclick=()=>{
+      const ans=qReadAnswer(card,q);const res=qGrade(q,ans);
+      if(!res.answered){card.querySelector('.qfb').innerHTML='<div class="fb no">'+QS.pickFirst+'</div>';return}
+      qMarkCard(card,q,res);checkBtn.hidden=true;retryBtn.hidden=false;
+    };
+    retryBtn.onclick=()=>initPractice(box,lesson);
+  });
+}
+function initExam(box,pool,examId,title,allowSize){
+  const best=store.get('best_'+examId,null);
+  box.innerHTML='<div class="examhead"><div><b>'+title+'</b><div class="muted">'+pool.length+' '+QS.q+' · '+QS.examHint+'</div>'+(best?'<div class="muted">'+QS.best+' '+best+'</div>':'')+'</div>'
+    +(allowSize?'<label>'+QS.size+' <select class="qsize"><option value="10">10</option><option value="20" selected>20</option><option value="0">'+QS.all+' ('+pool.length+')</option></select></label>':'')
+    +'<button type="button" class="btn qstart">'+QS.start+'</button></div><div class="qbody"></div>';
+  box.querySelector('.qstart').onclick=()=>{
+    let chosen=pool;
+    if(allowSize){
+      const n=+box.querySelector('.qsize').value;
+      if(n>0&&n<pool.length){
+        const byLesson={};pool.forEach(q=>{(byLesson[q.lessonId]=byLesson[q.lessonId]||[]).push(q)});
+        Object.keys(byLesson).forEach(k=>byLesson[k]=qShuffle(byLesson[k]));
+        chosen=[];let added=true;
+        while(chosen.length<n&&added){added=false;for(const k of Object.keys(byLesson)){if(byLesson[k].length&&chosen.length<n){chosen.push(byLesson[k].pop());added=true}}}
+      }
+    }
+    runExam(box,chosen,examId,title,allowSize,pool);
+  };
+}
+function runExam(box,pool,examId,title,allowSize,fullPool){
+  const list=qPrepare(pool);
+  const body=box.querySelector('.qbody')||box;
+  body.innerHTML=list.map((q,i)=>qCardHTML(q,i,list.length)).join('')
+    +'<div class="qctl stickyctl"><span class="qprog muted"></span><button type="button" class="btn qsubmit">'+QS.submit+'</button></div><div class="qreport" aria-live="polite"></div>';
+  const cards=list.map((q,i)=>body.querySelector('.qcard[data-i="'+i+'"]'));
+  const prog=body.querySelector('.qprog');
+  const updateProg=()=>{const done=list.filter((q,i)=>qGrade(q,qReadAnswer(cards[i],q)).answered).length;prog.textContent=done+'/'+list.length};
+  list.forEach((q,i)=>qWireCard(cards[i],q,updateProg));updateProg();
+  body.scrollIntoView({behavior:'smooth',block:'start'});
+  let warned=false;
+  body.querySelector('.qsubmit').onclick=()=>{
+    const results=list.map((q,i)=>qGrade(q,qReadAnswer(cards[i],q)));
+    const unanswered=results.filter(r=>!r.answered).length;
+    const btn=body.querySelector('.qsubmit');
+    if(unanswered&&!warned){warned=true;prog.textContent=QS.unanswered+' '+unanswered;btn.textContent=QS.submitAnyway;return}
+    btn.disabled=true;
+    list.forEach((q,i)=>qMarkCard(cards[i],q,results[i]));
+    const score=Math.round(results.reduce((s,r)=>s+r.score,0)*100)/100;
+    const total=results.reduce((s,r)=>s+r.total,0);
+    const pct=total?Math.round(score/total*100):0;
+    const grade=pct>=90?T.g1:pct>=75?T.g2:pct>=50?T.g3:T.g4;
+    const prevBest=store.get('best_'+examId,null);
+    const bestText=score+'/'+total+' ('+pct+'%)';
+    if(!prevBest||pct>parseInt((String(prevBest).match(/\((\d+)%\)/)||[])[1]||-1))store.set('best_'+examId,bestText);
+    const group=keyFn=>{const g={};list.forEach((q,i)=>{const k=keyFn(q);g[k]=g[k]||{s:0,t:0};g[k].s+=results[i].score;g[k].t+=results[i].total});return g};
+    const byLesson=group(q=>q.lessonId+' · '+q.lessonTitle);
+    const byType=group(q=>(T.kinds&&T.kinds[q.t])||q.t);
+    const table=(obj)=>'<div class="scroll"><table class="tbl"><tbody>'+Object.keys(obj).map(k=>{const v=obj[k];const p=v.t?Math.round(v.s/v.t*100):0;return '<tr><td>'+esc(k)+'</td><td class="mono">'+(Math.round(v.s*100)/100)+'/'+v.t+'</td><td><span class="bar"><i style="width:'+p+'%"></i></span> '+p+'%</td></tr>'}).join('')+'</tbody></table></div>';
+    const weak=Object.keys(byLesson).filter(k=>byLesson[k].t&&byLesson[k].s/byLesson[k].t<0.7);
+    const wrong=list.filter((q,i)=>!results[i].ok);
+    const rep=body.querySelector('.qreport');
+    rep.innerHTML='<div class="report"><h3>📊 '+QS.report+'</h3><p class="bigscore">'+QS.yourScore+': <b>'+score+' / '+total+'</b> ('+pct+'%)</p><p>'+(grade||'')+'</p>'
+      +'<h4>'+QS.byLesson+'</h4>'+table(byLesson)+'<h4>'+QS.byType+'</h4>'+table(byType)
+      +'<p>'+(weak.length?'<b>'+QS.weak+'</b> '+weak.map(esc).join(' · '):QS.allGood)+'</p><p class="muted">'+QS.review+'</p>'
+      +'<div class="qctl">'+(wrong.length?'<button type="button" class="btn acc qmistakes">'+QS.mistakes+' ('+wrong.length+')</button>':'<span>'+QS.noMistakes+'</span>')
+      +'<button type="button" class="btn ghost qagain">'+QS.newTry+'</button></div></div>';
+    rep.scrollIntoView({behavior:'smooth',block:'start'});
+    const again=rep.querySelector('.qagain');
+    if(again)again.onclick=()=>initExam(box,fullPool||pool,examId,title,allowSize);
+    const mist=rep.querySelector('.qmistakes');
+    if(mist)mist.onclick=()=>{const src=wrong.map(q=>{const c=Object.assign({},q);delete c.opts;delete c.correctIndex;delete c.rights;delete c.bankShuffled;return c});runExam(box,src,examId+'_mistakes',QS.mistakes,false,src)};
+  };
+}
+app.querySelectorAll('.exbtn').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling;const open=d.hidden;d.hidden=!open;b.textContent=open?T.hideSol:T.showSol});
+LESSONS.forEach(lesson=>{
+  const p=app.querySelector('[data-practice="'+lesson.id+'"]');if(p)initPractice(p,lesson);
+  const e=app.querySelector('[data-lexam="'+lesson.id+'"]');
+  if(e)initExam(e,(lesson.quiz||[]).map(q=>Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title})),'lesson_'+UNIT.id+'_'+lesson.id,QS.exam+' — '+lesson.id+' '+lesson.title,false);
+});
+const chapterBox=app.querySelector('#chapterExam');
+if(chapterBox){
+  const pool=[];LESSONS.forEach(lesson=>(lesson.quiz||[]).forEach(q=>pool.push(Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title}))));
+  initExam(chapterBox,pool,'chapter_'+UNIT.id,QS.chapterExam+' — '+UNIT.tag+' '+UNIT.name,true);
+}
+/* ===== /Question bank engine ===== */
+
+const LABS={
+ units(box){
+  box.innerHTML=`<h3>${T.w.unitsT}</h3><div class="row"><label>${T.w.nbits}</label><input id="nb" type="number" min="1" max="64" value="3"></div><div class="out" id="nbo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.convT}</h3><div class="row"><input id="uv" type="number" value="2" min="0"><select id="uf">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='MB'?'selected':''}>${u}</option>`).join('')}</select> → <select id="ut">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='KB'?'selected':''}>${u}</option>`).join('')}</select></div><div class="out" id="uo"></div>`;
+  const f=()=>{const n=Math.max(1,Math.min(64,+$('#nb',box).value||1));let ex='';if(n<=4){const all=[];for(let i=0;i<2**n;i++)all.push(i.toString(2).padStart(n,'0'));ex=`<div class="mono" style="word-break:break-all">${all.join(', ')}</div>`}
+   $('#nbo',box).innerHTML=`${T.w.possib}: <span class="mono">2<sup>${n}</sup> = ${(2n**BigInt(n)).toLocaleString('en')}</span>${ex}`;
+   const v=+$('#uv',box).value||0, U=['bit','B','KB','MB','GB','TB'];const toBits=(x,u)=>u==='bit'?x:x*8*1024**(U.indexOf(u)-1);
+   const fu=$('#uf',box).value,tu=$('#ut',box).value;const r=toBits(v,fu)/toBits(1,tu);
+   const a=U.indexOf(fu),b=U.indexOf(tu);let how='';
+   if(a>b) how=(a>=1&&b>=1)?`${v} × 1024${a-b>1?'<sup>'+(a-b)+'</sup>':''}`:(b===0?`${v} × ${a>1?'1024'+(a-1>1?'<sup>'+(a-1)+'</sup>':'')+' × ':''}8`:''); else if(a<b) how=(a>=1)?`${v} ÷ 1024${b-a>1?'<sup>'+(b-a)+'</sup>':''}`:`${v} ÷ 8${b>1?' ÷ 1024'+(b-1>1?'<sup>'+(b-1)+'</sup>':''):''}`;
+   $('#uo',box).innerHTML=`<div class="calcrow">${v} ${fu} = ${how?how+' = ':''}${(+r.toPrecision(10)).toLocaleString('en')} ${tu}</div>`};
+  box.querySelectorAll('input,select').forEach(e=>e.oninput=f);f();
+ },
+ bin(box){
+  box.innerHTML=`<h3>${T.w.binT}</h3><p class="muted">${T.w.binHint}</p><div class="bitrow" id="bits"></div><div class="out" id="bo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.d2bT}</h3><div class="row"><input id="dn" type="number" min="0" max="1023" value="13"><button class="btn sm" id="dgo">${T.w.convert}</button></div><div class="out" id="do"></div>`;
+  const N=8; let st=[0,0,0,0,1,1,0,1];
+  const draw=()=>{$('#bits',box).innerHTML=st.map((b,i)=>`<div class="bitbox"><button class="${b?'on':''}" data-i="${i}">${b}</button><small>2<sup>${N-1-i}</sup>=${2**(N-1-i)}</small></div>`).join('');
+   box.querySelectorAll('#bits button').forEach(x=>x.onclick=()=>{st[+x.dataset.i]^=1;draw()});
+   const terms=st.map((b,i)=>b?2**(N-1-i):0).filter(x=>x);const v=terms.reduce((a,b)=>a+b,0);
+   $('#bo',box).innerHTML=`<div class="calcrow">${st.join('')}<sub>(2)</sub> = ${terms.length?terms.join(' + '):'0'} = <b>${v}</b><sub>(10)</sub></div>`};
+  draw();
+  const go=()=>{let n=Math.max(0,Math.floor(+$('#dn',box).value||0));const rows=[];let x=n;if(x===0)rows.push([0,0,0]);while(x>0){rows.push([x,Math.floor(x/2),x%2]);x=Math.floor(x/2)}
+   const res=rows.map(r=>r[2]).reverse().join('');
+   $('#do',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.num}</th><th>÷ 2</th><th>${T.w.quot}</th><th>${T.w.rem}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>÷ 2</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div><p>${T.w.readUp}</p><div class="calcrow">${n}<sub>(10)</sub> = <b>${res}</b><sub>(2)</sub></div>`};
+  $('#dgo',box).onclick=go;$('#dn',box).oninput=go;go();
+ },
+ hex(box){
+  box.innerHTML=`<h3>${T.w.hexT}</h3><div class="row"><select id="hf"><option value="16">${T.w.fromHex}</option><option value="2">${T.w.fromBin}</option><option value="10">${T.w.fromDec}</option></select><input id="hv" value="C6"><button class="btn sm" id="hg">${T.w.convert}</button></div><div class="out" id="ho"></div>`;
+  const go=()=>{const base=+$('#hf',box).value;const raw=$('#hv',box).value.trim().toUpperCase();const ok={16:/^[0-9A-F]+$/,2:/^[01]+$/,10:/^[0-9]+$/}[base];
+   if(!ok.test(raw)){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalid}</span>`;return}
+   const v=parseInt(raw,base); if(v>65535){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.tooBig}</span>`;return}
+   let bin=v.toString(2);while(bin.length%4)bin='0'+bin;const groups=bin.match(/.{4}/g);const hex=v.toString(16).toUpperCase();
+   let html=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.group}</th>${groups.map(g=>`<td class="mono">${g}</td>`).join('')}</tr><tr><th>Hex</th>${groups.map(g=>`<td class="mono"><b>${parseInt(g,2).toString(16).toUpperCase()}</b></td>`).join('')}</tr></table></div>`;
+   const terms=[...bin].reverse().map((b,i)=>b==='1'?`2<sup>${i}</sup>`:null).filter(Boolean).reverse();
+   html+=`<div class="calcrow">Binary: ${groups.join(' ')}<sub>(2)</sub>\nHex: <b>${hex}</b><sub>(16)</sub>\nDecimal: ${terms.join(' + ')||'0'} = <b>${v}</b><sub>(10)</sub></div>`;
+   $('#ho',box).innerHTML=html};
+  $('#hg',box).onclick=go;$('#hv',box).oninput=go;$('#hf',box).onchange=go;go();
+ },
+ ascii(box){
+  box.innerHTML=`<h3>${T.w.asciiT}</h3><div class="row"><input id="av" value="Hello" maxlength="12" style="max-width:260px"></div><div class="out" id="ao"></div>`;
+  const go=()=>{const s=[...$('#av',box).value];if(!s.length){$('#ao',box).innerHTML='';return}
+   $('#ao',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.ch}</th>${s.map(c=>`<td class="mono"><b>${c===' '?'SP':esc(c)}</b></td>`).join('')}</tr><tr><th>Binary</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(2).padStart(8,'0'):'—'}</td>`}).join('')}</tr><tr><th>Hex</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(16).toUpperCase().padStart(2,'0'):'U+'+n.toString(16).toUpperCase()}</td>`}).join('')}</tr><tr><th>Dec</th>${s.map(c=>`<td class="mono">${c.codePointAt(0)}</td>`).join('')}</tr></table></div>${s.some(c=>c.codePointAt(0)>127)?`<p style="color:var(--warn)">${T.w.notAscii}</p>`:''}<p class="muted">${T.w.asciiTip}</p>`};
+  $('#av',box).oninput=go;go();
+ },
+ binadd(box){
+  box.innerHTML=`<h3>${T.w.addT}</h3><div class="row"><input id="a1" value="0101"><select id="op"><option>+</option><option>−</option></select><input id="a2" value="1001"><button class="btn sm" id="ag">${T.w.calc}</button></div><div class="out" id="ao2"></div>`;
+  const go=()=>{let a=$('#a1',box).value.trim(),b=$('#a2',box).value.trim(),op=$('#op',box).value;
+   if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#ao2',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');
+   if(op==='+'){let c=0,res='',car=[' '];for(let i=n-1;i>=0;i--){const s=+a[i]+ +b[i]+c;res=(s%2)+res;c=s>1?1:0;car.unshift(c?'1':' ')}if(c)res='1'+res;
+    const W=res.length;const carry=car.join('').slice(-W-1,-1).padStart(W,' ');
+    $('#ao2',box).innerHTML=`<div class="calcrow"><span style="color:var(--warn)">${carry}</span>  ← ${T.w.carry}\n${a.padStart(W,' ')}\n+${b.padStart(W-1,' ')}\n${'—'.repeat(W)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} + ${parseInt(b,2)} = ${parseInt(res,2)}</p>`;
+   } else { const x=parseInt(a,2),y=parseInt(b,2); if(y>x){$('#ao2',box).innerHTML=`<span style="color:var(--warn)">${T.w.negNote}</span>`;return}
+    const res=(x-y).toString(2).padStart(n,'0');
+    $('#ao2',box).innerHTML=`<div class="calcrow">${a}\n−${b.padStart(n-1,' ')}\n${'—'.repeat(n)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${x} − ${y} = ${x-y} · ${T.w.borrowTip}</p>`;}
+  };
+  $('#ag',box).onclick=go;box.querySelectorAll('input,select').forEach(e=>e.oninput=go);go();
+ },
+ comp(box){
+  box.innerHTML=`<h3>${T.w.compT}</h3><div class="row"><input id="cv" value="0101"><button class="btn sm" id="cg">${T.w.calc}</button></div><div class="out" id="co"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.subT}</h3><div class="row"><input id="s1" value="1000"> − <input id="s2" value="0111"><button class="btn sm" id="sg">${T.w.calc}</button></div><div class="out" id="so"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.tenT}</h3><div class="row"><input id="tv" value="635" type="number" min="1"><button class="btn sm" id="tg">${T.w.calc}</button></div><div class="out" id="to"></div>`;
+  const inv=s=>[...s].map(c=>c==='1'?'0':'1').join('');
+  const two=s=>{const n=s.length;return ((parseInt(inv(s),2)+1)%(2**n)).toString(2).padStart(n,'0')};
+  const c=()=>{const v=$('#cv',box).value.trim();if(!/^[01]{1,12}$/.test(v)){$('#co',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   $('#co',box).innerHTML=`<div class="calcrow">${T.w.orig}:   ${v}\n${T.w.invert}:  ${inv(v)}   (1's)\n${T.w.plus1}:  <b>${two(v)}</b>   (2's)</div>`};
+  const s=()=>{let a=$('#s1',box).value.trim(),b=$('#s2',box).value.trim();if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#so',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');const cb=two(b);const sum=(parseInt(a,2)+parseInt(cb,2)).toString(2);
+   const fin=sum.length>n?sum.slice(-n):sum.padStart(n,'0');
+   $('#so',box).innerHTML=`<div class="calcrow">1) 2's(${b}) = ${cb}\n2) ${a} + ${cb} = ${sum}\n3) ${sum.length>n?T.w.ignore+' → ':''}<b>${fin}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} − ${parseInt(b,2)} = ${parseInt(a,2)-parseInt(b,2)}${parseInt(a,2)<parseInt(b,2)?' · '+T.w.negNote2:''}</p>`};
+  const t=()=>{const v=String(Math.abs(Math.floor(+$('#tv',box).value||0)));const p=10**v.length;const nine=[...v].map(d=>9-d).join('');
+   $('#to',box).innerHTML=`<div class="calcrow">9's(${v}) = ${nine}\n10's(${v}) = ${nine} + 1 = <b>${p-v}</b>\n${T.w.check}: ${v} + ${p-v} = ${p}</div>`};
+  $('#cg',box).onclick=c;$('#cv',box).oninput=c;$('#sg',box).onclick=s;$('#s1',box).oninput=s;$('#s2',box).oninput=s;$('#tg',box).onclick=t;$('#tv',box).oninput=t;c();s();t();
+ },
+ img(box){
+  box.innerHTML=`<h3>${T.w.imgT}</h3><div class="row"><label>${T.w.w}</label><input id="iw" type="number" value="640"><label>${T.w.h}</label><input id="ih" type="number" value="480"><label>${T.w.bpp}</label><select id="ib">${[1,2,4,8,16,24,32].map(b=>`<option ${b===24?'selected':''}>${b}</option>`).join('')}</select></div><div class="out" id="io"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.pixT}</h3><div class="row"><label>${T.w.res}</label><select id="pr"><option value="4">4×4</option><option value="8" selected>8×8</option><option value="16">16×16</option></select><label>${T.w.grad}</label><select id="pg"><option value="1">1 bit (2)</option><option value="2" selected>2 bit (4)</option><option value="3">3 bit (8)</option><option value="8">8 bit (256)</option></select></div><div id="pix"></div><p class="muted" style="text-align:center">${T.w.pixHint}</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.rgbT}</h3><div class="row"><label style="color:#e33">R</label><input type="range" id="r" min="0" max="255" value="255"><label style="color:#2a2">G</label><input type="range" id="g" min="0" max="255" value="200"><label style="color:#36f">B</label><input type="range" id="b" min="0" max="255" value="0"></div><div class="row" style="justify-content:center"><div id="sw" style="width:90px;height:60px;border-radius:12px;border:1px solid var(--line)"></div><div class="mono" id="rgbo"></div></div>`;
+  const f=()=>{const w=+$('#iw',box).value||0,h=+$('#ih',box).value||0,b=+$('#ib',box).value;const bits=w*h*b,B=bits/8;
+   $('#io',box).innerHTML=`<div class="calcrow">${w} × ${h} × ${b} = ${bits.toLocaleString('en')} bit\n÷ 8 = ${B.toLocaleString('en')} B\n÷ 1024 = ${(+(B/1024).toFixed(2)).toLocaleString('en')} KB\n÷ 1024 = <b>${(+(B/1048576).toFixed(3)).toLocaleString('en')} MB</b></div><p class="muted" style="text-align:center">${T.w.levels}: 2<sup>${b}</sup> = ${(2**b).toLocaleString('en')}</p>`};
+  const p=()=>{const n=+$('#pr',box).value,g=+$('#pg',box).value,L=2**g;let cells='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const cx=(x+.5)/n-.5,cy=(y+.5)/n-.5;const v=Math.max(0,1-Math.hypot(cx,cy)*1.7);const q=Math.round(v*(L-1))/(L-1);const c=Math.round(q*255);cells+=`<i style="background:rgb(${c},${Math.round(c*.85)},${255-c})"></i>`}
+   const sz=Math.max(8,Math.floor(176/n));$('#pix',box).innerHTML=`<div class="pixgrid" style="grid-template-columns:repeat(${n},${sz}px)">${cells}</div>`;box.querySelectorAll('.pixgrid i').forEach(i=>{i.style.width=sz+'px';i.style.height=sz+'px'})};
+  const c=()=>{const r=+$('#r',box).value,g=+$('#g',box).value,b=+$('#b',box).value;$('#sw',box).style.background=`rgb(${r},${g},${b})`;$('#rgbo',box).innerHTML=`R=${r} G=${g} B=${b}<br>#${[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()} · 24-bit`};
+  box.querySelectorAll('#iw,#ih,#ib').forEach(e=>e.oninput=f);box.querySelectorAll('#pr,#pg').forEach(e=>e.onchange=p);box.querySelectorAll('input[type=range]').forEach(e=>e.oninput=c);f();p();c();
+ },
+ gates(box){
+  box.innerHTML=`<h3>${T.w.gateT}</h3><div class="row"><select id="gt"><option>AND</option><option>OR</option><option>NOT</option><option value="HA">Half Adder</option></select></div><div class="gate" id="gv"></div><div class="out"><div class="scroll" id="tt"></div></div>`;
+  let A=0,B=0;
+  const fn={AND:(a,b)=>[a&b],OR:(a,b)=>[a|b],NOT:a=>[a^1],HA:(a,b)=>[a&b,a^b]};
+  const draw=()=>{const g=$('#gt',box).value;const out=fn[g](A,B);const one=g==='NOT';
+   $('#gv',box).innerHTML=`<div style="display:flex;flex-direction:column;gap:8px"><button class="tog ${A?'on':''}" id="tA">A=${A}</button>${one?'':`<button class="tog ${B?'on':''}" id="tB">B=${B}</button>`}</div>
+   <div style="font:700 20px 'JetBrains Mono',monospace;padding:14px 18px;border:3px solid var(--pri);border-radius:${g==='OR'?'50% 40% 40% 50%':'12px 40px 40px 12px'};min-width:110px;text-align:center">${g==='HA'?'HALF<br>ADDER':g}</div>
+   <div style="display:flex;flex-direction:column;gap:8px;align-items:center">${g==='HA'?`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>C (carry)</small><div class="led ${out[1]?'on':''}">${out[1]}</div><small>S (sum)</small>`:`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>X</small>`}</div>`;
+   $('#tA',box).onclick=()=>{A^=1;draw()}; if(!one) $('#tB',box).onclick=()=>{B^=1;draw()};
+   const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+   $('#tt',box).innerHTML=`<table class="tbl" style="direction:ltr"><tr><th>A</th>${one?'':'<th>B</th>'}${g==='HA'?'<th>C</th><th>S</th>':'<th>X</th>'}</tr>${rows.map(r=>{const o=fn[g](...r);const cur=r[0]===A&&(one||r[1]===B);return `<tr style="${cur?'background:var(--warn2)':''}">${r.map(x=>`<td>${x}</td>`).join('')}${o.map(x=>`<td><b>${x}</b></td>`).join('')}</tr>`}).join('')}</table><p class="muted">${T.w.gateTip[g]}</p>`};
+  $('#gt',box).onchange=draw;draw();
+ },
+ sort(box,L){ const D=L.sort; let i=0,score=0; const order=shuffle(D.items);
+  box.innerHTML=`<h3>${D.title}</h3><p class="muted">${T.w.sortHint}</p><div class="out" id="sq"></div>`;
+  const draw=()=>{ if(i>=order.length){$('#sq',box).innerHTML=`<h3>${T.w.sortDone} ${score}/${order.length}</h3><button class="btn sm" id="again">${T.newTry}</button>`;$('#again',box).onclick=()=>LABS.sort(box,L);return}
+   const it=order[i];
+   $('#sq',box).innerHTML=`<p style="font-weight:700;font-size:18px">${i+1}/${order.length}: ${it[0]}</p><div class="opts">${D.cats.map((c,k)=>`<button class="opt" data-k="${k}"><span class="l">${LET[k]}</span>${c}</button>`).join('')}</div><div id="sf"></div>`;
+   box.querySelectorAll('#sq .opt').forEach(b=>b.onclick=()=>{box.querySelectorAll('#sq .opt').forEach(x=>x.disabled=true);const ok=+b.dataset.k===it[1];if(ok)score++;b.classList.add(ok?'ok':'no');box.querySelectorAll('#sq .opt')[it[1]].classList.add('ok');
+     $('#sf',box).innerHTML=`${it[2]?`<div class="fb ${ok?'ok':'no'}"><span class="ex2">💡 ${it[2]}</span></div>`:''}<button class="btn sm" style="margin-top:10px">${T.w.nextQ}</button>`;$('#sf button',box).onclick=()=>{i++;draw()}})};
+  draw();
+ }
+};
+
+})();
+</script>
+</body>
+</html>

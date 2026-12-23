@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوحدة 6: تصميم المعلومات | ملخص البرمجة أولى ثانوي (عربي)</title>
+<meta name="description" content="برمجة أولى ثانوي — تغطية الوحدات 1 و2 و3 و6 و7 فقط؛ الوحدتان 4 و5 ملغيتان. شرح وتدريبات وامتحانات بتصحيح فوري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fc,#0b1020);--ink:light-dark(#152036,#e8edf7);--mut:light-dark(#56627a,#9aa7c0);
+--card:light-dark(#ffffff,#121a30);--line:light-dark(#dde3ef,#253154);
+--pri:light-dark(#3b4fd8,#7b8cff);--pri2:light-dark(#eef0ff,#1b2350);--acc:light-dark(#0f9d8a,#3fd8c0);--acc2:light-dark(#e3f7f3,#10302c);
+--warn:light-dark(#b86e00,#ffbf5a);--warn2:light-dark(#fff4e0,#33260f);
+--ok:light-dark(#18804a,#62d68f);--ok2:light-dark(#e5f6ec,#123222);--bad:light-dark(#c0362c,#ff8a80);--bad2:light-dark(#fdeceb,#3a1716);
+--hero1:#1b2559;--hero2:#3b4fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.3;margin:0 0 .4em}
+code,.mono{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:42px;padding:8px 16px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{background:var(--pri);color:#fff;font-weight:700}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:15px}
+.muted{color:var(--mut)}
+b,strong{color:light-dark(#2a3bb5,#a9b4ff)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.top .brand{font-family:sans-serif;font-weight:700;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);min-width:42px;padding:6px 10px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4.6vw,46px)}
+.hero p{max-width:40em;opacity:.95;margin:.3em 0}
+.hero b{color:#ffd27a}
+.hero .bits{position:absolute;inset:0;opacity:.09;font:14px/1.4 "JetBrains Mono",monospace;white-space:pre;overflow:hidden;pointer-events:none;direction:ltr}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative}
+.stat{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 16px}
+.stat strong{display:block;font-size:24px;color:#fff;font-family:sans-serif;line-height:1.2}
+.pbar{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:14px;max-width:420px}
+.pbar i{display:block;height:100%;background:#ffd27a;border-radius:9px;transition:width .4s}
+/* home list */
+.search{display:flex;gap:10px;margin:22px 0 8px}
+.search input{flex:1;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.unit{margin:26px 0}
+.unit h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.unit h2 .tag{background:var(--pri2);color:var(--pri);border-radius:10px;padding:2px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);transition:transform .15s,box-shadow .15s;position:relative}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(30,40,120,.45);border-color:var(--pri)}
+.lcard .num{font:700 14px "JetBrains Mono",monospace;color:var(--pri);background:var(--pri2);border-radius:8px;padding:1px 9px;align-self:flex-start}
+.lcard h3{font-size:18px;margin:2px 0 0}
+.lcard p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.6}
+.lcard .badge{position:absolute;top:12px;inset-inline-end:12px;font-size:13px;border-radius:9px;padding:1px 9px;font-weight:700}
+.badge.done{background:var(--ok2);color:var(--ok)}.badge.seen{background:var(--warn2);color:var(--warn)}
+/* lesson */
+.lhead{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:26px 0 22px}
+.lhead .crumb{opacity:.85;font-size:15px}
+.lhead h1{font-size:clamp(24px,4vw,38px);margin:.2em 0}
+.lhead p{margin:0;max-width:44em;opacity:.95}
+.subnav{position:sticky;top:58px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.subnav a:hover{border-color:var(--pri);color:var(--pri)}
+section.blk{margin:30px 0;scroll-margin-top:130px}
+section.blk>h2{font-size:24px;display:flex;align-items:center;gap:10px}
+section.blk>h2 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--pri2);color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;animation:pop .35s ease}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace}
+.step h3{font-size:19px;margin-bottom:.25em}
+.step p{margin:.3em 0}
+.step ul,.card ul{margin:.3em 0;padding-inline-start:1.3em}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:.5em 0;font-size:15.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--pri2);color:var(--pri)}
+.scroll{overflow-x:auto}
+/* key points */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.key{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:12px;padding:12px 16px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.flip{perspective:900px;height:150px;cursor:pointer;background:none;padding:0;border-radius:14px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:grid;place-items:center;text-align:center;overflow:auto}
+.flip .f{background:var(--pri);color:#fff;font:700 18px sans-serif}
+.flip .b{background:var(--card);border:2px solid var(--pri);color:var(--ink);transform:rotateY(180deg);font-size:14.5px;line-height:1.55}
+/* tips */
+.tips{display:grid;gap:12px}
+.tip{background:var(--warn2);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.tip .i{font-size:20px}
+.tip.trap{background:var(--bad2);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+/* examples */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.ex .q{font-weight:700}
+.ex .sol{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--acc2);border:1px dashed var(--acc)}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:14px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.qgh{font:700 19px sans-serif;color:var(--pri);margin:10px 0 -4px;border-bottom:2px solid var(--pri2);padding-bottom:4px}
+.qq .qt{font-weight:700;margin-bottom:8px;display:flex;gap:8px}
+.qq .qt .qn{flex:none;background:var(--pri2);color:var(--pri);border-radius:8px;padding:0 9px;font:700 15px "JetBrains Mono",monospace;height:28px;display:grid;place-items:center}
+.qq .kind{font-size:13px;color:var(--mut);font-weight:500;display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--ink);min-height:44px}
+.opt:hover{border-color:var(--pri)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:700}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.ok{border-color:var(--ok);background:var(--ok2)}
+.opt.no{border-color:var(--bad);background:var(--bad2)}
+.tf{display:flex;gap:10px}
+.tf .opt{flex:1;justify-content:center;font-weight:700}
+.fillin{display:flex;gap:8px;flex-wrap:wrap}
+.fillin input{flex:1;min-width:160px;padding:9px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fillin input.ok{border-color:var(--ok);background:var(--ok2)}.fillin input.no{border-color:var(--bad);background:var(--bad2)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:6px 0}
+.mrow select{padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.mrow select.ok{border-color:var(--ok)}.mrow select.no{border-color:var(--bad)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:11px;font-size:15.5px}
+.fb.ok{background:var(--ok2);color:var(--ok)}.fb.no{background:var(--bad2);color:var(--bad)}
+.fb .ex2{display:block;color:var(--ink);margin-top:3px}
+.qctl{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+/* exam */
+.examhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--pri2);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.result{background:var(--card);border:2px solid var(--pri);border-radius:18px;padding:20px;margin-top:16px;animation:pop .4s}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace}
+.rtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border-radius:999px;padding:2px 12px;font-size:14px;background:var(--pri2);color:var(--pri)}
+/* lab */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.lab input,.lab select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:"JetBrains Mono",monospace;direction:ltr;max-width:220px}
+.lab .out{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;border:1px dashed var(--line)}
+.bitrow{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:center;margin:8px 0}
+.bitbox{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bitbox button{width:44px;height:48px;padding:0;font:700 22px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.bitbox button.on{background:var(--acc);color:#fff}
+.bitbox small{font:12px "JetBrains Mono",monospace;color:var(--mut)}
+.gate{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}
+.led{width:64px;height:64px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace;transition:.2s}
+.led.on{background:#ffcc33;color:#3a2a00;box-shadow:0 0 22px #ffcc33}
+.tog{width:64px;height:64px;font:700 24px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.tog.on{background:var(--acc);color:#fff}
+.pixgrid{display:grid;gap:2px;direction:ltr;width:max-content;margin:8px auto}
+.pixgrid i{width:22px;height:22px;display:block;border-radius:3px}
+.calcrow{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:center;white-space:pre;line-height:1.5;font-size:19px;overflow-x:auto}
+/* footer nav */
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:34px 0 50px}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+main{padding-bottom:70px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:640px){body{font-size:16px}.mrow{grid-template-columns:1fr}.step{grid-template-columns:1fr}.step .n{width:36px;height:36px}}
+@media print{.top,.subnav,.fab,.stepctl,.qctl{display:none!important}.hidden{display:block!important}}
+
+/* ---- summary extras ---- */
+.hero .uni{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 14px;font-size:15px;margin-bottom:8px}
+.minute{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 18px;margin-top:16px;max-width:760px;position:relative}
+.minute h3{font-size:17px;margin:0 0 4px;color:#ffd27a}
+.minute ul{margin:0;padding-inline-start:1.2em}
+.lmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px;position:relative}
+.lmap a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;line-height:1.5}
+.lmap a:hover{background:rgba(255,255,255,.2)}
+.lmap a .mono{color:#ffd27a;font-size:13px}
+.lmap a.done{border-color:#7ee0a6}
+.lmap a.done::after{content:" ✓";color:#7ee0a6;font-weight:700}
+.lsec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px clamp(14px,3vw,28px);margin:28px 0;scroll-margin-top:120px}
+.lsec>.lt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lsec>.lt .num{font:700 15px "JetBrains Mono",monospace;background:var(--pri);color:#fff;border-radius:10px;padding:3px 11px}
+.lsec>.lt h2{font-size:clamp(21px,3vw,27px);margin:0;flex:1}
+.lsec>.lt .rt{font-size:14px;color:var(--mut)}
+.hook{font-size:clamp(18px,2.4vw,21px);font-weight:700;background:linear-gradient(90deg,var(--pri2),transparent);border-inline-start:5px solid var(--pri);border-radius:12px;padding:12px 16px;margin:14px 0}
+.part{margin-top:22px}
+.part>h3{font-size:19px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+details.st{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--bg);overflow:hidden}
+details.st>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+details.st>summary::-webkit-details-marker{display:none}
+details.st>summary .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace}
+details.st>summary::after{content:"+";margin-inline-start:auto;font:700 22px "JetBrains Mono",monospace;color:var(--pri)}
+details.st[open]>summary::after{content:"−"}
+details.st>.bd{padding:0 18px 14px}
+.zeit{background:linear-gradient(135deg,#f6e7a8,#d7ec9b);color:#26310a;border-radius:18px;padding:16px 20px;position:relative}
+:root[data-theme=dark] .zeit,.dark-auto .zeit{color:#26310a}
+.zeit h3{color:#2f4a07!important}
+.zeit ol{margin:.2em 0;padding-inline-start:1.4em}
+.zeit li{margin:4px 0;font-weight:500}
+.zeit b{color:#3d5b00}
+.mist{display:grid;gap:10px}
+.mrow2{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mrow2>div{padding:10px 14px}
+.mrow2 .w{background:var(--bad2)}.mrow2 .w::before{content:"❌ ";}
+.mrow2 .r{background:var(--ok2)}.mrow2 .r::before{content:"✅ ";}
+.trap{background:var(--bad2);border-radius:12px;padding:10px 14px}
+.trap::before{content:"⚠️ "}
+.labwrap>summary{cursor:pointer;font-weight:700;padding:12px 16px;border-radius:14px;background:var(--acc2);color:var(--acc);list-style:none}
+.labwrap>summary::-webkit-details-marker{display:none}
+.labwrap[open]>summary{margin-bottom:10px}
+.donebtn{margin-top:20px}
+.donebtn.on{background:var(--ok);}
+.cheat{width:100%;border-collapse:collapse;font-size:15.5px}
+.cheat th,.cheat td{border:1px solid var(--line);padding:8px 12px;text-align:start;vertical-align:top}
+.cheat th{background:var(--pri2);color:var(--pri)}
+.cheat td:first-child{font-weight:700;white-space:nowrap}
+.pat{display:grid;gap:10px}
+.pat .p{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pat .p .q{font-weight:700}
+.pat .p .a{margin-top:4px}
+.pat .p .a::before{content:"👈 ";}
+.plan{counter-reset:pl;list-style:none;padding:0;display:grid;gap:8px}
+.plan li{counter-increment:pl;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.plan li::before{content:counter(pl);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.bigend{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:24px clamp(14px,3vw,28px);margin:30px 0}
+.bigend h2{color:#fff}
+.bigend .card{color:var(--ink)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.toolbar button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+@media(max-width:640px){.mrow2{grid-template-columns:1fr}.cheat td:first-child{white-space:normal}}
+@media print{.toolbar,.labwrap,.donebtn,.subnav,.top{display:none!important}details.st{break-inside:avoid}details.st>.bd{display:block!important}.lsec{break-inside:auto}}
+/* ---- question bank / exam (mobile-first) ---- */
+.coverage{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;margin-top:14px;max-width:760px;position:relative}
+.qcard{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.qcard.qok{border-color:var(--ok)}.qcard.qno{border-color:var(--bad)}.qcard.qpart{border-color:var(--warn)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.qnum{font-weight:700;color:var(--pri)}.qmarks{margin-inline-start:auto}
+.qtext{font-weight:700;font-size:18px;margin:4px 0 12px}
+.qcard .opt{width:100%;min-height:48px}
+.qcard .tf{display:flex;gap:8px}.qcard .tf .opt{width:auto}
+.fillin{display:flex}.fillin input{flex:1;font-size:16px;min-height:48px}
+.qchip{cursor:pointer;border:1px solid var(--line);min-height:40px}
+.mrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center;margin:8px 0}
+.mrow select{min-height:48px;font-size:16px}
+.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 20px}
+.qctl .btn{min-height:48px}
+.stickyctl{position:sticky;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);z-index:5}
+.examhead select{min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.report{background:var(--pri2);border:1.5px solid var(--pri);border-radius:18px;padding:18px;margin:20px 0}
+.bigscore{font-size:22px}
+.bar{display:inline-block;width:90px;height:10px;background:var(--line);border-radius:99px;vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.exsol{margin-top:10px}
+@media(max-width:640px){.mrow{grid-template-columns:1fr}.qctl .btn{flex:1}.examhead{flex-direction:column;align-items:stretch}.examhead .btn{width:100%}.qtext{font-size:17px}.bar{width:60px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand" id="brand"></div>
+  <button class="iconbtn" id="themeBtn" aria-label="theme">🌓</button>
+</div></div>
+<main id="app"></main>
+<script>
+const T={"lang":"ar","title":"شرح البرمجة والذكاء الاصطناعي التفاعلي | أولى ثانوي ترم أول","brand":"💻 البرمجة والذكاء الاصطناعي · أولى ثانوي","brandShort":"شرح البرمجة التفاعلي","letters":["أ","ب","ج","د","هـ","و","ز","ح"],"heroTitle":"البرمجة والذكاء الاصطناعي <br>شرح تفاعلي خطوة بخطوة","heroSub":"منهج <b>الصف الأول الثانوي<\/b>، الفصل الدراسي الأول (المنهج العربي). اختار أي درس من القائمة: هتلاقي الشرح خطوة بخطوة، أهم النقاط، <b>Tips & Tricks<\/b>، أمثلة محلولة، معمل تفاعلي، تدريبات فورية، وامتحان في آخر الدرس بنظام أسئلة الثانوية مع نموذج إجابة وتقرير بالنتيجة.","sLessons":"درس","sUnits":"وحدات","sQuestions":"سؤال وتدريب","sDone":"دروس امتحنت فيها","search":"ابحث عن درس… (مثال: الثنائي، كلمة المرور، البوابات)","howto":"اضغط على أي درس لفتح صفحته، وزرار «رجوع» فوق يرجعك للقائمة.","noRes":"مفيش دروس مطابقة للبحث.","seen":"اتفتح","footer":"مبني على كتاب الوزارة «البرمجة والذكاء الاصطناعي» للصف الأول الثانوي 2025/2026 وأنماط أسئلة الكتب الخارجية والاختبارات. تقدمك محفوظ على الجهاز ده.","back":"→ رجوع","backList":"☰ قائمة الدروس","prev":"→ السابق","next":"التالي ←","secSteps":"الشرح خطوة بخطوة","secKeys":"أهم النقاط","secTips":"Tips & Tricks","secEx":"أمثلة محلولة","secLab":"المعمل التفاعلي","secPrac":"تدريبات","secExam":"امتحان الدرس","nextStep":"الخطوة التالية ←","allSteps":"اعرض كل الخطوات","stepOf":"خطوة {a} من {b}","flash":"بطاقات المصطلحات","flashHint":"اضغط على البطاقة عشان تقلبها وتشوف التعريف.","example":"مثال","showSol":"اعرض الحل","hideSol":"اخفي الحل","pracHint":"جاوب واضغط «تحقق» عشان تعرف إجابتك صح ولا غلط فورًا مع التوضيح.","check":"تحقق","retry":"حاول تاني","pickFirst":"اختار إجابة الأول.","kinds":{"mcq":"اختر الإجابة الصحيحة","tf":"ضع علامة (✓) أو (✗)","fill":"أكمل / اكتب المصطلح","match":"صِل من العمود (أ) ما يناسبه من العمود (ب)"},"marks":"درجات","qOrd":["السؤال الأول","السؤال الثاني","السؤال الثالث","السؤال الرابع","السؤال الخامس"],"true":"صح","false":"خطأ","typeAns":"اكتب إجابتك هنا","choose":"— اختار —","correct":"إجابة صحيحة ✔","wrong":"إجابة خاطئة ✘","partial":"إجابة صحيحة جزئيًا","rightIs":"الإجابة الصحيحة","examTitle":"امتحان على الدرس (بنظام الثانوية)","examInfo":"{n} سؤال · الدرجة الكلية {m} · الأسئلة مرتبة زي ورقة الامتحان: اختيار من متعدد، صح وخطأ، أكمل، توصيل.","bestScore":"أعلى نتيجة ليك","submit":"سلّم الامتحان وصحّح","submitAnyway":"سلّم برضه","newTry":"محاولة جديدة","unanswered":"لسه فيه {n} سؤال من غير إجابة. اضغط «سلّم برضه» لو عايز تصحح كده.","yourScore":"درجتك","time":"الوقت","g1":"ممتاز! 🌟 مستواك عالي في الدرس ده","g2":"جيد جدًا 👍 فاضل شوية مراجعة","g3":"مقبول، محتاج تراجع الدرس تاني","g4":"محتاج تذاكر الدرس من الأول وتعيد الامتحان","weakAt":"نقاط الضعف في:","reviewAdvice":"راجع «أهم النقاط» و«Tips» وحل التدريبات تاني.","allGood":"أداؤك متوازن في كل أنواع الأسئلة. كمل على الدرس اللي بعده.","markScheme":"نموذج الإجابة ظاهر تحت كل سؤال باللون الأخضر مع التوضيح.","w":{"unitsT":"كام احتمال تقدر تمثله بعدد معين من الـ bits؟","nbits":"عدد الـ bits (n):","possib":"عدد الاحتمالات","convT":"محوّل وحدات البيانات","binT":"لوحة الـ bits: دوس على أي خانة تقلبها 0 أو 1","binHint":"كل خانة لها قيمة (وزن) = 2 أس مكانها. القيمة العشرية = مجموع أوزان الخانات اللي فيها 1.","d2bT":"التحويل من عشري إلى ثنائي بالقسمة المتكررة على 2","convert":"حوّل","num":"العدد","quot":"خارج القسمة","rem":"الباقي","readUp":"اقرأ عمود البواقي <b>من تحت لفوق<\/b> (من آخر باقي لأول باقي):","hexT":"محوّل الأنظمة: ثنائي ↔ سادس عشر ↔ عشري","fromHex":"من سادس عشر (Hex)","fromBin":"من ثنائي (Binary)","fromDec":"من عشري (Decimal)","invalid":"القيمة مش مناسبة للنظام اللي اخترته.","tooBig":"جرّب رقم أصغر (لحد 65535).","group":"مجموعات 4 bits","asciiT":"اكتب أي كلمة إنجليزي وشوف كود ASCII بتاعها","ch":"الحرف","notAscii":"فيه حروف مش موجودة في ASCII (زي الحروف العربية) فبتتمثل بـ Unicode.","asciiTip":"لاحظ: الحرف الكبير A = 41 والصغير a = 61 (الفرق 20 في Hex = 32 في العشري).","addT":"آلة جمع وطرح الأعداد الثنائية","calc":"احسب","carry":"الحمل (Carry)","check":"تأكيد بالعشري","negNote":"الناتج سالب؛ في المنهج بنطرح الأصغر من الأكبر أو نستخدم المكملات.","borrowTip":"لما الخانة متكفيش بنستلف 1 من اللي جنبها فيبقى عندنا (10)₂ = 2.","compT":"المكمل لـ 1 والمكمل لـ 2","orig":"العدد الأصلي","invert":"اعكس كل bit","plus1":"زوّد 1","subT":"الطرح باستخدام المكمل لـ 2","ignore":"تجاهل الخانة الزيادة على الشمال","negNote2":"الناتج سالب فالنتيجة هنا بصيغة مكمل.","tenT":"المكمل لـ 9 والمكمل لـ 10 (عشري)","imgT":"حاسبة حجم الصورة","w":"العرض (pixels):","h":"الارتفاع (pixels):","bpp":"bits لكل بكسل:","levels":"عدد التدرجات (الألوان)","pixT":"جرّب أثر الدقة والتدرج على الصورة","res":"الدقة:","grad":"التدرج:","pixHint":"كل ما زادت الدقة والتدرج الصورة تبقى أنعم، بس حجم البيانات يزيد.","rgbT":"خلط الألوان الجمعي (RGB) – 24-bit","gateT":"محاكي البوابات المنطقية: دوس على المدخلات","gateTip":{"AND":"AND زي الضرب: يطلع 1 بس لو كل المدخلات 1.","OR":"OR زي الجمع: يطلع 1 لو مدخل واحد على الأقل = 1.","NOT":"NOT بيعكس: 0 ← 1 و 1 ← 0.","HA":"نصف الجامع: S (المجموع) = A XOR B (يطلع 1 لو المدخلين مختلفين)، C (الحمل) = A AND B."},"sortHint":"صنّف كل عنصر في المجموعة الصحيحة.","sortDone":"خلصت! نتيجتك:","nextQ":"التالي ←","invalidBin":"اكتب عدد ثنائي (0 و 1 بس، لحد 12 خانة)."}};
+const S={"brand":"🫒 ملخصات البرمجة · أولى ثانوي","subject":"البرمجة والذكاء الاصطناعي","footer":"ملخص مبني على كتاب الوزارة «البرمجة والذكاء الاصطناعي» أولى ثانوي 2025/2026 وأنماط أسئلة الكتب الخارجية وامتحانات المحافظات. علامة «فهمت الدرس» بتتحفظ على جهازك.","t":{"minute":"⚡ الوحدة في دقيقة","bigZeit":"الزيتونة الكبرى للوحدة","openAll":"📖 افتح كل الشرح","closeAll":"📕 اقفل كل الشرح","print":"اطبع الملخص","read":"قراية {m} دقايق","explain":"اشرحهالي بالراحة","explainHint":"دوس على أي نقطة عشان تفتحها، خد واحدة واحدة.","keys":"أهم النقاط","zeit":"الزيتونة","tips":"Tips & Tricks","mist":"غلطات بيقع فيها أغلب الطلاب","terms":"المصطلحات (اقلب الكارت)","flipHint":"دوس على الكارت يتقلب ويوريك التعريف.","lab":"جرّبها بإيدك (معمل تفاعلي)","doneOff":"☐ فهمت الدرس ده","doneOn":"✅ فهمت الدرس ده","bigHint":"لو معاك 10 دقايق قبل الامتحان، دي الصفحة اللي تراجعها.","concept":"المفهوم","remember":"افتكر كده","patterns":"أسئلة بتتكرر وإزاي تجاوبها","plan":"خطة مذاكرة الوحدة"},"lessons":{"6-2":{"hook":"الكمبيوتر بيعدّ على صباعين بس: 0 و 1. واللعبة كلها في قوى الـ 2.","zeit":["<b>n bits ← 2<sup>n<\/sup> احتمال<\/b>. البايت = 8 bits = 256.","كل وحدة = 1024 من اللي قبلها: KB ← MB ← GB ← TB.","ثنائي ← عشري: اجمع أوزان الـ 1 (1، 2، 4، 8، 16…).","عشري ← ثنائي: اقسم على 2 واقرأ البواقي <b>من تحت لفوق<\/b>."],"mist":[["1 KB = 1000 Byte","في منهجك = <b>1024<\/b>"],["أقرا البواقي من فوق لتحت","من <b>تحت لفوق<\/b>"],["أكبر عدد بـ 8 bits هو 256","أكبر عدد <b>255<\/b>، والاحتمالات 256"],["من MB لـ KB بقسم على 1024","من الأكبر للأصغر <b>بتضرب<\/b>"]],"tips":["اتأكد دايمًا: رجّع الناتج للعشري، لو طلع نفس الرقم يبقى تمام."]},"6-3":{"hook":"Hex ده اختصار للثنائي: كل 4 bits = رمز واحد. بس كده.","zeit":["A=10, B=11, C=12, D=13, E=14, F=15.","ثنائي ← Hex: قسّم <b>4-4 من اليمين<\/b> وكمّل أصفار على الشمال.","Hex ← ثنائي: كل رمز ← 4 bits.","Hex ← عشري: (الشمال × 16) + اليمين، أو عن طريق الثنائي."],"mist":[["بقسّم المجموعات من الشمال","من <b>اليمين<\/b> دايمًا"],["10<sub>(16)<\/sub> = 10","10<sub>(16)<\/sub> = <b>16<\/b>"],["F = 16","F = <b>15<\/b>، وأول رقم بعدها 10<sub>(16)<\/sub>"]]},"6-4":{"hook":"كل حرف بتكتبه هو في الحقيقة رقم، والخط بس هو اللي بيديله شكله.","zeit":["ASCII: إنجليزي وأرقام ورموز وأحرف تحكم بس. Unicode: كل لغات العالم (UTF-8 / UTF-16).","احفظ: <b>A=41، a=61، 0=30<\/b>، وعدّ منهم.","الكود = 4 bits عليا (عمود) + 4 bits دنيا (صف).","Encoding نص ← كود، Decoding العكس، اختلافهم = <b>تلف أحرف<\/b>.","عرض الحرف = كود + Font."],"mist":[["ASCII بيدعم العربي","العربي محتاج <b>Unicode<\/b>"],["الـ Font هو اللي بيحدد كود الحرف","الـ Font = <b>الشكل<\/b> بس"],["J = 50 لأنه بعد I","بعد I(49) يجي <b>4A<\/b> (Hex مش عشري)"]]},"6-5":{"hook":"الجمع الثنائي زي العشري بالظبط، بس بتشيل 1 لما توصل 2 بدل 10.","zeit":["1+1 = <b>10<\/b> (اكتب 0 واحمل 1).","1+1+1 = <b>11<\/b> (اكتب 1 واحمل 1).","10 − 1 = 1 (استلف 2 من اللي جنبك).","ابدأ من اليمين، واتأكد بالعشري."],"mist":[["1 + 1 = 2","مفيش 2 في الثنائي ← <b>10<\/b>"],["1 + 1 + 1 = 10","= <b>11<\/b>"],["ناتج جمع رقمين 4 bits لازم يبقى 4 bits","ممكن يطلع <b>5 bits<\/b> (حمل زيادة)"]]},"6-6":{"hook":"الكمبيوتر مبيطرحش، بيجمع المكمّل ويرمي الرقم الزيادة. ذكي صح؟","zeit":["المكمل لـ 10 = المكمل لـ 9 + 1 (71 ← 29، 635 ← 365).","المكمل لـ 2 = اعكس كل bit + 1 (0101 ← 1011).","الطرح: مكمل المطروح ← اجمع ← <b>تجاهل الخانة الزيادة<\/b>.","المكملات بتمثل الأعداد السالبة."],"mist":[["المكمل لـ 2 = اعكس بس","ده المكمل لـ <b>1<\/b>، لازم <b>+1<\/b>"],["نسيت أشيل الـ 1 الزيادة في الآخر","الخطوة 3 دايمًا: <b>تجاهل الخانة الزيادة<\/b>"],["المكمل يطلع بعدد خانات مختلف","بنفس <b>عدد الخانات<\/b>"]],"tips":["اختصار المكمل لـ 2: من اليمين سيب لحد أول 1 (وسيبه)، واعكس الباقي."]},"6-8":{"hook":"الصورة = شبكة مربعات (بكسلات)، وكل مربع رقم. كل ما الأرقام كترت الصورة حلوت والحجم زاد.","zeit":["الخطوات: <b>Sampling ← Quantization ← Encoding<\/b>.","أبعاد الصورة = عرض × ارتفاع بالبكسل (640×480)، أما dpi = بكسل/نقط في البوصة عند الطباعة. التدرج = 2<sup>bits<\/sup> مستوى.","الحجم = عرض × ارتفاع × bits ÷ 8 = Byte.","Raster = بكسلات ويتكسّر (Jaggies). Vector = إحداثيات وناعم.","RGB جمعي ← أبيض (شاشات). CMY طرحي ← أسود (طابعات). 24-bit = 8×3."],"mist":[["نسيت أقسم على 8","الـ bits ÷ 8 = <b>Byte<\/b> قبل ÷ 1024"],["الشاشة مزج طرحي","الشاشة <b>جمعي RGB<\/b>، الطابعة طرحي"],["Vector بيترسم ببرامج التلوين","Vector = <b>برامج رسم<\/b>، Raster = برامج تلوين"],["Quantization هي تقسيم الصورة لبكسلات","دي <b>Sampling<\/b>، الـ Quantization تحويل السطوع لمستويات"],["640×480 دي الـ dpi","دي <b>أبعاد بالبكسل<\/b> — الـ dpi بكسل في البوصة عند الطباعة"]]},"6-10":{"hook":"التصميم الحلو مش اللي شكله حلو بس، اللي أي حد يفهمه من غير ما يسأل.","zeit":["طرق التصميم: تجريد (Pictogram / Icon) – تصور (جداول / رسوم) – هيكلة (قوائم / خرائط).","CUI أوامر مكتوبة، GUI أيقونات وأزرار.","UX إحساس، Affordance ممكن يتعمل إيه، Signifier إشارة تقولك اعمل.","LATCH: موقع – أبجدي – زمن – فئة – هرمية (حجم/مستوى)."],"mist":[["ترتيب الأسعار من الأغلى = Category","ده <b>Hierarchy<\/b>"],["أيقونة التطبيق على الموبايل Pictogram","دي <b>Icon<\/b>، الـ Pictogram لعلامات المطارات"],["UX يعني سهولة الاستخدام","سهولة الاستخدام = <b>Usability<\/b>، الـ UX = التجربة والإحساس"],["كلمة Push على الباب Affordance","دي <b>Signifier<\/b>"]]}},"units":{"u6":{"intro":"دي وحدة الحسابات، وهي اللي بتفرق الدرجة النهائية. القواعد قليلة بس محتاجة إيد. استخدم المعامل التفاعلية وحل لحد ما إيدك تتعود.","minute":["bit و Byte والوحدات (×1024).","التحويل بين العشري والثنائي والسادس عشر.","ASCII و Unicode.","الجمع والطرح الثنائي والمكملات.","رقمنة الصور وحجمها والألوان، وتصميم المعلومات و LATCH."],"cheat":[["n bits","2<sup>n<\/sup> احتمال، أكبر عدد 2<sup>n<\/sup>−1"],["1 Byte","8 bits = 256"],["الوحدات","× 1024 للأصغر، ÷ 1024 للأكبر"],["عشري ← ثنائي","÷2 واقرأ البواقي من تحت"],["ثنائي ← Hex","4-4 من اليمين"],["A … F","10 … 15"],["ASCII","A=41، a=61، 0=30، SP=20"],["1+1 / 1+1+1","10 / 11"],["المكمل لـ 2","اعكس + 1"],["الطرح بالمكملات","مكمل ← اجمع ← تجاهل الزيادة"],["حجم الصورة","عرض × ارتفاع × bits ÷ 8"],["الرقمنة","Sampling ← Quantization ← Encoding"],["RGB / CMY","جمعي شاشات / طرحي طابعات"],["LATCH","موقع، أبجدي، زمن، فئة، هرمية"]],"patterns":[["حوّل رقم بين الأنظمة (MCQ أو أكمل).","حل الأول وبعدين رجّع الناتج للنظام الأصلي واتأكد."],["اكتب كود ASCII لكلمة.","A=41 و a=61 وعدّ، وفي الثنائي كل رمز Hex = 4 bits."],["اجمع أو اطرح رقمين ثنائي.","من اليمين، وراجع بالعشري."],["أوجد المكمل لـ 2 أو اطرح بالمكملات.","اعكس + 1، اجمع، وارمي الخانة الزيادة."],["احسب حجم صورة.","اضرب الـ 3، ÷ 8، وبعدين ÷ 1024 حسب المطلوب."],["صنّف مثال حسب LATCH.","الحجم والقيمة = Hierarchy، النوع = Category."]],"plan":["احفظ قوى الـ 2 والجدول الذهبي للـ Hex الأول.","لكل درس حسابات: افتح المعمل وجرّب 5 أرقام من عندك.","حل الأمثلة المحلولة بنفسك قبل ما تبص على الحل.","راجع الغلطات، أغلب الدرجات بتضيع فيها.","آخر يوم: الزيتونة الكبرى ودرس تصميم المعلومات."]}}};
+const UNIT={"id":"u6","tag":"الوحدة 6","name":"تصميم المعلومات"};
+const LESSONS=[{"id":"6-2","unit":"u6","title":"النظام الثنائي وكمية البيانات","en":"Binary and Amount of Information bits bytes","sum":"الـ bit والـ Byte ووحدات البيانات، النظام العشري والثنائي، والتحويل بينهما.","intro":"الكمبيوتر مبيفهمش غير 0 و 1. في الدرس ده هنفهم الـ bit والـ Byte، وإزاي نحوّل من العشري للثنائي والعكس بخطوات سهلة.","steps":[{"h":"الـ bit: أصغر وحدة","b":"<p><b>الـ bit:<\/b> أصغر وحدة للمعلومات، ليها حالتين بس: <code>0<\/code> أو <code>1<\/code> (مفتاح مفتوح/مقفول – جهد عالي/منخفض – مغناطيس شمال/جنوب).<\/p><p>القاعدة الذهبية: <b>n bits تمثل 2<sup>n<\/sup> احتمال<\/b>.<\/p><div class=\"scroll\"><table class=\"tbl\"><tr><th>عدد الـ bits<\/th><th>الاحتمالات<\/th><th>القيم<\/th><\/tr><tr><td>1<\/td><td>2<sup>1<\/sup>=2<\/td><td class=\"mono\">0, 1<\/td><\/tr><tr><td>2<\/td><td>2<sup>2<\/sup>=4<\/td><td class=\"mono\">00, 01, 10, 11<\/td><\/tr><tr><td>3<\/td><td>2<sup>3<\/sup>=8<\/td><td class=\"mono\">000 … 111<\/td><\/tr><tr><td>8<\/td><td>2<sup>8<\/sup>=256<\/td><td>بايت كامل<\/td><\/tr><\/table><\/div>"},{"h":"البايت ووحدات البيانات","b":"<p><b>البايت (Byte):<\/b> 8 bits ويرمز له <b>B<\/b>، ويمثل <b>256<\/b> احتمال.<\/p><p>الوحدة بتتغير كل <b>2<sup>10<\/sup> = 1024<\/b> مرة:<\/p><div class=\"calcrow\">1 KB = 1024 B\n1 MB = 1024 KB\n1 GB = 1024 MB\n1 TB = 1024 GB<\/div><p>للتحويل من وحدة <b>أكبر لأصغر نضرب<\/b> × 1024، ومن <b>أصغر لأكبر نقسم<\/b> ÷ 1024. ومن B لـ bit نضرب × 8.<\/p>"},{"h":"النظام العشري والنظام الثنائي","b":"<ul><li><b>العشري (Decimal):<\/b> 10 أرقام من 0 لـ 9.<\/li><li><b>الثنائي (Binary):<\/b> رقمين بس 0 و 1، وبنكتب جنبه (2) تحت على اليمين زي <code>1011<sub>(2)<\/sub><\/code>.<\/li><\/ul><p>كل خانة في الثنائي ليها <b>وزن<\/b>: من اليمين 1، 2، 4، 8، 16، 32، 64، 128 (يعني 2<sup>0<\/sup>، 2<sup>1<\/sup>، 2<sup>2<\/sup> …).<\/p>"},{"h":"التحويل من ثنائي إلى عشري","b":"<p>نضرب كل رقم في وزنه (2 أس مكانه بداية من 0 على اليمين) ونجمع:<\/p><div class=\"calcrow\">1011<sub>(2)<\/sub> = 1×2³ + 0×2² + 1×2¹ + 1×2⁰\n       = 8 + 0 + 2 + 1 = <b>11<\/b><\/div><p>اختصار: اجمع أوزان الخانات اللي فيها 1 بس.<\/p>"},{"h":"التحويل من عشري إلى ثنائي","b":"<p>نقسم على 2 بشكل متكرر وناخد الباقي، وبعدين نكتب البواقي <b>من تحت لفوق<\/b>:<\/p><div class=\"calcrow\">6 ÷ 2 = 3  باقي 0\n3 ÷ 2 = 1  باقي 1\n1 ÷ 2 = 0  باقي 1   ↑ اقرأ لفوق\n6 = <b>110<sub>(2)<\/sub><\/b><\/div><p>طريقة سريعة (الأوزان): 6 = 4 + 2 ← خانة الـ4 = 1، خانة الـ2 = 1، خانة الـ1 = 0 ← 110.<\/p>"}],"keys":["bit = أصغر وحدة (0 أو 1). <b>n bits ← 2<sup>n<\/sup> احتمال<\/b>.","1 Byte = 8 bits = 256 احتمال.","KB ← MB ← GB ← TB: كل وحدة = 1024 من اللي قبلها.","ثنائي ← عشري: اجمع أوزان الخانات اللي فيها 1.","عشري ← ثنائي: قسمة متكررة على 2 واقرأ البواقي من تحت لفوق.","أي عدد ثنائي آخره 1 يبقى عدد <b>فردي<\/b>، وآخره 0 يبقى <b>زوجي<\/b>."],"terms":[["bit","أصغر وحدة للمعلومات، لها حالتان فقط 0 و 1."],["Byte","وحدة تتكون من 8 bits ويرمز لها B وتمثل 256 احتمالًا."],["KB","1024 Byte"],["MB","1024 KB"],["GB","1024 MB"],["TB","1024 GB"],["النظام الثنائي Binary","نظام عد يستخدم رقمين فقط 0 و 1."]],"tips":["احفظ قوى الـ 2: <code>1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024<\/code> ← بتختصر أي تحويل.","عشان تعرف عدد الـ bits اللازم لتمثيل N حاجة: دوّر على أصغر n بحيث 2<sup>n<\/sup> ≥ N. مثلًا 26 حرف ← 5 bits (32).","أكبر عدد ممكن بـ n bits = 2<sup>n<\/sup> − 1. (بـ 8 bits أكبر عدد 255).","!فخ: 1 KB = <b>1024<\/b> B مش 1000 في منهجك.","!فخ: في القسمة المتكررة لو قريت البواقي من فوق لتحت هتطلع الإجابة مقلوبة.","تأكد من إجابتك: حوّل الناتج تاني للعشري ولازم يرجعلك نفس الرقم."],"examples":[{"q":"حوّل <code>10111<sub>(2)<\/sub><\/code> إلى عشري.","a":"<div class=\"calcrow\">1×16 + 0×8 + 1×4 + 1×2 + 1×1 = 16+4+2+1 = <b>23<\/b><\/div>"},{"q":"حوّل العدد 45 إلى ثنائي.","a":"<div class=\"calcrow\">45÷2=22 باقي 1\n22÷2=11 باقي 0\n11÷2=5  باقي 1\n5÷2=2   باقي 1\n2÷2=1   باقي 0\n1÷2=0   باقي 1\n45 = <b>101101<sub>(2)<\/sub><\/b><\/div>تأكيد: 32+8+4+1 = 45 ✔"},{"q":"كم احتمال يمكن تمثيله بـ 3 bits؟ وكم bit تحتاج لتمثيل 100 قيمة مختلفة؟","a":"3 bits ← 2<sup>3<\/sup> = <b>8<\/b> احتمالات. 100 قيمة ← 2<sup>6<\/sup>=64 مش كفاية، 2<sup>7<\/sup>=128 كفاية ← <b>7 bits<\/b>."},{"q":"2 MB = كم KB؟ وكم Byte؟","a":"2 × 1024 = <b>2048 KB<\/b> ، و 2048 × 1024 = <b>2,097,152 B<\/b>."}],"lab":["bin","units"],"practice":[{"t":"fill","q":"حوّل <code>1011<sub>(2)<\/sub><\/code> إلى عشري = ……","a":["11"]},{"t":"fill","q":"حوّل العدد 6 إلى ثنائي = ……","a":["110","00000110","0110"]},{"t":"mcq","q":"1 Byte يمكنه تمثيل ……… احتمال.","o":["8","16","128","256"],"a":3},{"t":"mcq","q":"3 GB = ……… MB","o":["3000","3072","1024","300"],"a":1,"e":"3 × 1024 = 3072"},{"t":"tf","q":"2 bits يمكنها تمثيل 4 احتمالات.","a":true}],"quiz":[{"t":"mcq","q":"أصغر وحدة للمعلومات:","o":["Byte","bit","KB","Pixel"],"a":1},{"t":"mcq","q":"العدد الثنائي <code>11001<sub>(2)<\/sub><\/code> يساوي في العشري:","o":["19","25","24","29"],"a":1,"e":"16+8+1 = 25"},{"t":"mcq","q":"العدد العشري 12 في النظام الثنائي:","o":["1010","1100","1110","1001"],"a":1},{"t":"mcq","q":"عدد الاحتمالات التي يمكن تمثيلها بـ 4 bits:","o":["4","8","16","32"],"a":2},{"t":"mcq","q":"1 TB يساوي:","o":["1024 MB","1024 GB","1000 GB","1024 KB"],"a":1},{"t":"tf","q":"البايت يتكون من 8 bits.","a":true},{"t":"tf","q":"عند التحويل من عشري لثنائي نقرأ البواقي من أول باقي لآخر باقي.","a":false,"e":"نقرأ من آخر باقي لأول باقي (من تحت لفوق)."},{"t":"tf","q":"1 KB = 1000 Byte.","a":false},{"t":"fill","q":"حوّل العدد العشري 23 إلى ثنائي = ……","a":["10111","00010111"],"m":2},{"t":"fill","q":"4 KB = ……… Byte","a":["4096"],"m":2},{"t":"match","q":"صِل:","pairs":[["1 bit","احتمالان"],["3 bits","8 احتمالات"],["8 bits","256 احتمال"]],"m":3}]},{"id":"6-3","unit":"u6","title":"النظام السادس عشر (Hexadecimal)","en":"Hexadecimal","sum":"أرقام النظام السادس عشر 0–9 و A–F والتحويل بين الثنائي والسادس عشر والعشري.","intro":"الأعداد الثنائية بتطول جدًا، فبنختصرها بالنظام السادس عشر. هنتعلم الجدول المهم والتحويل بمجموعات الـ 4 bits.","steps":[{"h":"يعني إيه سادس عشر؟","b":"<p>نظام بيستخدم <b>16 رمز<\/b>: الأرقام من 0 لـ 9 والحروف من A لـ F، وبنكتب جنبه (16) تحت على اليمين زي <code>9A<sub>(16)<\/sub><\/code>.<\/p><div class=\"calcrow\">A=10  B=11  C=12  D=13  E=14  F=15<\/div>"},{"h":"الجدول الذهبي","b":"<div class=\"scroll\"><table class=\"tbl mono\"><tr><th>عشري<\/th><th>ثنائي<\/th><th>Hex<\/th><th>عشري<\/th><th>ثنائي<\/th><th>Hex<\/th><\/tr><tr><td>0<\/td><td>0000<\/td><td>0<\/td><td>8<\/td><td>1000<\/td><td>8<\/td><\/tr><tr><td>1<\/td><td>0001<\/td><td>1<\/td><td>9<\/td><td>1001<\/td><td>9<\/td><\/tr><tr><td>2<\/td><td>0010<\/td><td>2<\/td><td>10<\/td><td>1010<\/td><td><b>A<\/b><\/td><\/tr><tr><td>3<\/td><td>0011<\/td><td>3<\/td><td>11<\/td><td>1011<\/td><td><b>B<\/b><\/td><\/tr><tr><td>4<\/td><td>0100<\/td><td>4<\/td><td>12<\/td><td>1100<\/td><td><b>C<\/b><\/td><\/tr><tr><td>5<\/td><td>0101<\/td><td>5<\/td><td>13<\/td><td>1101<\/td><td><b>D<\/b><\/td><\/tr><tr><td>6<\/td><td>0110<\/td><td>6<\/td><td>14<\/td><td>1110<\/td><td><b>E<\/b><\/td><\/tr><tr><td>7<\/td><td>0111<\/td><td>7<\/td><td>15<\/td><td>1111<\/td><td><b>F<\/b><\/td><\/tr><\/table><\/div><p>وكمان 16 = <code>10000<sub>(2)<\/sub><\/code> = <code>10<sub>(16)<\/sub><\/code>.<\/p>"},{"h":"من ثنائي إلى سادس عشر","b":"<p>قسّم العدد لمجموعات <b>4 أرقام من اليمين<\/b> (من الخانة الأقل قيمة)، وحوّل كل مجموعة:<\/p><div class=\"calcrow\">10011010<sub>(2)<\/sub> → 1001 | 1010\n            →  9   |  A   = <b>9A<sub>(16)<\/sub><\/b><\/div><p>لو آخر مجموعة على الشمال ناقصة، كمّلها أصفار على الشمال.<\/p>"},{"h":"من سادس عشر إلى ثنائي","b":"<p>حوّل كل رمز لـ <b>4 bits<\/b> وحطهم جنب بعض:<\/p><div class=\"calcrow\">A4<sub>(16)<\/sub> → A=1010 , 4=0100 → <b>10100100<sub>(2)<\/sub><\/b><\/div>"},{"h":"من سادس عشر إلى عشري","b":"<p>الطريقة اللي في الكتاب: حوّل لثنائي الأول وبعدين لعشري.<\/p><div class=\"calcrow\">C6<sub>(16)<\/sub> → 1100 0110<sub>(2)<\/sub>\n= 128+64+4+2 = <b>198<\/b><\/div><p>طريقة أسرع: الرمز الشمال × 16 + الرمز اليمين ← C×16 + 6 = 12×16 + 6 = 192 + 6 = 198 ✔<\/p>"}],"keys":["Hex = 16 رمز: 0–9 ثم A(10) B(11) C(12) D(13) E(14) F(15).","كل رمز Hex = <b>4 bits<\/b> بالظبط.","ثنائي ← Hex: قسّم 4-4 <b>من اليمين<\/b>.","Hex ← ثنائي: كل رمز ← 4 bits.","Hex ← عشري: عن طريق الثنائي، أو (الشمال × 16) + اليمين."],"terms":[["Hexadecimal","نظام لتمثيل الأرقام باستخدام 0–9 والحروف A–F."],["A","10 = 1010"],["B","11 = 1011"],["C","12 = 1100"],["D","13 = 1101"],["E","14 = 1110"],["F","15 = 1111"]],"tips":["أوزان الـ 4 bits: <code>8 4 2 1<\/code> ← اجمعهم وانت بتحول أي مجموعة بسرعة (1101 = 8+4+1 = 13 = D).","!فخ: التقسيم لمجموعات بيبدأ من <b>اليمين<\/b> مش من الشمال. <code>111101<\/code> ← <code>0011 1101<\/code> = 3D.","<code>FF<\/code> = 255 = أكبر قيمة في بايت واحد. و <code>10<sub>(16)<\/sub><\/code> = 16 مش 10!","عشان تختار الإجابة الصح في MCQ بسرعة: بص على آخر رمز Hex وطابقه مع آخر 4 bits."],"examples":[{"q":"حوّل <code>111101<sub>(2)<\/sub><\/code> إلى سادس عشر.","a":"<div class=\"calcrow\">0011 | 1101 → 3 | D = <b>3D<sub>(16)<\/sub><\/b><\/div>"},{"q":"حوّل <code>2F<sub>(16)<\/sub><\/code> إلى ثنائي ثم عشري.","a":"<div class=\"calcrow\">2=0010 , F=1111 → 00101111<sub>(2)<\/sub>\n= 32+8+4+2+1 = <b>47<\/b>\nأو: 2×16 + 15 = 47 ✔<\/div>"},{"q":"حوّل العدد العشري 200 إلى سادس عشر.","a":"<div class=\"calcrow\">200 = 128+64+8 → 11001000<sub>(2)<\/sub>\n1100 | 1000 → <b>C8<sub>(16)<\/sub><\/b><\/div>"}],"lab":"hex","practice":[{"t":"fill","q":"حوّل <code>10011010<sub>(2)<\/sub><\/code> إلى سادس عشر = ……","a":["9A","9a"]},{"t":"fill","q":"حوّل <code>A4<sub>(16)<\/sub><\/code> إلى ثنائي = ……","a":["10100100"]},{"t":"mcq","q":"الرمز D في النظام السادس عشر يساوي:","o":["11","12","13","14"],"a":2},{"t":"mcq","q":"<code>C6<sub>(16)<\/sub><\/code> في العشري:","o":["186","198","206","192"],"a":1}],"quiz":[{"t":"mcq","q":"الرقم الثنائي <code>1111<sub>(2)<\/sub><\/code> يساوي في السادس عشر:","o":["E","F","15","1F"],"a":1},{"t":"mcq","q":"الرقم الثنائي <code>10011010<sub>(2)<\/sub><\/code> يعادل في السادس عشر:","o":["A9","91","9A","19"],"a":2},{"t":"mcq","q":"عند تحويل <code>A4<sub>(16)<\/sub><\/code> إلى ثنائي يكون الناتج:","o":["10011010","11100011","11001001","10100100"],"a":3},{"t":"mcq","q":"<code>10<sub>(16)<\/sub><\/code> يساوي في العشري:","o":["10","16","2","8"],"a":1},{"t":"tf","q":"كل رمز في النظام السادس عشر يمثل بـ 4 bits.","a":true},{"t":"tf","q":"عند التحويل من الثنائي إلى السادس عشر نقسم الرقم إلى مجموعات من 4 أرقام بدءًا من اليسار.","a":false,"e":"بدءًا من الخانة الأقل قيمة (اليمين)."},{"t":"tf","q":"<code>FF<sub>(16)<\/sub><\/code> = 255.","a":true},{"t":"fill","q":"حوّل <code>2F<sub>(16)<\/sub><\/code> إلى عشري = ……","a":["47"],"m":2},{"t":"fill","q":"حوّل <code>11000110<sub>(2)<\/sub><\/code> إلى سادس عشر = ……","a":["C6","c6"],"m":2},{"t":"match","q":"صِل:","pairs":[["A","1010"],["C","1100"],["E","1110"],["B","1011"]],"m":4}]},{"id":"6-4","unit":"u6","title":"التمثيل الرقمي للأحرف","en":"Digital Representation of Characters ASCII Unicode","sum":"رمز الحرف، نظام رموز الأحرف، ASCII و Unicode، الترميز وفك الترميز، تلف الأحرف، والخطوط.","intro":"إزاي الكمبيوتر بيخزن حرف A أو كلمة Hello؟ كل حرف له رقم! هنتعلم نقرأ جدول ASCII ونحوّل الكلمات لأكواد.","steps":[{"h":"رمز الحرف ونظام رموز الأحرف","b":"<ul><li><b>رمز الحرف (Character code):<\/b> قيمة رقمية فريدة لكل حرف أو رمز.<\/li><li><b>نظام رموز الأحرف (Character code system):<\/b> جدول يلخص كل حرف وكوده.<\/li><\/ul>"},{"h":"ASCII و Unicode","b":"<ul><li><b>ASCII:<\/b> بيحتوي على الحروف الإنجليزية (A–Z, a–z)، الأرقام (0–9)، الرموز، وأحرف التحكم. <b>مبيدعمش لغات تانية<\/b> زي العربي.<\/li><li><b>Unicode:<\/b> معيار بيجمع حروف كل لغات العالم في نظام واحد، وله أشكال زي <b>UTF-8<\/b> و <b>UTF-16<\/b>.<\/li><\/ul>"},{"h":"إزاي تقرأ جدول ASCII","b":"<p>كود الحرف = <b>الـ 4 bits العليا (العمود)<\/b> + <b>الـ 4 bits الدنيا (الصف)<\/b>.<\/p><div class=\"scroll\"><table class=\"tbl mono\"><tr><th>المدى<\/th><th>العمود (العليا)<\/th><th>أول حرف<\/th><\/tr><tr><td>الأرقام 0–9<\/td><td>3 = 0011<\/td><td>'0' = 30<\/td><\/tr><tr><td>A–O<\/td><td>4 = 0100<\/td><td>'A' = 41<\/td><\/tr><tr><td>P–Z<\/td><td>5 = 0101<\/td><td>'P' = 50<\/td><\/tr><tr><td>a–o<\/td><td>6 = 0110<\/td><td>'a' = 61<\/td><\/tr><tr><td>p–z<\/td><td>7 = 0111<\/td><td>'p' = 70<\/td><\/tr><\/table><\/div><p>المسافة SP = 20.<\/p>"},{"h":"مثال الكتاب: Hello","b":"<div class=\"scroll\"><table class=\"tbl mono\"><tr><th>الحرف<\/th><td>H<\/td><td>e<\/td><td>l<\/td><td>l<\/td><td>o<\/td><\/tr><tr><th>ثنائي<\/th><td>01001000<\/td><td>01100101<\/td><td>01101100<\/td><td>01101100<\/td><td>01101111<\/td><\/tr><tr><th>Hex<\/th><td>48<\/td><td>65<\/td><td>6C<\/td><td>6C<\/td><td>6F<\/td><\/tr><\/table><\/div>"},{"h":"الترميز وفك الترميز وتلف الأحرف والخط","b":"<ul><li><b>الترميز (Encoding):<\/b> تمثيل النص بأكواد الأحرف. والعكس اسمه <b>فك الترميز (Decoding)<\/b>.<\/li><li><b>تلف الأحرف (Character corruption):<\/b> ظهور رموز غريبة بسبب <b>عدم تطابق<\/b> طريقة الترميز وفك الترميز.<\/li><li><b>الخط (Font):<\/b> بيانات <b>شكل<\/b> الحرف (Serif، Sans-serif…).<\/li><\/ul><p>علشان الحرف يظهر على الشاشة أو الطابعة لازم عنصرين: <b>رمز الحرف + الخط<\/b>.<\/p>"}],"keys":["كل حرف له <b>رمز حرف<\/b> رقمي فريد.","ASCII: إنجليزي + أرقام + رموز + أحرف تحكم فقط (لا عربي).","Unicode: كل لغات العالم (UTF-8، UTF-16).","كود ASCII = 4 bits عليا (عمود) + 4 bits دنيا (صف).","Encoding: نص ← كود. Decoding: كود ← نص. عدم التطابق ← <b>تلف الأحرف<\/b>.","عرض الحرف = رمز الحرف + الخط."],"terms":[["Character code","قيمة رقمية فريدة تُعيَّن لكل حرف أو رمز."],["ASCII","نظام يضم الحروف الإنجليزية والأرقام والرموز وأحرف التحكم فقط."],["Unicode","معيار يجمع حروف كل لغات العالم في نظام واحد."],["Encoding","تمثيل سلسلة نصية برموز الأحرف."],["Decoding","العملية العكسية للترميز."],["Character corruption","ظاهرة بسبب عدم تطابق أساليب الترميز وفك الترميز."],["Font","بيانات شكل الأحرف المقابلة لرموز الأحرف."]],"tips":["احفظ 3 أكواد بس: <code>A=41<\/code> ، <code>a=61<\/code> ، <code>0=30<\/code>، وعدّ منهم. B=42، C=43، … I=49، J=4A.","الفرق بين الكبير والصغير = <code>20<sub>(16)<\/sub><\/code> (يعني الـ bit رقم 5 بيتغير).","لو السؤال قالك «الكود بالثنائي»: حوّل كل رمز Hex لـ 4 bits (مثلًا 4A = 0100 1010).","!فخ: ASCII <b>مبيدعمش العربي<\/b>؛ العربي محتاج Unicode.","!فخ: الخط بيحدد <b>الشكل<\/b> مش الكود."],"examples":[{"q":"اكتب كود ASCII بالـ Hex والثنائي لكلمة <code>CAT<\/code>.","a":"<div class=\"calcrow\">C → 43 → 0100 0011\nA → 41 → 0100 0001\nT → 54 → 0101 0100<\/div>"},{"q":"الكود <code>01001010<\/code> يمثل أي حرف؟","a":"0100 = 4 (عمود)، 1010 = A (صف) ← 4A ← <b>J<\/b> (لأن A=41 فعدّ: B42 C43 D44 E45 F46 G47 H48 I49 J4A)."},{"q":"فتحت ملف عربي فظهرت رموز غريبة زي Ø§Ù„. ليه؟","a":"<b>تلف الأحرف (Character corruption)<\/b> بسبب إن الملف اترمّز بطريقة (مثلا UTF-8) واتفك بطريقة مختلفة."}],"lab":"ascii","practice":[{"t":"mcq","q":"كود ASCII للحرف e بالـ Hex:","o":["45","65","6E","56"],"a":1},{"t":"tf","q":"كود ASCII يدعم الحروف العربية.","a":false},{"t":"fill","q":"تمثيل سلسلة نصية برموز الأحرف يسمى ……","a":["الترميز","encoding","ترميز"]},{"t":"mcq","q":"لعرض الأحرف على الشاشة نحتاج إلى:","o":["رمز الحرف فقط","الخط فقط","رمز الحرف والخط","Unicode فقط"],"a":2}],"quiz":[{"t":"mcq","q":"معيار ترميز يجمع الأحرف من جميع أنحاء العالم في نظام واحد:","o":["ASCII","Unicode","Font","Binary"],"a":1},{"t":"mcq","q":"ظاهرة تحدث بسبب عدم تطابق أساليب الترميز وفك الترميز:","o":["Encoding","Decoding","Character corruption","Compression"],"a":2},{"t":"mcq","q":"الكود الثنائي للحرف H:","o":["01001000","01101000","01000100","01001001"],"a":0},{"t":"mcq","q":"بيانات شكل الأحرف المقابلة لرموز الأحرف:","o":["Character code","Font","Unicode","Pixel"],"a":1},{"t":"tf","q":"UTF-8 و UTF-16 من أشكال Unicode.","a":true},{"t":"tf","q":"Decoding هو تمثيل سلسلة نصية برموز الأحرف.","a":false,"e":"ده Encoding؛ Decoding هو العكس."},{"t":"tf","q":"كود الحرف A بالـ Hex هو 41.","a":true},{"t":"fill","q":"اكتب كود ASCII بالـ Hex للحرف l = ……","a":["6C","6c"],"m":2},{"t":"fill","q":"القيمة الرقمية الفريدة التي تعين لكل حرف أو رمز تسمى ……","a":["رمز الحرف","character code","كود الحرف"]},{"t":"match","q":"صِل الحرف بكوده (Hex):","pairs":[["H","48"],["o","6F"],["e","65"]],"m":3}]},{"id":"6-5","unit":"u6","title":"العمليات الحسابية العددية (1)","en":"Numerical Calculations 1 binary addition subtraction","sum":"جمع وطرح الأعداد الثنائية مع الحمل (Carry) والاستلاف (Borrow).","intro":"الجمع والطرح في الثنائي زي العشري بالظبط، بس الحمل بيحصل لما المجموع يوصل 2. يلا نتعلم القواعد الأربعة ونطبقها.","steps":[{"h":"قواعد الجمع الثنائي","b":"<div class=\"calcrow\">0 + 0 = 0\n0 + 1 = 1\n1 + 1 = 10   (اكتب 0 واحمل 1)\n1 + 1 + 1 = 11   (اكتب 1 واحمل 1)<\/div><p>الحمل (Carry) بيحصل لما المجموع يوصل <b>2<\/b>.<\/p>"},{"h":"مثال الكتاب: 0101 + 1001","b":"<div class=\"calcrow\">حمل:   0001\n        0101\n      + 1001\n      ──────\n        <b>1110<\/b><sub>(2)<\/sub><\/div><p>تأكيد: 5 + 9 = 14 = 1110 ✔. ابدأ دايمًا من <b>اليمين<\/b>.<\/p>"},{"h":"قواعد الطرح الثنائي","b":"<div class=\"calcrow\">0 − 0 = 0\n1 − 0 = 1\n1 − 1 = 0\n10 − 1 = 1   (استلاف)<\/div><p>لما المطروح منه ميكفيش، نستلف <b>2<\/b> من الخانة اللي على الشمال (يعني 1 من فوق يبقى «1 1» تحت).<\/p>"},{"h":"مثال الكتاب: 1010 − 0110","b":"<div class=\"calcrow\">  1010\n− 0110\n──────\n  <b>0100<\/b><sub>(2)<\/sub><\/div><p>تأكيد: 10 − 6 = 4 = 0100 ✔<\/p>"}],"keys":["1 + 1 = 10 (اكتب 0 واحمل 1). 1 + 1 + 1 = 11 (اكتب 1 واحمل 1).","الحمل يحصل عند المجموع 2.","10 − 1 = 1 (استلاف 2 من الخانة الأعلى).","ابدأ من اليمين دايمًا، وتأكد بالتحويل للعشري."],"terms":[["Carry الحمل","قيمة 1 تنتقل للخانة الأعلى عندما يصل المجموع إلى 2."],["Borrow الاستلاف","استعارة قيمة 2 من الخانة الأعلى عندما لا يكفي المطروح منه."],["1+1","10₂"],["1+1+1","11₂"],["10−1","1₂"]],"tips":["أسهل طريقة تتأكد: حوّل الرقمين للعشري، احسب، وحوّل الناتج للثنائي.","!فخ: 1 + 1 = <b>10<\/b> مش 2 (مفيش رقم 2 في الثنائي).","لو بتجمع عمود فيه 3 وحايد (1+1+الحمل 1) ← اكتب 1 واحمل 1.","ناتج جمع رقمين كل واحد n bits ممكن يطلع n+1 bits."],"examples":[{"q":"احسب <code>1011 + 0110<\/code>.","a":"<div class=\"calcrow\">حمل:  1110\n       1011\n     + 0110\n     ───────\n      <b>10001<\/b><sub>(2)<\/sub><\/div>تأكيد: 11 + 6 = 17 = 10001 ✔"},{"q":"احسب <code>1101 − 0110<\/code>.","a":"<div class=\"calcrow\">  1101\n− 0110\n──────\n  <b>0111<\/b><sub>(2)<\/sub><\/div>تأكيد: 13 − 6 = 7 ✔"},{"q":"احسب <code>111 + 1<\/code>.","a":"<b>1000<sub>(2)<\/sub><\/b> (7 + 1 = 8)."}],"lab":"binadd","practice":[{"t":"fill","q":"<code>0101 + 1001<\/code> = ……","a":["1110"]},{"t":"fill","q":"<code>1010 − 0110<\/code> = ……","a":["0100","100"]},{"t":"mcq","q":"<code>1 + 1 + 1<\/code> في الثنائي =","o":["3","10","11","111"],"a":2},{"t":"tf","q":"في الجمع الثنائي يحدث الحمل عندما يصل المجموع إلى 2.","a":true}],"quiz":[{"t":"mcq","q":"<code>1<sub>(2)<\/sub> + 1<sub>(2)<\/sub><\/code> =","o":["2","10<sub>(2)<\/sub>","11<sub>(2)<\/sub>","0"],"a":1},{"t":"mcq","q":"<code>10<sub>(2)<\/sub> − 1<sub>(2)<\/sub><\/code> =","o":["1<sub>(2)<\/sub>","0","11<sub>(2)<\/sub>","9"],"a":0},{"t":"mcq","q":"<code>0110 + 0011<\/code> =","o":["1001","1010","0111","1100"],"a":0,"e":"6 + 3 = 9 = 1001"},{"t":"mcq","q":"<code>1100 − 0101<\/code> =","o":["0110","0111","1001","0011"],"a":1,"e":"12 − 5 = 7 = 0111"},{"t":"tf","q":"في الطرح الثنائي عند عدم كفاية المطروح منه نستلف 2 من الخانة الأعلى.","a":true},{"t":"tf","q":"<code>1 + 1 + 1 = 10<sub>(2)<\/sub><\/code>","a":false,"e":"= 11₂"},{"t":"tf","q":"<code>1111 + 1 = 10000<sub>(2)<\/sub><\/code>","a":true},{"t":"fill","q":"<code>1011 + 0110<\/code> = ……","a":["10001"],"m":2},{"t":"fill","q":"<code>1101 − 0110<\/code> = ……","a":["0111","111"],"m":2},{"t":"match","q":"صِل:","pairs":[["0 + 1","1"],["1 + 1","10"],["1 + 1 + 1","11"]],"m":3}]},{"id":"6-6","unit":"u6","title":"العمليات الحسابية العددية (2)","en":"Numerical Calculations 2 complement twos complement","sum":"المكملات: المكمل لـ 10 والمكمل لـ 2، وإجراء الطرح عن طريق الجمع بالمكملات.","intro":"الكمبيوتر مبيعرفش يطرح! بيحوّل الطرح لجمع باستخدام المكملات. هنتعلم نجيب المكمل ونطرح بيه في 3 خطوات.","steps":[{"h":"يعني إيه مكمل (Complement)؟","b":"<p>المكمل: <b>أصغر رقم لما نضيفه لرقم معين يعمل حمل (carry) للخانة الأعلى<\/b>. بيستخدم لتمثيل الأعداد السالبة في الكمبيوتر.<\/p>"},{"h":"المكمل لـ 10 (العشري)","b":"<p>المكمل لـ 10 للعدد = (10 أس عدد الخانات) − العدد. أو: المكمل لـ 9 (اطرح كل رقم من 9) + 1.<\/p><div class=\"calcrow\">المكمل لـ 10 للعدد 71 = 100 − 71 = <b>29<\/b>\nالمكمل لـ 9 للعدد 635 = 364\nالمكمل لـ 10 للعدد 635 = 364 + 1 = <b>365<\/b><\/div>"},{"h":"المكمل لـ 2 (الثنائي)","b":"<p>خطوتين سهلين: <b>اعكس كل bit<\/b> (0↔1) = المكمل لـ 1، وبعدين <b>زوّد 1<\/b> = المكمل لـ 2.<\/p><div class=\"calcrow\">0101 → اعكس → 1010 (المكمل لـ 1)\n     → +1    → <b>1011<\/b> (المكمل لـ 2)<\/div><p>تأكيد: 0101 + 1011 = 10000 (حمل للخانة الأعلى) ✔<\/p>"},{"h":"الطرح باستخدام المكملات (3 خطوات)","b":"<ol><li>هات <b>مكمل المطروح<\/b>.<\/li><li><b>اجمعه<\/b> مع المطروح منه.<\/li><li><b>تجاهل الخانة الزيادة<\/b> على الشمال.<\/li><\/ol><div class=\"calcrow\">8 − 6:  مكمل 6 = 4 → 8 + 4 = 12 → <b>2<\/b>\n1000 − 0111:  مكمل 0111 = 1001\n1000 + 1001 = 10001 → تجاهل → <b>0001<\/b><\/div>"}],"keys":["المكمل: أصغر رقم يضاف فيعمل حمل للخانة الأعلى.","المكمل لـ 10 = المكمل لـ 9 + 1 (أو 10<sup>n<\/sup> − العدد).","المكمل لـ 2 = اعكس كل bit ثم +1.","الطرح بالمكملات: مكمل المطروح ← اجمع ← تجاهل الخانة الزيادة.","الكمبيوتر بيعمل الطرح عن طريق <b>الجمع<\/b> بالمكملات."],"terms":[["Complement المكمل","أصغر رقم ينتج عند إضافته لعدد طبيعي ترحيلًا للخانة الأعلى."],["10's complement","المكمل في النظام العشري."],["2's complement","المكمل في النظام الثنائي: اعكس ثم أضف 1."],["1's complement","عكس كل bit فقط."],["مكمل 71","29"],["مكمل 0101","1011"]],"tips":["اختصار المكمل لـ 2: من اليمين، سيب الأرقام زي ما هي لحد أول 1 (وسيبه كمان)، وبعدين اعكس الباقي. <code>0110<\/code> ← سيب «10» واعكس «01» ← <code>1010<\/code>.","!فخ: المكمل لـ 2 لازم يكون بنفس عدد الخانات (4 bits ← 4 bits).","!فخ: متنساش تتجاهل الخانة الزيادة في آخر خطوة.","تأكد: العدد + مكمله لـ 2 = 1 ومعاه أصفار بعدد الخانات."],"examples":[{"q":"أوجد المكمل لـ 2 للعدد <code>0110<\/code>.","a":"<div class=\"calcrow\">اعكس: 1001 → +1 → <b>1010<\/b><\/div>"},{"q":"احسب <code>1100 − 0011<\/code> باستخدام المكمل لـ 2.","a":"<div class=\"calcrow\">1) مكمل 0011 = 1100 + 1 = 1101\n2) 1100 + 1101 = 11001\n3) تجاهل → <b>1001<\/b><sub>(2)<\/sub><\/div>تأكيد: 12 − 3 = 9 ✔"},{"q":"احسب <code>93 − 25<\/code> باستخدام المكمل لـ 10.","a":"<div class=\"calcrow\">مكمل 25 = 75\n93 + 75 = 168 → تجاهل الـ 1 → <b>68<\/b><\/div>"}],"lab":"comp","practice":[{"t":"fill","q":"المكمل لـ 10 للعدد 71 = ……","a":["29"]},{"t":"fill","q":"المكمل لـ 2 للعدد <code>0101<\/code> = ……","a":["1011"]},{"t":"mcq","q":"الخطوة الأخيرة في الطرح باستخدام المكملات:","o":["إيجاد المكمل","الجمع","تجاهل الخانة الزيادة","الضرب في 2"],"a":2},{"t":"tf","q":"المكمل لـ 10 للعدد 635 هو 365.","a":true}],"quiz":[{"t":"mcq","q":"المكمل لـ 2 للعدد <code>0111<\/code>:","o":["1000","1001","0110","1110"],"a":1},{"t":"mcq","q":"المكمل لـ 10 للعدد 6:","o":["3","4","5","6"],"a":1},{"t":"mcq","q":"ناتج <code>1000 − 0111<\/code> بالمكملات:","o":["0001","0010","1111","10001"],"a":0},{"t":"mcq","q":"المكمل لـ 1 للعدد <code>0101<\/code>:","o":["1010","1011","0101","0110"],"a":0},{"t":"tf","q":"الكمبيوتر يجري عملية الطرح عن طريق الجمع مع المكملات.","a":true},{"t":"tf","q":"للحصول على المكمل لـ 2 نعكس كل bit فقط.","a":false,"e":"نعكس ثم نضيف 1."},{"t":"tf","q":"تستخدم المكملات لتمثيل الأعداد السالبة في الكمبيوتر.","a":true},{"t":"fill","q":"المكمل لـ 2 للعدد <code>0110<\/code> = ……","a":["1010"],"m":2},{"t":"fill","q":"احسب <code>1100 − 0011<\/code> بالمكمل لـ 2 = ……","a":["1001"],"m":2},{"t":"match","q":"رتب خطوات الطرح بالمكملات:","pairs":[["الخطوة 1","إيجاد مكمل المطروح"],["الخطوة 2","الجمع"],["الخطوة 3","تجاهل الخانة الزيادة"]],"m":3}]},{"id":"6-8","unit":"u6","title":"رقمنة الصور","en":"Digitization of Images pixel resolution gradation","sum":"البكسل، خطوات الرقمنة (أخذ العينات، التكميم، الترميز)، الدقة والتدرج، حجم الصورة، النقطي والمتجه، وتمثيل الألوان.","intro":"الصورة على الكمبيوتر عبارة عن مربعات صغيرة اسمها بكسل. هنعرف إزاي الصورة بتتحول لأرقام، ونحسب حجمها بالـ bits والـ Bytes.","steps":[{"h":"البكسل (Pixel)","b":"<p><b>البكسل:<\/b> أصغر وحدة تتكون منها الصورة. الصورة الرقمية = ترتيب من البكسلات.<\/p>"},{"h":"خطوات رقمنة الصورة","b":"<ol><li><b>أخذ العينات (Sampling):<\/b> تقسيم الصورة لبكسلات واستخراج السطوع الممثل لكل بكسل.<br>• <b>الدقة (Resolution):<\/b> درجة دقة البكسلات عند أخذ العينات. خلي بالك من الفرق: <b>أبعاد الصورة بالبكسل<\/b> = العرض × الارتفاع (زي 640×480 بكسل) وهي عدد البكسلات نفسه، أما <b>dpi<\/b> = عدد النقط/البكسل في البوصة الواحدة عند الطباعة أو العرض (كثافة بالنسبة للحجم الفعلي). نفس الأبعاد 640×480 ممكن تتطبع بـ dpi مختلف حسب مقاس الطباعة، وتغيير رقم الـ dpi لوحده مش بيغيّر عدد البكسلات.<\/li><li><b>التكميم / التقدير الرقمي (Quantization):<\/b> تحويل سطوع كل بكسل لقيم رقمية مقسمة لمستويات.<br>• <b>التدرج (Gradation):<\/b> عدد المستويات، ويتحدد بعدد الـ bits لكل بكسل (8 bits ← 256 مستوى من 0 لـ 255).<\/li><li><b>الترميز (Encoding):<\/b> التعبير عن القيم بالثنائي 0 و 1.<\/li><\/ol>"},{"h":"حساب حجم الصورة","b":"<div class=\"calcrow\">الحجم (bit) = (البكسلات الرأسية × الأفقية) × عدد bits اللون<\/div><p>كل ما <b>الدقة والتدرج زادوا<\/b> ← الصورة <b>أنعم وأوضح<\/b> ← بس <b>حجم البيانات يزيد<\/b>.<\/p><div class=\"calcrow\">640 × 480 × 24 = 7,372,800 bit\n÷ 8 = 921,600 B ÷ 1024 = <b>900 KB<\/b><\/div>"},{"h":"النقطي مقابل المتجه","b":"<div class=\"scroll\"><table class=\"tbl\"><tr><th><\/th><th>النقطي (Raster)<\/th><th>المتجه (Vector)<\/th><\/tr><tr><td>بيتكون من<\/td><td>ترتيب بكسلات<\/td><td>إحداثيات نقط + زوايا وسمك الخطوط<\/td><\/tr><tr><td>عند التكبير<\/td><td>يظهر متكسر/متعرج (<b>Jaggies<\/b>)<\/td><td>يفضل ناعم<\/td><\/tr><tr><td>البرنامج<\/td><td>برامج التلوين (Painting) زي Photoshop<\/td><td>برامج الرسم (Drawing) زي Illustrator<\/td><\/tr><\/table><\/div>"},{"h":"تمثيل الألوان","b":"<ul><li><b>ألوان الضوء الأساسية:<\/b> أحمر، أخضر، أزرق (RGB). خلطها يزود السطوع ويقرب من <b>الأبيض<\/b> ← <b>مزج جمعي (Additive)<\/b>: التليفزيون وشاشات الكمبيوتر.<\/li><li><b>ألوان الصبغة الأساسية:<\/b> سماوي، أرجواني، أصفر (CMY). خلطها يغمّق ويقرب من <b>الأسود<\/b> ← <b>مزج طرحي (Subtractive)<\/b>: الطابعات الملونة.<\/li><li><b>الألوان الكاملة 24-bit:<\/b> كل لون من RGB بـ 256 مستوى (8 bits) × 3 = <b>24 bits<\/b>.<\/li><\/ul>"}],"keys":["البكسل = أصغر وحدة في الصورة.","الرقمنة: <b>أخذ العينات ← التكميم ← الترميز<\/b>.","أبعاد الصورة بالبكسل = عرض × ارتفاع؛ dpi = كثافة البكسل في البوصة عند الطباعة/العرض. التدرج ← يتحدد بعدد bits لكل بكسل (2<sup>n<\/sup> مستوى).","حجم الصورة = عرض × ارتفاع × bits اللون (بالـ bit)، وبعدين ÷ 8 للـ Byte.","Raster ← Jaggies، برامج تلوين. Vector ← إحداثيات، برامج رسم.","RGB جمعي ← أبيض (شاشات). CMY طرحي ← أسود (طابعات). 24-bit = 8×3."],"terms":[["Pixel","أصغر وحدة تشكل الصورة."],["Sampling","تقسيم الصورة لبكسلات واستخراج السطوع لكل منها."],["Resolution","درجة دقة البكسلات عند أخذ العينات؛ أبعاد الصورة بالبكسل (عرض × ارتفاع) غير الـ dpi (بكسل في البوصة عند الطباعة)."],["Quantization","تحويل سطوع كل بكسل إلى قيم رقمية مقسمة لمستويات."],["Gradation","قيمة المستوى التي تمثل كثافة اللون لكل بكسل."],["Jaggies","التعرجات التي تظهر عند تكبير الصورة النقطية."],["Additive mixing","مزج ألوان الضوء RGB، يستخدم في الشاشات."],["Subtractive mixing","مزج ألوان الصبغة CMY، يستخدم في الطابعات."]],"tips":["ترتيب الخطوات بالإنجليزي <b>S-Q-E<\/b>: Sampling ← Quantization ← Encoding.","!فخ: في حساب الحجم متنساش تقسم على <b>8<\/b> علشان تحوّل لـ Byte قبل ما تقسم على 1024.","عدد الألوان = 2<sup>عدد الـ bits<\/sup>: 1 bit ← أبيض وأسود، 8 bits ← 256، 24 bits ← 16,777,216 لون.","!فخ: الشاشات = <b>جمعي<\/b> (RGB)، الطابعات = <b>طرحي<\/b> (CMY). متعكسهمش.","لو الصورة لوجو محتاج يتكبر للافتة كبيرة ← استخدم <b>Vector<\/b>."],"examples":[{"q":"صورة 100 × 100 بكسل، كل بكسل 8 bits. احسب حجمها بالـ Byte.","a":"<div class=\"calcrow\">100 × 100 × 8 = 80,000 bit\n÷ 8 = <b>10,000 Byte<\/b><\/div>"},{"q":"صورة 1024 × 768 بألوان 24-bit. احسب حجمها بالـ KB.","a":"<div class=\"calcrow\">1024 × 768 × 24 = 18,874,368 bit\n÷ 8 = 2,359,296 B\n÷ 1024 = <b>2304 KB<\/b> (= 2.25 MB)<\/div>"},{"q":"كم مستوى تدرج يمكن تمثيله لو كل بكسل 4 bits؟","a":"2<sup>4<\/sup> = <b>16<\/b> مستوى (من 0 لـ 15)."}],"lab":"img","practice":[{"t":"mcq","q":"وحدة قياس الدقة:","o":["bit","dpi","Hz","Byte"],"a":1},{"t":"fill","q":"صورة 10 × 10 بكسل و 8 bits لكل بكسل. حجمها بالـ Byte = ……","a":["100"]},{"t":"tf","q":"مزج ألوان الضوء الأساسية يقرب اللون من الأسود.","a":false,"e":"يقرب من الأبيض."},{"t":"mcq","q":"الصورة التي تظهر متعرجة عند التكبير:","o":["Vector","Raster","SVG","Font"],"a":1}],"quiz":[{"t":"mcq","q":"أصغر وحدة تشكل صورة:","o":["bit","Pixel","dpi","Byte"],"a":1},{"t":"mcq","q":"الخطوة التي يتم فيها تحويل سطوع كل بكسل إلى قيم رقمية مقسمة لمستويات:","o":["أخذ العينات","التكميم","الترميز","الضغط"],"a":1},{"t":"mcq","q":"يستخدم المزج الطرحي للألوان في:","o":["التليفزيون","شاشات الكمبيوتر","الطابعات الملونة","الموبايل"],"a":2},{"t":"mcq","q":"صورة 200 × 100 بكسل و 8 bits لكل بكسل، حجمها:","o":["20,000 B","160,000 B","2,000 B","20 KB"],"a":0,"e":"200×100×8 = 160,000 bit ÷ 8 = 20,000 B"},{"t":"mcq","q":"عدد الـ bits في الألوان الكاملة:","o":["8","16","24","256"],"a":2},{"t":"tf","q":"كلما ارتفعت الدقة والتدرج تحسنت جودة الصورة وزاد حجم البيانات.","a":true},{"t":"tf","q":"الصور المتجهة (Vector) يتم رسمها باستخدام برامج التلوين.","a":false,"e":"برامج الرسم Drawing."},{"t":"tf","q":"عند 8 bits لكل بكسل يمكن تمثيل 256 مستوى من 0 إلى 255.","a":true},{"t":"fill","q":"التعرجات التي تظهر عند تكبير الصورة النقطية تسمى ……","a":["jaggies","التعرجات","الجاجيز"]},{"t":"fill","q":"صورة 640 × 480 بكسل بألوان 24-bit حجمها بالـ KB = ……","a":["900"],"m":2},{"t":"match","q":"رتّب ورقّم خطوات الرقمنة:","pairs":[["Sampling","الخطوة الأولى"],["Quantization","الخطوة الثانية"],["Encoding","الخطوة الثالثة"]],"m":3}]},{"id":"6-10","unit":"u6","title":"تصميم المعلومات","en":"Information Design UI UX LATCH","sum":"طرق تصميم المعلومات (التجريد، التصور، الهيكلة)، واجهة المستخدم CUI و GUI، تجربة المستخدم، التصميم الشامل، ومبدأ LATCH.","intro":"إزاي نعرض المعلومة بشكل يفهمه أي حد بسرعة؟ ده تصميم المعلومات. هنتعرف على أدواته ومبادئ تصميم الواجهات ومبدأ LATCH للتنظيم.","steps":[{"h":"تصميم المعلومات","b":"<p><b>تصميم المعلومات (Information design):<\/b> تنظيم المعلومات والتعبير عنها بشكل إبداعي حسب الغرض، علشان الرسالة توصل صح للجمهور المستهدف.<\/p>"},{"h":"طرق تصميم المعلومات","b":"<ol><li><b>التجريد (Abstraction):<\/b> نقل المعلومة المقصودة ببساطة من وسط كمية كبيرة من البيانات.<ul><li><b>الرسم التصويري (Pictogram):<\/b> رمز مصور بيوصل المعلومة من غير كلام، زي علامات المحطات والمطارات.<\/li><li><b>الأيقونة (Icon):<\/b> صورة بتمثل محتوى برنامج على الكمبيوتر أو الموبايل.<\/li><\/ul><\/li><li><b>التصور (Visualization):<\/b> عرض المعلومات بصريًا: جداول، رسوم بيانية.<\/li><li><b>الهيكلة (Structuring):<\/b> ترتيب المعلومات حسب العلاقات والمستويات والمراحل والترتيب: القوائم الهرمية في المواقع، خرائط المولات.<\/li><\/ol>"},{"h":"واجهة المستخدم (UI)","b":"<p>نظام لنقل المعلومات بين الإنسان والجهاز (إدخال صوتي، شاشة لمس، كيبورد).<\/p><ul><li><b>CUI:<\/b> بتشغّل الجهاز بكتابة <b>أوامر<\/b> بالكيبورد.<\/li><li><b>GUI:<\/b> أوامر بديهية باستخدام <b>الأيقونات والأزرار<\/b>.<\/li><\/ul>"},{"h":"مفاهيم سهولة الاستخدام","b":"<ul><li><b>تجربة المستخدم (UX):<\/b> التجربة أو الأثر العاطفي اللي بيكتسبه المستخدم من المنتج.<\/li><li><b>الإمكانية (Affordance):<\/b> الأفعال اللي ممكن تتعمل على الشيء (الزرار يتداس).<\/li><li><b>الدلالة (Signifier):<\/b> إشارات بتدفع المستخدم يعمل فعل (كلمة «اسحب» على الباب).<\/li><li><b>قابلية الاستخدام (Usability):<\/b> مقياس سهولة الاستخدام والفهم.<\/li><li><b>إمكانية الوصول (Accessibility):<\/b> سهولة وصول مجموعة واسعة من الناس للمعلومات والخدمات.<\/li><li><b>التصميم الشامل (Universal design):<\/b> تصميم يقدر يستخدمه الكل بغض النظر عن السن أو اللغة أو الجنسية أو القدرة الجسدية.<\/li><\/ul>"},{"h":"مبدأ LATCH لتنظيم المعلومات","b":"<div class=\"scroll\"><table class=\"tbl\"><tr><th>الحرف<\/th><th>التصنيف حسب<\/th><th>مثال<\/th><\/tr><tr><td><b>L<\/b>ocation<\/td><td>الموقع الفعلي<\/td><td>خريطة مول، دليل محافظات<\/td><\/tr><tr><td><b>A<\/b>lphabet<\/td><td>الترتيب الأبجدي<\/td><td>القاموس، دليل التليفونات<\/td><\/tr><tr><td><b>T<\/b>ime<\/td><td>تسلسل الوقت<\/td><td>جدول القطارات، خط زمني تاريخي<\/td><\/tr><tr><td><b>C<\/b>ategory<\/td><td>الفئة / النوع<\/td><td>أقسام السوبر ماركت<\/td><\/tr><tr><td><b>H<\/b>ierarchy<\/td><td>الحجم / المستوى / الدرجة<\/td><td>ترتيب الطلاب بالدرجات، الأسعار<\/td><\/tr><\/table><\/div>"}],"keys":["طرق التصميم: <b>التجريد<\/b> (Pictogram/Icon) – <b>التصور<\/b> (جداول/رسوم) – <b>الهيكلة<\/b> (قوائم هرمية/خرائط).","CUI = أوامر نصية. GUI = أيقونات وأزرار.","UX = تجربة وإحساس. Affordance = إيه اللي ممكن يتعمل. Signifier = إشارة تقولك اعمل إيه.","Accessibility = وصول أوسع. Universal design = للجميع بلا استثناء.","LATCH: موقع – أبجدي – زمن – فئة – هرمية."],"terms":[["Information design","تنظيم المعلومات والتعبير عنها إبداعيًا وفقًا لغرضها لتصل الرسالة صحيحة."],["Pictogram","رمز تصويري لنقل المعلومات بدون كلمات."],["Icon","تمثيل لمحتوى البرنامج بالصور على الكمبيوتر أو الهاتف."],["CUI","تشغيل الجهاز بإدخال أوامر بلوحة المفاتيح."],["GUI","واجهة تستخدم الأيقونات والأزرار."],["UX","الخبرة أو الأثر العاطفي من التفاعل مع المنتج."],["Affordance","الإجراءات التي يمكن تنفيذها على كائن."],["Signifier","إشارات تدفع المستخدم لاتخاذ إجراء."],["Universal design","تصميم يستخدمه الجميع بغض النظر عن العمر واللغة والقدرة."]],"tips":["LATCH ≈ كلمة <b>latch<\/b> (مزلاج الباب) ← L A T C H.","!فخ: Hierarchy في LATCH = حسب <b>الحجم/الكمية/المستوى<\/b>، مش حسب النوع (ده Category).","!فخ: علامة الحمام في المطار = <b>Pictogram<\/b>، أما أيقونة الواتساب على الموبايل = <b>Icon<\/b>.","كلمة «Push» على الباب = <b>Signifier<\/b>. إن الباب أصلًا ممكن يتزق = <b>Affordance<\/b>.","Command Prompt = CUI. ويندوز بأيقوناته = GUI."],"examples":[{"q":"ترتيب الطلاب حسب مجموعهم من الأعلى للأقل. ده أي تصنيف في LATCH؟","a":"<b>Hierarchy (الهرمية)<\/b> لأنه بالقيمة/المستوى."},{"q":"قائمة منسدلة في موقع: «منتجات ← موبايلات ← سامسونج». ده أي طريقة تصميم؟","a":"<b>الهيكلة (Structuring)<\/b> – قائمة هرمية."},{"q":"رصيف ومنحدر للكراسي المتحركة وأزرار بطريقة برايل في الأسانسير. ده مثال على إيه؟","a":"<b>التصميم الشامل (Universal design)<\/b> / إمكانية الوصول."}],"lab":"sort","sort":{"title":"صنّف حسب مبدأ LATCH","cats":["Location","Alphabet","Time","Category","Hierarchy"],"items":[["خريطة الأدوار في مول",0],["قاموس الكلمات",1],["جدول مواعيد القطارات",2],["أقسام السوبر ماركت (خضار، ألبان…)",3],["ترتيب الأوائل بالدرجات",4],["أسماء الطلاب في الكشف أبجديًا",1],["الخط الزمني للأحداث التاريخية",2],["ترتيب المنتجات من الأغلى للأرخص",4]]},"practice":[{"t":"mcq","q":"رمز مصور لنقل المعلومات دون استخدام كلمات ويستخدم في المحطات:","o":["Icon","Pictogram","GUI","Font"],"a":1},{"t":"fill","q":"واجهة يتم فيها تشغيل الجهاز بإدخال أوامر عن طريق لوحة المفاتيح ……","a":["CUI","cui"]},{"t":"tf","q":"تنظيم البيانات حسب الترتيب الأبجدي يندرج تحت Alphabet في مبدأ LATCH.","a":true},{"t":"mcq","q":"الجداول والرسوم البيانية أمثلة على:","o":["التجريد","التصور","الهيكلة","التصميم الشامل"],"a":1}],"quiz":[{"t":"mcq","q":"نقل المعلومات المقصودة ببساطة من وسط كمية كبيرة من البيانات:","o":["التجريد","التصور","الهيكلة","الترميز"],"a":0},{"t":"mcq","q":"الإشارات التي تدفع المستخدمين لاتخاذ إجراء:","o":["Affordance","Signifier","Usability","UX"],"a":1},{"t":"mcq","q":"واجهة تسمح بإصدار أوامر بديهية باستخدام الأيقونات والأزرار:","o":["CUI","GUI","UX","LATCH"],"a":1},{"t":"mcq","q":"تصميم يستخدمه جميع الناس بغض النظر عن العمر أو اللغة أو القدرة الجسدية:","o":["Usability","Universal design","Signifier","Visualization"],"a":1},{"t":"tf","q":"القوائم الهرمية على صفحات الويب وخرائط المتاجر أمثلة على الهيكلة.","a":true},{"t":"tf","q":"تجربة المستخدم UX هي مقياس لسهولة الاستخدام فقط.","a":false,"e":"UX هي التجربة والأثر العاطفي؛ المقياس هو Usability."},{"t":"tf","q":"في مبدأ LATCH يعتمد تصنيف Hierarchy على التغيرات الكمية مثل الحجم والمستوى.","a":true},{"t":"fill","q":"سهولة الوصول إلى المعلومات والخدمات لمجموعة واسعة من الأشخاص تسمى ……","a":["امكانية الوصول","إمكانية الوصول","accessibility"]},{"t":"fill","q":"تنظيم البيانات حسب الترتيب الأبجدي يسمى في LATCH ……","a":["alphabet","الأبجدية","الابجديه"]},{"t":"match","q":"صِل:","pairs":[["Location","الموقع الفعلي"],["Time","تسلسل الأحداث زمنيًا"],["Category","الفروق بين الأشياء (النوع)"],["Hierarchy","الحجم والمستوى"]],"m":4}]}];
+</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), app=$('#app');
+const LET=T.letters;
+const store={get(k,d){try{const v=localStorage.getItem('ictsum_'+T.lang+'_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ictsum_'+T.lang+'_'+k,JSON.stringify(v))}catch(e){}}};
+const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th;
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n)};
+$('#brand').textContent=S.brand;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const done=store.get('done_'+UNIT.id,{});
+const U=S.units[UNIT.id];
+let h=`<div class="hero"><div class="wrap" style="position:relative">
+ <span class="uni">${UNIT.tag} · ${S.subject}</span>
+ <h1>${UNIT.name}</h1><p>${U.intro}</p>
+ <div class="minute"><h3>${S.t.minute}</h3><ul>${U.minute.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="lmap">${LESSONS.map(l=>`<a href="#L${l.id}" data-id="${l.id}" class="${done[l.id]?'done':''}"><span class="mono">${l.id}</span><br>${l.title}</a>`).join('')}<a href="#END"><span class="mono">★</span><br>${S.t.bigZeit}</a></div>
+ <div class="coverage">${T.lang==='ar'?'📌 التغطية: الوحدات 1 و2 و3 و6 و7 فقط — الوحدتان 4 و5 ملغيتان وغير موجودتين في هذه الملفات.':'📌 Coverage: Chapters 1, 2, 3, 6 and 7 only — Chapters 4 and 5 are cancelled and not included.'}</div><div class="toolbar"><button id="examJump">${T.lang==='ar'?'📝 امتحان شامل على الوحدة':'📝 Full chapter exam'}</button><button id="openAll">${S.t.openAll}</button><button id="printBtn">🖨️ ${S.t.print}</button></div>
+</div></div>
+<nav class="subnav"><div class="wrap">${LESSONS.map(l=>`<a href="#L${l.id}">${l.id}</a>`).join('')}<a href="#END">★ ${S.t.bigZeit}</a></div></nav>
+<div class="wrap">`;
+LESSONS.forEach(L=>{
+  const X=S.lessons[L.id];
+  const tips=L.tips.filter(t=>!t.startsWith('!')), traps=L.tips.filter(t=>t.startsWith('!')).map(t=>t.slice(1));
+  const mins=Math.max(4,Math.round(L.steps.length*1.6+L.keys.length*.4));
+  h+=`<section class="lsec" id="L${L.id}"><div class="lt"><span class="num">${L.id}</span><h2>${L.title}</h2><span class="rt">⏱ ${S.t.read.replace('{m}',mins)}</span></div>
+  <div class="hook">💬 ${X.hook}</div>
+  <div class="part"><h3>📖 ${S.t.explain}</h3><p class="muted" style="margin-top:-6px">${S.t.explainHint}</p>${L.steps.map((s,i)=>`<details class="st"${i===0?' open':''}><summary><span class="n">${i+1}</span>${s.h}</summary><div class="bd">${s.b}</div></details>`).join('')}</div>
+  <div class="part"><h3>📌 ${S.t.keys}</h3><div class="keys">${L.keys.map(k=>`<div class="key">${k}</div>`).join('')}</div></div>
+  <div class="part zeit"><h3>🫒 ${S.t.zeit}</h3><ol>${X.zeit.map(z=>`<li>${z}</li>`).join('')}</ol></div>
+  <div class="part"><h3>💡 ${S.t.tips}</h3><div class="tips">${tips.concat(X.tips||[]).map(t=>`<div class="tip"><span class="i">💡</span><div>${t}</div></div>`).join('')}</div></div>
+  <div class="part"><h3>🚫 ${S.t.mist}</h3><div class="mist">${X.mist.map(m=>`<div class="mrow2"><div class="w">${m[0]}</div><div class="r">${m[1]}</div></div>`).join('')}${traps.map(t=>`<div class="trap">${t}</div>`).join('')}</div></div>
+  ${L.terms&&L.terms.length?`<div class="part"><h3>🃏 ${S.t.terms}</h3><p class="muted" style="margin:-6px 0 0">${S.t.flipHint}</p><div class="terms">${L.terms.map(t=>`<button class="flip"><div class="in"><div class="f">${t[0]}</div><div class="b">${t[1]}</div></div></button>`).join('')}</div></div>`:''}
+  ${L.lab?`<div class="part"><details class="labwrap"><summary>🧪 ${S.t.lab}</summary>${[].concat(L.lab).map((x,i)=>`<div class="lab" id="lab_${L.id}_${i}" data-lab="${x}" data-l="${L.id}" style="margin-bottom:12px"></div>`).join('')}</details></div>`:''}
+  ${L.examples&&L.examples.length?`<div class="part"><h3>✏️ ${T.lang==='ar'?'أمثلة محلولة (فكّر الأول)':'Worked examples (think first)'}</h3><p class="muted">${T.lang==='ar'?'فكّر الأول… وبعدين افتح الحل وقارن بطريقتك.':'Think first… then open the solution and compare.'}</p>${L.examples.map(x=>`<div class="qcard"><p class="qtext">${x.q}</p><button type="button" class="btn sm ghost exbtn">${T.showSol}</button><div class="exsol" hidden>${x.a}</div></div>`).join('')}</div>`:''}
+  <div class="part"><h3>🎯 ${T.lang==='ar'?'تدريبات الدرس — جاوب وصحّح فورًا':'Lesson practice — answer, then check instantly'}</h3><div data-practice="${L.id}"></div></div>
+  <div class="part"><h3>📝 ${T.lang==='ar'?'امتحان الدرس':'Lesson exam'}</h3><div data-lexam="${L.id}"></div></div>
+  <button class="btn donebtn ${done[L.id]?'on':''}" data-id="${L.id}">${done[L.id]?S.t.doneOn:S.t.doneOff}</button>
+  </section>`;
+});
+h+=`<section class="lsec" id="EXAM"><div class="lt"><span class="num">★</span><h2>${T.lang==='ar'?'امتحان شامل على الوحدة':'Full chapter exam'}</h2></div><p class="muted">${T.lang==='ar'?'أسئلة من كل دروس الوحدة، إجابات مخلوطة ومواضع صحيحة متوازنة، تصحيح فوري وتقرير وتدريب على أخطائك.':'Questions from every lesson in this chapter, shuffled options with balanced correct positions, instant marking, a report, and practice-my-mistakes.'}</p><div id="chapterExam"></div></section>
+<section class="bigend" id="END"><h2>★ ${S.t.bigZeit}</h2><p style="opacity:.9;margin-top:0">${S.t.bigHint}</p>
+ <div class="card" style="overflow-x:auto"><table class="cheat"><tr><th>${S.t.concept}</th><th>${S.t.remember}</th></tr>${U.cheat.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+ <h3 style="margin-top:22px;color:#fff">🎯 ${S.t.patterns}</h3><div class="card"><div class="pat">${U.patterns.map(p=>`<div class="p"><div class="q">${p[0]}</div><div class="a">${p[1]}</div></div>`).join('')}</div></div>
+ <h3 style="margin-top:22px;color:#fff">🗓️ ${S.t.plan}</h3><div class="card"><ol class="plan">${U.plan.map(p=>`<li><div>${p}</div></li>`).join('')}</ol></div>
+</section>
+<footer>${S.footer}</footer></div>`;
+app.innerHTML=h;
+app.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+app.querySelectorAll('.donebtn').forEach(b=>b.onclick=()=>{const id=b.dataset.id;done[id]=!done[id];store.set('done_'+UNIT.id,done);b.classList.toggle('on',!!done[id]);b.textContent=done[id]?S.t.doneOn:S.t.doneOff;const a=app.querySelector(`.lmap a[data-id="${id}"]`);if(a)a.classList.toggle('done',!!done[id]);});
+$('#openAll').onclick=()=>{const all=[...app.querySelectorAll('details.st')];const anyClosed=all.some(d=>!d.open);all.forEach(d=>d.open=anyClosed);$('#openAll').textContent=anyClosed?S.t.closeAll:S.t.openAll};
+$('#printBtn').onclick=()=>{app.querySelectorAll('details.st').forEach(d=>d.open=true);window.print()};
+app.querySelectorAll('.labwrap').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open||d.dataset.init)return;d.dataset.init=1;d.querySelectorAll('.lab').forEach(box=>{const L=LESSONS.find(l=>l.id===box.dataset.l);LABS[box.dataset.lab]&&LABS[box.dataset.lab](box,L)})}));
+app.querySelectorAll('.subnav a,.lmap a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+const ej=$('#examJump');if(ej)ej.onclick=()=>{const t=document.querySelector('#EXAM');if(t)t.scrollIntoView({behavior:'smooth'})};
+/* ===== Question bank engine (practice + exams) ===== */
+const QAR=T.lang==='ar';
+const QS=QAR?{think:'فكّر الأول… وبعدين افتح الحل وقارن بطريقتك.',examples:'أمثلة محلولة (فكّر الأول)',practice:'تدريبات الدرس — جاوب وصحّح فورًا',practiceHint:'اختر/اكتب إجابتك الأول، وبعدين دوس «تحقق». الإجابة الصحيحة مش باينة قبل ما تجاوب.',exam:'امتحان الدرس',chapterExam:'امتحان شامل على الوحدة',start:'ابدأ الامتحان',submit:'سلّم وصحّح',submitAnyway:'سلّم برضه',unanswered:'في أسئلة لسه من غير إجابة:',check:'تحقق',retry:'حاول تاني',pickFirst:'اختار أو اكتب إجابة الأول.',correct:'إجابة صحيحة ✔',wrong:'إجابة خاطئة ✘',partial:'إجابة جزئية ◐',rightIs:'الإجابة الصحيحة:',yourScore:'درجتك',report:'تقرير النتيجة',byLesson:'حسب الدرس',byType:'حسب نوع السؤال',weak:'نقاط تحتاج مراجعة:',allGood:'ممتاز — مفيش نقطة ضعف واضحة في المحاولة دي.',mistakes:'تدرّب على أخطائي',newTry:'محاولة جديدة (أسئلة وإجابات مخلوطة)',best:'أفضل درجة محفوظة على جهازك:',noMistakes:'مفيش أخطاء تتدرّب عليها 🎉',marks:'درجة',q:'سؤال',of:'من',choose:'اختر…',typeAns:'اكتب إجابتك هنا',size:'عدد الأسئلة',all:'الكل',review:'راجع الإجابات تحت — الصح متعلّم بالأخضر وغلطك بالأحمر.',coverage:'التغطية: الوحدات 1 و2 و3 و6 و7 فقط — الوحدتان 4 و5 ملغيتان وغير موجودتين هنا.',examHint:'الإجابات مخلوطة ومواضع الصحيحة متوازنة، والتصحيح فوري بعد التسليم.'}
+:{think:'Think first… then open the solution and compare with your method.',examples:'Worked examples (think first)',practice:'Lesson practice — answer, then check instantly',practiceHint:'Choose/type your answer first, then press Check. The correct answer stays hidden until you answer.',exam:'Lesson exam',chapterExam:'Full chapter exam',start:'Start exam',submit:'Submit & mark',submitAnyway:'Submit anyway',unanswered:'Some questions are still unanswered:',check:'Check',retry:'Try again',pickFirst:'Choose or type an answer first.',correct:'Correct ✔',wrong:'Wrong ✘',partial:'Partially correct ◐',rightIs:'Correct answer:',yourScore:'Your score',report:'Result report',byLesson:'By lesson',byType:'By question type',weak:'Needs revision:',allGood:'Excellent — no clear weak area in this attempt.',mistakes:'Practice my mistakes',newTry:'New attempt (reshuffled)',best:'Best score saved on this device:',noMistakes:'No mistakes to practise 🎉',marks:'marks',q:'Question',of:'of',choose:'Choose…',typeAns:'Type your answer here',size:'Number of questions',all:'All',review:'Review below — correct answers are green, your mistakes are red.',coverage:'Coverage: Chapters 1, 2, 3, 6 and 7 only — Chapters 4 and 5 are cancelled and not included.',examHint:'Options are shuffled with balanced correct-answer positions; marking is instant on submit.'};
+/*QPURE*/
+function qNorm(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[.,;:!?؟،؛"'«»()\[\]{}_\-\/\\|]/g,' ').replace(/\s+/g,' ').trim()}
+function qMarks(q){return q.m||(q.t==='match'?(q.pairs?q.pairs.length:1):1)}
+function qShuffle(a,rnd){a=a.slice();rnd=rnd||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function qPrepare(list,rnd){
+  rnd=rnd||Math.random;
+  const order={mcq:0,tf:1,fill:2,match:3};
+  const sorted=list.slice().sort((a,b)=>(order[a.t]-order[b.t]));
+  let mcqCount=0;const offset=Math.floor(rnd()*4);
+  return sorted.map(src=>{
+    const q=Object.assign({},src);
+    if(q.t==='mcq'){
+      const correct=q.o[q.a];
+      const distractors=qShuffle(q.o.filter((_,i)=>i!==q.a),rnd);
+      const target=(offset+mcqCount)%q.o.length;mcqCount++;
+      const opts=[];let d=0;
+      for(let i=0;i<q.o.length;i++)opts.push(i===target?correct:distractors[d++]);
+      q.opts=opts;q.correctIndex=target;
+    }
+    if(q.t==='match'){q.rights=qShuffle(q.pairs.map(p=>p[1]),rnd)}
+    if(q.t==='fill'&&q.bank){q.bankShuffled=qShuffle(q.bank,rnd)}
+    return q;
+  });
+}
+function qGrade(q,ans){
+  const total=qMarks(q);
+  if(q.t==='mcq'){const ok=ans===q.correctIndex;return{score:ok?total:0,total,ok,answered:ans!=null}}
+  if(q.t==='tf'){const ok=ans===q.a;return{score:ok?total:0,total,ok,answered:ans!=null}}
+  if(q.t==='fill'){
+    const given=qNorm(ans);
+    if(!given)return{score:0,total,ok:false,answered:false};
+    const variants=(Array.isArray(q.a)?q.a:[q.a]).map(qNorm);
+    let ok=variants.indexOf(given)>=0;
+    if(!ok){const num=s=>{const n=Number(String(s).replace(/,/g,''));return isNaN(n)?null:n};const g=num(given);if(g!=null)ok=variants.some(v=>num(v)===g)}
+    return{score:ok?total:0,total,ok,answered:true};
+  }
+  if(q.t==='match'){
+    const arr=Array.isArray(ans)?ans:[];
+    let right=0,answered=0;
+    q.pairs.forEach((p,i)=>{if(arr[i])answered++;if(arr[i]===p[1])right++});
+    const score=Math.round((right/q.pairs.length)*total*100)/100;
+    return{score,total,ok:right===q.pairs.length,partial:right>0&&right<q.pairs.length,answered:answered>0,answeredAll:answered===q.pairs.length};
+  }
+  return{score:0,total,ok:false,answered:false};
+}
+function qRightText(q){
+  if(q.t==='mcq')return q.opts?q.opts[q.correctIndex]:q.o[q.a];
+  if(q.t==='tf')return q.a?(QAR?'صح ✓':'True ✓'):(QAR?'خطأ ✗':'False ✗');
+  if(q.t==='fill')return (Array.isArray(q.a)?q.a[0]:q.a);
+  if(q.t==='match')return q.pairs.map(p=>p[0]+' ← '+p[1]).join(' · ');
+  return '';
+}
+/*/QPURE*/
+function qCardHTML(q,i,totalN){
+  const kind=(T.kinds&&T.kinds[q.t])||q.t;
+  let body='';
+  if(q.t==='mcq'){
+    body='<div class="opts" role="group">'+q.opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span class="l">'+LET[k]+'</span><span>'+o+'</span></button>').join('')+'</div>';
+  }else if(q.t==='tf'){
+    body='<div class="opts tf"><button type="button" class="opt" data-k="true"><span>'+(QAR?'صح':'True')+' ✓</span></button><button type="button" class="opt" data-k="false"><span>'+(QAR?'خطأ':'False')+' ✗</span></button></div>';
+  }else if(q.t==='fill'){
+    body='<div class="fillin"><input type="text" autocomplete="off" placeholder="'+QS.typeAns+'" aria-label="'+QS.typeAns+'"></div>'+(q.bankShuffled?'<div class="chips">'+q.bankShuffled.map(b=>'<button type="button" class="chip qchip">'+esc(b)+'</button>').join('')+'</div>':'');
+  }else if(q.t==='match'){
+    body=q.pairs.map((p,r)=>'<div class="mrow"><span>'+p[0]+'</span><select data-r="'+r+'" aria-label="'+esc(p[0])+'"><option value="">'+QS.choose+'</option>'+q.rights.map(x=>'<option value="'+esc(x)+'">'+x+'</option>').join('')+'</select></div>').join('');
+  }
+  return '<article class="qcard" data-i="'+i+'"><div class="qhead"><span class="qnum">'+QS.q+' '+(i+1)+' '+QS.of+' '+totalN+'</span><span class="qkind">'+kind+'</span><span class="qmarks">'+qMarks(q)+' '+QS.marks+'</span>'+(q.lessonTitle?'<span class="qkind">'+esc(q.lessonId+' · '+q.lessonTitle)+'</span>':'')+'</div><p class="qtext">'+q.q+'</p>'+body+'<div class="qfb" aria-live="polite"></div></article>';
+}
+function qReadAnswer(card,q){
+  if(q.t==='mcq'){const s=card.querySelector('.opt.sel');return s?+s.dataset.k:null}
+  if(q.t==='tf'){const s=card.querySelector('.opt.sel');return s?s.dataset.k==='true':null}
+  if(q.t==='fill'){return card.querySelector('input').value}
+  if(q.t==='match'){return q.pairs.map((_,r)=>card.querySelector('select[data-r="'+r+'"]').value)}
+  return null;
+}
+function qMarkCard(card,q,res){
+  card.classList.add(res.ok?'qok':(res.partial?'qpart':'qno'));
+  if(q.t==='mcq'||q.t==='tf'){
+    const correctK=q.t==='mcq'?String(q.correctIndex):String(q.a);
+    card.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===correctK)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('no')});
+  }
+  if(q.t==='fill'){const inp=card.querySelector('input');inp.disabled=true;inp.classList.add(res.ok?'ok':'no');card.querySelectorAll('.qchip').forEach(c=>c.disabled=true)}
+  if(q.t==='match'){card.querySelectorAll('select').forEach((s,r)=>{s.disabled=true;s.classList.add(s.value===q.pairs[r][1]?'ok':'no')})}
+  const fb=card.querySelector('.qfb');
+  fb.innerHTML='<div class="fb '+(res.ok?'ok':'no')+'"><b>'+(res.ok?QS.correct:(res.partial?QS.partial:QS.wrong))+'</b> ('+res.score+'/'+res.total+')'+(res.ok?'':'<span class="ex2">'+QS.rightIs+' <b>'+qRightText(q)+'</b></span>')+(q.e?'<span class="ex2">💡 '+q.e+'</span>':'')+'</div>';
+}
+function qWireCard(card,q,onChange){
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{card.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(onChange)onChange()});
+  card.querySelectorAll('.qchip').forEach(c=>c.onclick=()=>{card.querySelector('input').value=c.textContent;if(onChange)onChange()});
+  const inp=card.querySelector('input');if(inp)inp.oninput=()=>{if(onChange)onChange()};
+  card.querySelectorAll('select').forEach(s=>s.onchange=()=>{if(onChange)onChange()});
+}
+function initPractice(box,lesson){
+  const list=qPrepare((lesson.practice||[]).map(q=>Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title})));
+  box.innerHTML='<p class="muted">'+QS.practiceHint+'</p>'+list.map((q,i)=>qCardHTML(q,i,list.length)+'<div class="qctl"><button type="button" class="btn sm qcheck" data-i="'+i+'">'+QS.check+'</button><button type="button" class="btn sm ghost qretry" data-i="'+i+'" hidden>'+QS.retry+'</button></div>').join('');
+  list.forEach((q,i)=>{
+    const card=box.querySelector('.qcard[data-i="'+i+'"]');
+    qWireCard(card,q);
+    const checkBtn=box.querySelector('.qcheck[data-i="'+i+'"]'),retryBtn=box.querySelector('.qretry[data-i="'+i+'"]');
+    checkBtn.onclick=()=>{
+      const ans=qReadAnswer(card,q);const res=qGrade(q,ans);
+      if(!res.answered){card.querySelector('.qfb').innerHTML='<div class="fb no">'+QS.pickFirst+'</div>';return}
+      qMarkCard(card,q,res);checkBtn.hidden=true;retryBtn.hidden=false;
+    };
+    retryBtn.onclick=()=>initPractice(box,lesson);
+  });
+}
+function initExam(box,pool,examId,title,allowSize){
+  const best=store.get('best_'+examId,null);
+  box.innerHTML='<div class="examhead"><div><b>'+title+'</b><div class="muted">'+pool.length+' '+QS.q+' · '+QS.examHint+'</div>'+(best?'<div class="muted">'+QS.best+' '+best+'</div>':'')+'</div>'
+    +(allowSize?'<label>'+QS.size+' <select class="qsize"><option value="10">10</option><option value="20" selected>20</option><option value="0">'+QS.all+' ('+pool.length+')</option></select></label>':'')
+    +'<button type="button" class="btn qstart">'+QS.start+'</button></div><div class="qbody"></div>';
+  box.querySelector('.qstart').onclick=()=>{
+    let chosen=pool;
+    if(allowSize){
+      const n=+box.querySelector('.qsize').value;
+      if(n>0&&n<pool.length){
+        const byLesson={};pool.forEach(q=>{(byLesson[q.lessonId]=byLesson[q.lessonId]||[]).push(q)});
+        Object.keys(byLesson).forEach(k=>byLesson[k]=qShuffle(byLesson[k]));
+        chosen=[];let added=true;
+        while(chosen.length<n&&added){added=false;for(const k of Object.keys(byLesson)){if(byLesson[k].length&&chosen.length<n){chosen.push(byLesson[k].pop());added=true}}}
+      }
+    }
+    runExam(box,chosen,examId,title,allowSize,pool);
+  };
+}
+function runExam(box,pool,examId,title,allowSize,fullPool){
+  const list=qPrepare(pool);
+  const body=box.querySelector('.qbody')||box;
+  body.innerHTML=list.map((q,i)=>qCardHTML(q,i,list.length)).join('')
+    +'<div class="qctl stickyctl"><span class="qprog muted"></span><button type="button" class="btn qsubmit">'+QS.submit+'</button></div><div class="qreport" aria-live="polite"></div>';
+  const cards=list.map((q,i)=>body.querySelector('.qcard[data-i="'+i+'"]'));
+  const prog=body.querySelector('.qprog');
+  const updateProg=()=>{const done=list.filter((q,i)=>qGrade(q,qReadAnswer(cards[i],q)).answered).length;prog.textContent=done+'/'+list.length};
+  list.forEach((q,i)=>qWireCard(cards[i],q,updateProg));updateProg();
+  body.scrollIntoView({behavior:'smooth',block:'start'});
+  let warned=false;
+  body.querySelector('.qsubmit').onclick=()=>{
+    const results=list.map((q,i)=>qGrade(q,qReadAnswer(cards[i],q)));
+    const unanswered=results.filter(r=>!r.answered).length;
+    const btn=body.querySelector('.qsubmit');
+    if(unanswered&&!warned){warned=true;prog.textContent=QS.unanswered+' '+unanswered;btn.textContent=QS.submitAnyway;return}
+    btn.disabled=true;
+    list.forEach((q,i)=>qMarkCard(cards[i],q,results[i]));
+    const score=Math.round(results.reduce((s,r)=>s+r.score,0)*100)/100;
+    const total=results.reduce((s,r)=>s+r.total,0);
+    const pct=total?Math.round(score/total*100):0;
+    const grade=pct>=90?T.g1:pct>=75?T.g2:pct>=50?T.g3:T.g4;
+    const prevBest=store.get('best_'+examId,null);
+    const bestText=score+'/'+total+' ('+pct+'%)';
+    if(!prevBest||pct>parseInt((String(prevBest).match(/\((\d+)%\)/)||[])[1]||-1))store.set('best_'+examId,bestText);
+    const group=keyFn=>{const g={};list.forEach((q,i)=>{const k=keyFn(q);g[k]=g[k]||{s:0,t:0};g[k].s+=results[i].score;g[k].t+=results[i].total});return g};
+    const byLesson=group(q=>q.lessonId+' · '+q.lessonTitle);
+    const byType=group(q=>(T.kinds&&T.kinds[q.t])||q.t);
+    const table=(obj)=>'<div class="scroll"><table class="tbl"><tbody>'+Object.keys(obj).map(k=>{const v=obj[k];const p=v.t?Math.round(v.s/v.t*100):0;return '<tr><td>'+esc(k)+'</td><td class="mono">'+(Math.round(v.s*100)/100)+'/'+v.t+'</td><td><span class="bar"><i style="width:'+p+'%"></i></span> '+p+'%</td></tr>'}).join('')+'</tbody></table></div>';
+    const weak=Object.keys(byLesson).filter(k=>byLesson[k].t&&byLesson[k].s/byLesson[k].t<0.7);
+    const wrong=list.filter((q,i)=>!results[i].ok);
+    const rep=body.querySelector('.qreport');
+    rep.innerHTML='<div class="report"><h3>📊 '+QS.report+'</h3><p class="bigscore">'+QS.yourScore+': <b>'+score+' / '+total+'</b> ('+pct+'%)</p><p>'+(grade||'')+'</p>'
+      +'<h4>'+QS.byLesson+'</h4>'+table(byLesson)+'<h4>'+QS.byType+'</h4>'+table(byType)
+      +'<p>'+(weak.length?'<b>'+QS.weak+'</b> '+weak.map(esc).join(' · '):QS.allGood)+'</p><p class="muted">'+QS.review+'</p>'
+      +'<div class="qctl">'+(wrong.length?'<button type="button" class="btn acc qmistakes">'+QS.mistakes+' ('+wrong.length+')</button>':'<span>'+QS.noMistakes+'</span>')
+      +'<button type="button" class="btn ghost qagain">'+QS.newTry+'</button></div></div>';
+    rep.scrollIntoView({behavior:'smooth',block:'start'});
+    const again=rep.querySelector('.qagain');
+    if(again)again.onclick=()=>initExam(box,fullPool||pool,examId,title,allowSize);
+    const mist=rep.querySelector('.qmistakes');
+    if(mist)mist.onclick=()=>{const src=wrong.map(q=>{const c=Object.assign({},q);delete c.opts;delete c.correctIndex;delete c.rights;delete c.bankShuffled;return c});runExam(box,src,examId+'_mistakes',QS.mistakes,false,src)};
+  };
+}
+app.querySelectorAll('.exbtn').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling;const open=d.hidden;d.hidden=!open;b.textContent=open?T.hideSol:T.showSol});
+LESSONS.forEach(lesson=>{
+  const p=app.querySelector('[data-practice="'+lesson.id+'"]');if(p)initPractice(p,lesson);
+  const e=app.querySelector('[data-lexam="'+lesson.id+'"]');
+  if(e)initExam(e,(lesson.quiz||[]).map(q=>Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title})),'lesson_'+UNIT.id+'_'+lesson.id,QS.exam+' — '+lesson.id+' '+lesson.title,false);
+});
+const chapterBox=app.querySelector('#chapterExam');
+if(chapterBox){
+  const pool=[];LESSONS.forEach(lesson=>(lesson.quiz||[]).forEach(q=>pool.push(Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title}))));
+  initExam(chapterBox,pool,'chapter_'+UNIT.id,QS.chapterExam+' — '+UNIT.tag+' '+UNIT.name,true);
+}
+/* ===== /Question bank engine ===== */
+
+const LABS={
+ units(box){
+  box.innerHTML=`<h3>${T.w.unitsT}</h3><div class="row"><label>${T.w.nbits}</label><input id="nb" type="number" min="1" max="64" value="3"></div><div class="out" id="nbo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.convT}</h3><div class="row"><input id="uv" type="number" value="2" min="0"><select id="uf">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='MB'?'selected':''}>${u}</option>`).join('')}</select> → <select id="ut">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='KB'?'selected':''}>${u}</option>`).join('')}</select></div><div class="out" id="uo"></div>`;
+  const f=()=>{const n=Math.max(1,Math.min(64,+$('#nb',box).value||1));let ex='';if(n<=4){const all=[];for(let i=0;i<2**n;i++)all.push(i.toString(2).padStart(n,'0'));ex=`<div class="mono" style="word-break:break-all">${all.join(', ')}</div>`}
+   $('#nbo',box).innerHTML=`${T.w.possib}: <span class="mono">2<sup>${n}</sup> = ${(2n**BigInt(n)).toLocaleString('en')}</span>${ex}`;
+   const v=+$('#uv',box).value||0, U=['bit','B','KB','MB','GB','TB'];const toBits=(x,u)=>u==='bit'?x:x*8*1024**(U.indexOf(u)-1);
+   const fu=$('#uf',box).value,tu=$('#ut',box).value;const r=toBits(v,fu)/toBits(1,tu);
+   const a=U.indexOf(fu),b=U.indexOf(tu);let how='';
+   if(a>b) how=(a>=1&&b>=1)?`${v} × 1024${a-b>1?'<sup>'+(a-b)+'</sup>':''}`:(b===0?`${v} × ${a>1?'1024'+(a-1>1?'<sup>'+(a-1)+'</sup>':'')+' × ':''}8`:''); else if(a<b) how=(a>=1)?`${v} ÷ 1024${b-a>1?'<sup>'+(b-a)+'</sup>':''}`:`${v} ÷ 8${b>1?' ÷ 1024'+(b-1>1?'<sup>'+(b-1)+'</sup>':''):''}`;
+   $('#uo',box).innerHTML=`<div class="calcrow">${v} ${fu} = ${how?how+' = ':''}${(+r.toPrecision(10)).toLocaleString('en')} ${tu}</div>`};
+  box.querySelectorAll('input,select').forEach(e=>e.oninput=f);f();
+ },
+ bin(box){
+  box.innerHTML=`<h3>${T.w.binT}</h3><p class="muted">${T.w.binHint}</p><div class="bitrow" id="bits"></div><div class="out" id="bo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.d2bT}</h3><div class="row"><input id="dn" type="number" min="0" max="1023" value="13"><button class="btn sm" id="dgo">${T.w.convert}</button></div><div class="out" id="do"></div>`;
+  const N=8; let st=[0,0,0,0,1,1,0,1];
+  const draw=()=>{$('#bits',box).innerHTML=st.map((b,i)=>`<div class="bitbox"><button class="${b?'on':''}" data-i="${i}">${b}</button><small>2<sup>${N-1-i}</sup>=${2**(N-1-i)}</small></div>`).join('');
+   box.querySelectorAll('#bits button').forEach(x=>x.onclick=()=>{st[+x.dataset.i]^=1;draw()});
+   const terms=st.map((b,i)=>b?2**(N-1-i):0).filter(x=>x);const v=terms.reduce((a,b)=>a+b,0);
+   $('#bo',box).innerHTML=`<div class="calcrow">${st.join('')}<sub>(2)</sub> = ${terms.length?terms.join(' + '):'0'} = <b>${v}</b><sub>(10)</sub></div>`};
+  draw();
+  const go=()=>{let n=Math.max(0,Math.floor(+$('#dn',box).value||0));const rows=[];let x=n;if(x===0)rows.push([0,0,0]);while(x>0){rows.push([x,Math.floor(x/2),x%2]);x=Math.floor(x/2)}
+   const res=rows.map(r=>r[2]).reverse().join('');
+   $('#do',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.num}</th><th>÷ 2</th><th>${T.w.quot}</th><th>${T.w.rem}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>÷ 2</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div><p>${T.w.readUp}</p><div class="calcrow">${n}<sub>(10)</sub> = <b>${res}</b><sub>(2)</sub></div>`};
+  $('#dgo',box).onclick=go;$('#dn',box).oninput=go;go();
+ },
+ hex(box){
+  box.innerHTML=`<h3>${T.w.hexT}</h3><div class="row"><select id="hf"><option value="16">${T.w.fromHex}</option><option value="2">${T.w.fromBin}</option><option value="10">${T.w.fromDec}</option></select><input id="hv" value="C6"><button class="btn sm" id="hg">${T.w.convert}</button></div><div class="out" id="ho"></div>`;
+  const go=()=>{const base=+$('#hf',box).value;const raw=$('#hv',box).value.trim().toUpperCase();const ok={16:/^[0-9A-F]+$/,2:/^[01]+$/,10:/^[0-9]+$/}[base];
+   if(!ok.test(raw)){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalid}</span>`;return}
+   const v=parseInt(raw,base); if(v>65535){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.tooBig}</span>`;return}
+   let bin=v.toString(2);while(bin.length%4)bin='0'+bin;const groups=bin.match(/.{4}/g);const hex=v.toString(16).toUpperCase();
+   let html=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.group}</th>${groups.map(g=>`<td class="mono">${g}</td>`).join('')}</tr><tr><th>Hex</th>${groups.map(g=>`<td class="mono"><b>${parseInt(g,2).toString(16).toUpperCase()}</b></td>`).join('')}</tr></table></div>`;
+   const terms=[...bin].reverse().map((b,i)=>b==='1'?`2<sup>${i}</sup>`:null).filter(Boolean).reverse();
+   html+=`<div class="calcrow">Binary: ${groups.join(' ')}<sub>(2)</sub>\nHex: <b>${hex}</b><sub>(16)</sub>\nDecimal: ${terms.join(' + ')||'0'} = <b>${v}</b><sub>(10)</sub></div>`;
+   $('#ho',box).innerHTML=html};
+  $('#hg',box).onclick=go;$('#hv',box).oninput=go;$('#hf',box).onchange=go;go();
+ },
+ ascii(box){
+  box.innerHTML=`<h3>${T.w.asciiT}</h3><div class="row"><input id="av" value="Hello" maxlength="12" style="max-width:260px"></div><div class="out" id="ao"></div>`;
+  const go=()=>{const s=[...$('#av',box).value];if(!s.length){$('#ao',box).innerHTML='';return}
+   $('#ao',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.ch}</th>${s.map(c=>`<td class="mono"><b>${c===' '?'SP':esc(c)}</b></td>`).join('')}</tr><tr><th>Binary</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(2).padStart(8,'0'):'—'}</td>`}).join('')}</tr><tr><th>Hex</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(16).toUpperCase().padStart(2,'0'):'U+'+n.toString(16).toUpperCase()}</td>`}).join('')}</tr><tr><th>Dec</th>${s.map(c=>`<td class="mono">${c.codePointAt(0)}</td>`).join('')}</tr></table></div>${s.some(c=>c.codePointAt(0)>127)?`<p style="color:var(--warn)">${T.w.notAscii}</p>`:''}<p class="muted">${T.w.asciiTip}</p>`};
+  $('#av',box).oninput=go;go();
+ },
+ binadd(box){
+  box.innerHTML=`<h3>${T.w.addT}</h3><div class="row"><input id="a1" value="0101"><select id="op"><option>+</option><option>−</option></select><input id="a2" value="1001"><button class="btn sm" id="ag">${T.w.calc}</button></div><div class="out" id="ao2"></div>`;
+  const go=()=>{let a=$('#a1',box).value.trim(),b=$('#a2',box).value.trim(),op=$('#op',box).value;
+   if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#ao2',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');
+   if(op==='+'){let c=0,res='',car=[' '];for(let i=n-1;i>=0;i--){const s=+a[i]+ +b[i]+c;res=(s%2)+res;c=s>1?1:0;car.unshift(c?'1':' ')}if(c)res='1'+res;
+    const W=res.length;const carry=car.join('').slice(-W-1,-1).padStart(W,' ');
+    $('#ao2',box).innerHTML=`<div class="calcrow"><span style="color:var(--warn)">${carry}</span>  ← ${T.w.carry}\n${a.padStart(W,' ')}\n+${b.padStart(W-1,' ')}\n${'—'.repeat(W)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} + ${parseInt(b,2)} = ${parseInt(res,2)}</p>`;
+   } else { const x=parseInt(a,2),y=parseInt(b,2); if(y>x){$('#ao2',box).innerHTML=`<span style="color:var(--warn)">${T.w.negNote}</span>`;return}
+    const res=(x-y).toString(2).padStart(n,'0');
+    $('#ao2',box).innerHTML=`<div class="calcrow">${a}\n−${b.padStart(n-1,' ')}\n${'—'.repeat(n)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${x} − ${y} = ${x-y} · ${T.w.borrowTip}</p>`;}
+  };
+  $('#ag',box).onclick=go;box.querySelectorAll('input,select').forEach(e=>e.oninput=go);go();
+ },
+ comp(box){
+  box.innerHTML=`<h3>${T.w.compT}</h3><div class="row"><input id="cv" value="0101"><button class="btn sm" id="cg">${T.w.calc}</button></div><div class="out" id="co"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.subT}</h3><div class="row"><input id="s1" value="1000"> − <input id="s2" value="0111"><button class="btn sm" id="sg">${T.w.calc}</button></div><div class="out" id="so"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.tenT}</h3><div class="row"><input id="tv" value="635" type="number" min="1"><button class="btn sm" id="tg">${T.w.calc}</button></div><div class="out" id="to"></div>`;
+  const inv=s=>[...s].map(c=>c==='1'?'0':'1').join('');
+  const two=s=>{const n=s.length;return ((parseInt(inv(s),2)+1)%(2**n)).toString(2).padStart(n,'0')};
+  const c=()=>{const v=$('#cv',box).value.trim();if(!/^[01]{1,12}$/.test(v)){$('#co',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   $('#co',box).innerHTML=`<div class="calcrow">${T.w.orig}:   ${v}\n${T.w.invert}:  ${inv(v)}   (1's)\n${T.w.plus1}:  <b>${two(v)}</b>   (2's)</div>`};
+  const s=()=>{let a=$('#s1',box).value.trim(),b=$('#s2',box).value.trim();if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#so',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');const cb=two(b);const sum=(parseInt(a,2)+parseInt(cb,2)).toString(2);
+   const fin=sum.length>n?sum.slice(-n):sum.padStart(n,'0');
+   $('#so',box).innerHTML=`<div class="calcrow">1) 2's(${b}) = ${cb}\n2) ${a} + ${cb} = ${sum}\n3) ${sum.length>n?T.w.ignore+' → ':''}<b>${fin}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} − ${parseInt(b,2)} = ${parseInt(a,2)-parseInt(b,2)}${parseInt(a,2)<parseInt(b,2)?' · '+T.w.negNote2:''}</p>`};
+  const t=()=>{const v=String(Math.abs(Math.floor(+$('#tv',box).value||0)));const p=10**v.length;const nine=[...v].map(d=>9-d).join('');
+   $('#to',box).innerHTML=`<div class="calcrow">9's(${v}) = ${nine}\n10's(${v}) = ${nine} + 1 = <b>${p-v}</b>\n${T.w.check}: ${v} + ${p-v} = ${p}</div>`};
+  $('#cg',box).onclick=c;$('#cv',box).oninput=c;$('#sg',box).onclick=s;$('#s1',box).oninput=s;$('#s2',box).oninput=s;$('#tg',box).onclick=t;$('#tv',box).oninput=t;c();s();t();
+ },
+ img(box){
+  box.innerHTML=`<h3>${T.w.imgT}</h3><div class="row"><label>${T.w.w}</label><input id="iw" type="number" value="640"><label>${T.w.h}</label><input id="ih" type="number" value="480"><label>${T.w.bpp}</label><select id="ib">${[1,2,4,8,16,24,32].map(b=>`<option ${b===24?'selected':''}>${b}</option>`).join('')}</select></div><div class="out" id="io"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.pixT}</h3><div class="row"><label>${T.w.res}</label><select id="pr"><option value="4">4×4</option><option value="8" selected>8×8</option><option value="16">16×16</option></select><label>${T.w.grad}</label><select id="pg"><option value="1">1 bit (2)</option><option value="2" selected>2 bit (4)</option><option value="3">3 bit (8)</option><option value="8">8 bit (256)</option></select></div><div id="pix"></div><p class="muted" style="text-align:center">${T.w.pixHint}</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.rgbT}</h3><div class="row"><label style="color:#e33">R</label><input type="range" id="r" min="0" max="255" value="255"><label style="color:#2a2">G</label><input type="range" id="g" min="0" max="255" value="200"><label style="color:#36f">B</label><input type="range" id="b" min="0" max="255" value="0"></div><div class="row" style="justify-content:center"><div id="sw" style="width:90px;height:60px;border-radius:12px;border:1px solid var(--line)"></div><div class="mono" id="rgbo"></div></div>`;
+  const f=()=>{const w=+$('#iw',box).value||0,h=+$('#ih',box).value||0,b=+$('#ib',box).value;const bits=w*h*b,B=bits/8;
+   $('#io',box).innerHTML=`<div class="calcrow">${w} × ${h} × ${b} = ${bits.toLocaleString('en')} bit\n÷ 8 = ${B.toLocaleString('en')} B\n÷ 1024 = ${(+(B/1024).toFixed(2)).toLocaleString('en')} KB\n÷ 1024 = <b>${(+(B/1048576).toFixed(3)).toLocaleString('en')} MB</b></div><p class="muted" style="text-align:center">${T.w.levels}: 2<sup>${b}</sup> = ${(2**b).toLocaleString('en')}</p>`};
+  const p=()=>{const n=+$('#pr',box).value,g=+$('#pg',box).value,L=2**g;let cells='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const cx=(x+.5)/n-.5,cy=(y+.5)/n-.5;const v=Math.max(0,1-Math.hypot(cx,cy)*1.7);const q=Math.round(v*(L-1))/(L-1);const c=Math.round(q*255);cells+=`<i style="background:rgb(${c},${Math.round(c*.85)},${255-c})"></i>`}
+   const sz=Math.max(8,Math.floor(176/n));$('#pix',box).innerHTML=`<div class="pixgrid" style="grid-template-columns:repeat(${n},${sz}px)">${cells}</div>`;box.querySelectorAll('.pixgrid i').forEach(i=>{i.style.width=sz+'px';i.style.height=sz+'px'})};
+  const c=()=>{const r=+$('#r',box).value,g=+$('#g',box).value,b=+$('#b',box).value;$('#sw',box).style.background=`rgb(${r},${g},${b})`;$('#rgbo',box).innerHTML=`R=${r} G=${g} B=${b}<br>#${[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()} · 24-bit`};
+  box.querySelectorAll('#iw,#ih,#ib').forEach(e=>e.oninput=f);box.querySelectorAll('#pr,#pg').forEach(e=>e.onchange=p);box.querySelectorAll('input[type=range]').forEach(e=>e.oninput=c);f();p();c();
+ },
+ gates(box){
+  box.innerHTML=`<h3>${T.w.gateT}</h3><div class="row"><select id="gt"><option>AND</option><option>OR</option><option>NOT</option><option value="HA">Half Adder</option></select></div><div class="gate" id="gv"></div><div class="out"><div class="scroll" id="tt"></div></div>`;
+  let A=0,B=0;
+  const fn={AND:(a,b)=>[a&b],OR:(a,b)=>[a|b],NOT:a=>[a^1],HA:(a,b)=>[a&b,a^b]};
+  const draw=()=>{const g=$('#gt',box).value;const out=fn[g](A,B);const one=g==='NOT';
+   $('#gv',box).innerHTML=`<div style="display:flex;flex-direction:column;gap:8px"><button class="tog ${A?'on':''}" id="tA">A=${A}</button>${one?'':`<button class="tog ${B?'on':''}" id="tB">B=${B}</button>`}</div>
+   <div style="font:700 20px 'JetBrains Mono',monospace;padding:14px 18px;border:3px solid var(--pri);border-radius:${g==='OR'?'50% 40% 40% 50%':'12px 40px 40px 12px'};min-width:110px;text-align:center">${g==='HA'?'HALF<br>ADDER':g}</div>
+   <div style="display:flex;flex-direction:column;gap:8px;align-items:center">${g==='HA'?`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>C (carry)</small><div class="led ${out[1]?'on':''}">${out[1]}</div><small>S (sum)</small>`:`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>X</small>`}</div>`;
+   $('#tA',box).onclick=()=>{A^=1;draw()}; if(!one) $('#tB',box).onclick=()=>{B^=1;draw()};
+   const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+   $('#tt',box).innerHTML=`<table class="tbl" style="direction:ltr"><tr><th>A</th>${one?'':'<th>B</th>'}${g==='HA'?'<th>C</th><th>S</th>':'<th>X</th>'}</tr>${rows.map(r=>{const o=fn[g](...r);const cur=r[0]===A&&(one||r[1]===B);return `<tr style="${cur?'background:var(--warn2)':''}">${r.map(x=>`<td>${x}</td>`).join('')}${o.map(x=>`<td><b>${x}</b></td>`).join('')}</tr>`}).join('')}</table><p class="muted">${T.w.gateTip[g]}</p>`};
+  $('#gt',box).onchange=draw;draw();
+ },
+ sort(box,L){ const D=L.sort; let i=0,score=0; const order=shuffle(D.items);
+  box.innerHTML=`<h3>${D.title}</h3><p class="muted">${T.w.sortHint}</p><div class="out" id="sq"></div>`;
+  const draw=()=>{ if(i>=order.length){$('#sq',box).innerHTML=`<h3>${T.w.sortDone} ${score}/${order.length}</h3><button class="btn sm" id="again">${T.newTry}</button>`;$('#again',box).onclick=()=>LABS.sort(box,L);return}
+   const it=order[i];
+   $('#sq',box).innerHTML=`<p style="font-weight:700;font-size:18px">${i+1}/${order.length}: ${it[0]}</p><div class="opts">${D.cats.map((c,k)=>`<button class="opt" data-k="${k}"><span class="l">${LET[k]}</span>${c}</button>`).join('')}</div><div id="sf"></div>`;
+   box.querySelectorAll('#sq .opt').forEach(b=>b.onclick=()=>{box.querySelectorAll('#sq .opt').forEach(x=>x.disabled=true);const ok=+b.dataset.k===it[1];if(ok)score++;b.classList.add(ok?'ok':'no');box.querySelectorAll('#sq .opt')[it[1]].classList.add('ok');
+     $('#sf',box).innerHTML=`${it[2]?`<div class="fb ${ok?'ok':'no'}"><span class="ex2">💡 ${it[2]}</span></div>`:''}<button class="btn sm" style="margin-top:10px">${T.w.nextQ}</button>`;$('#sf button',box).onclick=()=>{i++;draw()}})};
+  draw();
+ }
+};
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الوحدة 3: أمن المعلومات | ملخص البرمجة أولى ثانوي (عربي)</title>
+<meta name="description" content="برمجة أولى ثانوي — تغطية الوحدات 1 و2 و3 و6 و7 فقط؛ الوحدتان 4 و5 ملغيتان. شرح وتدريبات وامتحانات بتصحيح فوري.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fc,#0b1020);--ink:light-dark(#152036,#e8edf7);--mut:light-dark(#56627a,#9aa7c0);
+--card:light-dark(#ffffff,#121a30);--line:light-dark(#dde3ef,#253154);
+--pri:light-dark(#3b4fd8,#7b8cff);--pri2:light-dark(#eef0ff,#1b2350);--acc:light-dark(#0f9d8a,#3fd8c0);--acc2:light-dark(#e3f7f3,#10302c);
+--warn:light-dark(#b86e00,#ffbf5a);--warn2:light-dark(#fff4e0,#33260f);
+--ok:light-dark(#18804a,#62d68f);--ok2:light-dark(#e5f6ec,#123222);--bad:light-dark(#c0362c,#ff8a80);--bad2:light-dark(#fdeceb,#3a1716);
+--hero1:#1b2559;--hero2:#3b4fd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+h1,h2,h3,h4{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.3;margin:0 0 .4em}
+code,.mono{font-family:"JetBrains Mono",Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+button,select,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:42px;padding:8px 16px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.btn{background:var(--pri);color:#fff;font-weight:700}
+.btn.ghost{background:var(--pri2);color:var(--pri)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:15px}
+.muted{color:var(--mut)}
+b,strong{color:light-dark(#2a3bb5,#a9b4ff)}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px}
+.top .brand{font-family:sans-serif;font-weight:700;font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:var(--card);border:1px solid var(--line);color:var(--ink);min-width:42px;padding:6px 10px}
+/* hero */
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,4.6vw,46px)}
+.hero p{max-width:40em;opacity:.95;margin:.3em 0}
+.hero b{color:#ffd27a}
+.hero .bits{position:absolute;inset:0;opacity:.09;font:14px/1.4 "JetBrains Mono",monospace;white-space:pre;overflow:hidden;pointer-events:none;direction:ltr}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative}
+.stat{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 16px}
+.stat strong{display:block;font-size:24px;color:#fff;font-family:sans-serif;line-height:1.2}
+.pbar{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:14px;max-width:420px}
+.pbar i{display:block;height:100%;background:#ffd27a;border-radius:9px;transition:width .4s}
+/* home list */
+.search{display:flex;gap:10px;margin:22px 0 8px}
+.search input{flex:1;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.unit{margin:26px 0}
+.unit h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.unit h2 .tag{background:var(--pri2);color:var(--pri);border-radius:10px;padding:2px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);transition:transform .15s,box-shadow .15s;position:relative}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(30,40,120,.45);border-color:var(--pri)}
+.lcard .num{font:700 14px "JetBrains Mono",monospace;color:var(--pri);background:var(--pri2);border-radius:8px;padding:1px 9px;align-self:flex-start}
+.lcard h3{font-size:18px;margin:2px 0 0}
+.lcard p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.6}
+.lcard .badge{position:absolute;top:12px;inset-inline-end:12px;font-size:13px;border-radius:9px;padding:1px 9px;font-weight:700}
+.badge.done{background:var(--ok2);color:var(--ok)}.badge.seen{background:var(--warn2);color:var(--warn)}
+/* lesson */
+.lhead{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:26px 0 22px}
+.lhead .crumb{opacity:.85;font-size:15px}
+.lhead h1{font-size:clamp(24px,4vw,38px);margin:.2em 0}
+.lhead p{margin:0;max-width:44em;opacity:.95}
+.subnav{position:sticky;top:58px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
+.subnav a{flex:none;white-space:nowrap;text-decoration:none;padding:5px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.subnav a:hover{border-color:var(--pri);color:var(--pri)}
+section.blk{margin:30px 0;scroll-margin-top:130px}
+section.blk>h2{font-size:24px;display:flex;align-items:center;gap:10px}
+section.blk>h2 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--pri2);color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;animation:pop .35s ease}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 18px "JetBrains Mono",monospace}
+.step h3{font-size:19px;margin-bottom:.25em}
+.step p{margin:.3em 0}
+.step ul,.card ul{margin:.3em 0;padding-inline-start:1.3em}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stepctl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.hidden{display:none!important}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:.5em 0;font-size:15.5px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--pri2);color:var(--pri)}
+.scroll{overflow-x:auto}
+/* key points */
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.key{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--acc);border-radius:12px;padding:12px 16px}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.flip{perspective:900px;height:150px;cursor:pointer;background:none;padding:0;border-radius:14px}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:grid;place-items:center;text-align:center;overflow:auto}
+.flip .f{background:var(--pri);color:#fff;font:700 18px sans-serif}
+.flip .b{background:var(--card);border:2px solid var(--pri);color:var(--ink);transform:rotateY(180deg);font-size:14.5px;line-height:1.55}
+/* tips */
+.tips{display:grid;gap:12px}
+.tip{background:var(--warn2);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:30px 1fr;gap:10px}
+.tip .i{font-size:20px}
+.tip.trap{background:var(--bad2);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+/* examples */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:12px}
+.ex .q{font-weight:700}
+.ex .sol{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--acc2);border:1px dashed var(--acc)}
+/* questions */
+.qs{display:flex;flex-direction:column;gap:14px}
+.qq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.qgh{font:700 19px sans-serif;color:var(--pri);margin:10px 0 -4px;border-bottom:2px solid var(--pri2);padding-bottom:4px}
+.qq .qt{font-weight:700;margin-bottom:8px;display:flex;gap:8px}
+.qq .qt .qn{flex:none;background:var(--pri2);color:var(--pri);border-radius:8px;padding:0 9px;font:700 15px "JetBrains Mono",monospace;height:28px;display:grid;place-items:center}
+.qq .kind{font-size:13px;color:var(--mut);font-weight:500;display:block}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--ink);min-height:44px}
+.opt:hover{border-color:var(--pri)}
+.opt .l{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--pri2);color:var(--pri);font-weight:700}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.ok{border-color:var(--ok);background:var(--ok2)}
+.opt.no{border-color:var(--bad);background:var(--bad2)}
+.tf{display:flex;gap:10px}
+.tf .opt{flex:1;justify-content:center;font-weight:700}
+.fillin{display:flex;gap:8px;flex-wrap:wrap}
+.fillin input{flex:1;min-width:160px;padding:9px 12px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fillin input.ok{border-color:var(--ok);background:var(--ok2)}.fillin input.no{border-color:var(--bad);background:var(--bad2)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:6px 0}
+.mrow select{padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.mrow select.ok{border-color:var(--ok)}.mrow select.no{border-color:var(--bad)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:11px;font-size:15.5px}
+.fb.ok{background:var(--ok2);color:var(--ok)}.fb.no{background:var(--bad2);color:var(--bad)}
+.fb .ex2{display:block;color:var(--ink);margin-top:3px}
+.qctl{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+/* exam */
+.examhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--pri2);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+.result{background:var(--card);border:2px solid var(--pri);border-radius:18px;padding:20px;margin-top:16px;animation:pop .4s}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--c,var(--pri)) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace}
+.rtop{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border-radius:999px;padding:2px 12px;font-size:14px;background:var(--pri2);color:var(--pri)}
+/* lab */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.lab .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.lab input,.lab select{padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-family:"JetBrains Mono",monospace;direction:ltr;max-width:220px}
+.lab .out{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:10px;border:1px dashed var(--line)}
+.bitrow{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:center;margin:8px 0}
+.bitbox{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bitbox button{width:44px;height:48px;padding:0;font:700 22px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.bitbox button.on{background:var(--acc);color:#fff}
+.bitbox small{font:12px "JetBrains Mono",monospace;color:var(--mut)}
+.gate{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin:10px 0}
+.led{width:64px;height:64px;border-radius:50%;background:var(--line);display:grid;place-items:center;font:700 24px "JetBrains Mono",monospace;transition:.2s}
+.led.on{background:#ffcc33;color:#3a2a00;box-shadow:0 0 22px #ffcc33}
+.tog{width:64px;height:64px;font:700 24px "JetBrains Mono",monospace;background:var(--line);color:var(--ink)}
+.tog.on{background:var(--acc);color:#fff}
+.pixgrid{display:grid;gap:2px;direction:ltr;width:max-content;margin:8px auto}
+.pixgrid i{width:22px;height:22px;display:block;border-radius:3px}
+.calcrow{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:center;white-space:pre;line-height:1.5;font-size:19px;overflow-x:auto}
+/* footer nav */
+.lnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:34px 0 50px}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:30;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+main{padding-bottom:70px}
+footer{padding:30px 0;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:640px){body{font-size:16px}.mrow{grid-template-columns:1fr}.step{grid-template-columns:1fr}.step .n{width:36px;height:36px}}
+@media print{.top,.subnav,.fab,.stepctl,.qctl{display:none!important}.hidden{display:block!important}}
+
+/* ---- summary extras ---- */
+.hero .uni{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 14px;font-size:15px;margin-bottom:8px}
+.minute{background:rgba(255,255,255,.12);border-radius:16px;padding:12px 18px;margin-top:16px;max-width:760px;position:relative}
+.minute h3{font-size:17px;margin:0 0 4px;color:#ffd27a}
+.minute ul{margin:0;padding-inline-start:1.2em}
+.lmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:18px;position:relative}
+.lmap a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;line-height:1.5}
+.lmap a:hover{background:rgba(255,255,255,.2)}
+.lmap a .mono{color:#ffd27a;font-size:13px}
+.lmap a.done{border-color:#7ee0a6}
+.lmap a.done::after{content:" ✓";color:#7ee0a6;font-weight:700}
+.lsec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px clamp(14px,3vw,28px);margin:28px 0;scroll-margin-top:120px}
+.lsec>.lt{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lsec>.lt .num{font:700 15px "JetBrains Mono",monospace;background:var(--pri);color:#fff;border-radius:10px;padding:3px 11px}
+.lsec>.lt h2{font-size:clamp(21px,3vw,27px);margin:0;flex:1}
+.lsec>.lt .rt{font-size:14px;color:var(--mut)}
+.hook{font-size:clamp(18px,2.4vw,21px);font-weight:700;background:linear-gradient(90deg,var(--pri2),transparent);border-inline-start:5px solid var(--pri);border-radius:12px;padding:12px 16px;margin:14px 0}
+.part{margin-top:22px}
+.part>h3{font-size:19px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+details.st{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--bg);overflow:hidden}
+details.st>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
+details.st>summary::-webkit-details-marker{display:none}
+details.st>summary .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri2);color:var(--pri);display:grid;place-items:center;font:700 14px "JetBrains Mono",monospace}
+details.st>summary::after{content:"+";margin-inline-start:auto;font:700 22px "JetBrains Mono",monospace;color:var(--pri)}
+details.st[open]>summary::after{content:"−"}
+details.st>.bd{padding:0 18px 14px}
+.zeit{background:linear-gradient(135deg,#f6e7a8,#d7ec9b);color:#26310a;border-radius:18px;padding:16px 20px;position:relative}
+:root[data-theme=dark] .zeit,.dark-auto .zeit{color:#26310a}
+.zeit h3{color:#2f4a07!important}
+.zeit ol{margin:.2em 0;padding-inline-start:1.4em}
+.zeit li{margin:4px 0;font-weight:500}
+.zeit b{color:#3d5b00}
+.mist{display:grid;gap:10px}
+.mrow2{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.mrow2>div{padding:10px 14px}
+.mrow2 .w{background:var(--bad2)}.mrow2 .w::before{content:"❌ ";}
+.mrow2 .r{background:var(--ok2)}.mrow2 .r::before{content:"✅ ";}
+.trap{background:var(--bad2);border-radius:12px;padding:10px 14px}
+.trap::before{content:"⚠️ "}
+.labwrap>summary{cursor:pointer;font-weight:700;padding:12px 16px;border-radius:14px;background:var(--acc2);color:var(--acc);list-style:none}
+.labwrap>summary::-webkit-details-marker{display:none}
+.labwrap[open]>summary{margin-bottom:10px}
+.donebtn{margin-top:20px}
+.donebtn.on{background:var(--ok);}
+.cheat{width:100%;border-collapse:collapse;font-size:15.5px}
+.cheat th,.cheat td{border:1px solid var(--line);padding:8px 12px;text-align:start;vertical-align:top}
+.cheat th{background:var(--pri2);color:var(--pri)}
+.cheat td:first-child{font-weight:700;white-space:nowrap}
+.pat{display:grid;gap:10px}
+.pat .p{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.pat .p .q{font-weight:700}
+.pat .p .a{margin-top:4px}
+.pat .p .a::before{content:"👈 ";}
+.plan{counter-reset:pl;list-style:none;padding:0;display:grid;gap:8px}
+.plan li{counter-increment:pl;display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.plan li::before{content:counter(pl);width:32px;height:32px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.bigend{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:24px clamp(14px,3vw,28px);margin:30px 0}
+.bigend h2{color:#fff}
+.bigend .card{color:var(--ink)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative}
+.toolbar button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
+@media(max-width:640px){.mrow2{grid-template-columns:1fr}.cheat td:first-child{white-space:normal}}
+@media print{.toolbar,.labwrap,.donebtn,.subnav,.top{display:none!important}details.st{break-inside:avoid}details.st>.bd{display:block!important}.lsec{break-inside:auto}}
+/* ---- question bank / exam (mobile-first) ---- */
+.coverage{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:10px 14px;margin-top:14px;max-width:760px;position:relative}
+.qcard{background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.qcard.qok{border-color:var(--ok)}.qcard.qno{border-color:var(--bad)}.qcard.qpart{border-color:var(--warn)}
+.qhead{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13.5px;color:var(--mut);margin-bottom:6px}
+.qnum{font-weight:700;color:var(--pri)}.qmarks{margin-inline-start:auto}
+.qtext{font-weight:700;font-size:18px;margin:4px 0 12px}
+.qcard .opt{width:100%;min-height:48px}
+.qcard .tf{display:flex;gap:8px}.qcard .tf .opt{width:auto}
+.fillin{display:flex}.fillin input{flex:1;font-size:16px;min-height:48px}
+.qchip{cursor:pointer;border:1px solid var(--line);min-height:40px}
+.mrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;align-items:center;margin:8px 0}
+.mrow select{min-height:48px;font-size:16px}
+.qctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 20px}
+.qctl .btn{min-height:48px}
+.stickyctl{position:sticky;bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px -12px rgba(0,0,0,.45);z-index:5}
+.examhead select{min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+.report{background:var(--pri2);border:1.5px solid var(--pri);border-radius:18px;padding:18px;margin:20px 0}
+.bigscore{font-size:22px}
+.bar{display:inline-block;width:90px;height:10px;background:var(--line);border-radius:99px;vertical-align:middle;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.exsol{margin-top:10px}
+@media(max-width:640px){.mrow{grid-template-columns:1fr}.qctl .btn{flex:1}.examhead{flex-direction:column;align-items:stretch}.examhead .btn{width:100%}.qtext{font-size:17px}.bar{width:60px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand" id="brand"></div>
+  <button class="iconbtn" id="themeBtn" aria-label="theme">🌓</button>
+</div></div>
+<main id="app"></main>
+<script>
+const T={"lang":"ar","title":"شرح البرمجة والذكاء الاصطناعي التفاعلي | أولى ثانوي ترم أول","brand":"💻 البرمجة والذكاء الاصطناعي · أولى ثانوي","brandShort":"شرح البرمجة التفاعلي","letters":["أ","ب","ج","د","هـ","و","ز","ح"],"heroTitle":"البرمجة والذكاء الاصطناعي <br>شرح تفاعلي خطوة بخطوة","heroSub":"منهج <b>الصف الأول الثانوي<\/b>، الفصل الدراسي الأول (المنهج العربي). اختار أي درس من القائمة: هتلاقي الشرح خطوة بخطوة، أهم النقاط، <b>Tips & Tricks<\/b>، أمثلة محلولة، معمل تفاعلي، تدريبات فورية، وامتحان في آخر الدرس بنظام أسئلة الثانوية مع نموذج إجابة وتقرير بالنتيجة.","sLessons":"درس","sUnits":"وحدات","sQuestions":"سؤال وتدريب","sDone":"دروس امتحنت فيها","search":"ابحث عن درس… (مثال: الثنائي، كلمة المرور، البوابات)","howto":"اضغط على أي درس لفتح صفحته، وزرار «رجوع» فوق يرجعك للقائمة.","noRes":"مفيش دروس مطابقة للبحث.","seen":"اتفتح","footer":"مبني على كتاب الوزارة «البرمجة والذكاء الاصطناعي» للصف الأول الثانوي 2025/2026 وأنماط أسئلة الكتب الخارجية والاختبارات. تقدمك محفوظ على الجهاز ده.","back":"→ رجوع","backList":"☰ قائمة الدروس","prev":"→ السابق","next":"التالي ←","secSteps":"الشرح خطوة بخطوة","secKeys":"أهم النقاط","secTips":"Tips & Tricks","secEx":"أمثلة محلولة","secLab":"المعمل التفاعلي","secPrac":"تدريبات","secExam":"امتحان الدرس","nextStep":"الخطوة التالية ←","allSteps":"اعرض كل الخطوات","stepOf":"خطوة {a} من {b}","flash":"بطاقات المصطلحات","flashHint":"اضغط على البطاقة عشان تقلبها وتشوف التعريف.","example":"مثال","showSol":"اعرض الحل","hideSol":"اخفي الحل","pracHint":"جاوب واضغط «تحقق» عشان تعرف إجابتك صح ولا غلط فورًا مع التوضيح.","check":"تحقق","retry":"حاول تاني","pickFirst":"اختار إجابة الأول.","kinds":{"mcq":"اختر الإجابة الصحيحة","tf":"ضع علامة (✓) أو (✗)","fill":"أكمل / اكتب المصطلح","match":"صِل من العمود (أ) ما يناسبه من العمود (ب)"},"marks":"درجات","qOrd":["السؤال الأول","السؤال الثاني","السؤال الثالث","السؤال الرابع","السؤال الخامس"],"true":"صح","false":"خطأ","typeAns":"اكتب إجابتك هنا","choose":"— اختار —","correct":"إجابة صحيحة ✔","wrong":"إجابة خاطئة ✘","partial":"إجابة صحيحة جزئيًا","rightIs":"الإجابة الصحيحة","examTitle":"امتحان على الدرس (بنظام الثانوية)","examInfo":"{n} سؤال · الدرجة الكلية {m} · الأسئلة مرتبة زي ورقة الامتحان: اختيار من متعدد، صح وخطأ، أكمل، توصيل.","bestScore":"أعلى نتيجة ليك","submit":"سلّم الامتحان وصحّح","submitAnyway":"سلّم برضه","newTry":"محاولة جديدة","unanswered":"لسه فيه {n} سؤال من غير إجابة. اضغط «سلّم برضه» لو عايز تصحح كده.","yourScore":"درجتك","time":"الوقت","g1":"ممتاز! 🌟 مستواك عالي في الدرس ده","g2":"جيد جدًا 👍 فاضل شوية مراجعة","g3":"مقبول، محتاج تراجع الدرس تاني","g4":"محتاج تذاكر الدرس من الأول وتعيد الامتحان","weakAt":"نقاط الضعف في:","reviewAdvice":"راجع «أهم النقاط» و«Tips» وحل التدريبات تاني.","allGood":"أداؤك متوازن في كل أنواع الأسئلة. كمل على الدرس اللي بعده.","markScheme":"نموذج الإجابة ظاهر تحت كل سؤال باللون الأخضر مع التوضيح.","w":{"unitsT":"كام احتمال تقدر تمثله بعدد معين من الـ bits؟","nbits":"عدد الـ bits (n):","possib":"عدد الاحتمالات","convT":"محوّل وحدات البيانات","binT":"لوحة الـ bits: دوس على أي خانة تقلبها 0 أو 1","binHint":"كل خانة لها قيمة (وزن) = 2 أس مكانها. القيمة العشرية = مجموع أوزان الخانات اللي فيها 1.","d2bT":"التحويل من عشري إلى ثنائي بالقسمة المتكررة على 2","convert":"حوّل","num":"العدد","quot":"خارج القسمة","rem":"الباقي","readUp":"اقرأ عمود البواقي <b>من تحت لفوق<\/b> (من آخر باقي لأول باقي):","hexT":"محوّل الأنظمة: ثنائي ↔ سادس عشر ↔ عشري","fromHex":"من سادس عشر (Hex)","fromBin":"من ثنائي (Binary)","fromDec":"من عشري (Decimal)","invalid":"القيمة مش مناسبة للنظام اللي اخترته.","tooBig":"جرّب رقم أصغر (لحد 65535).","group":"مجموعات 4 bits","asciiT":"اكتب أي كلمة إنجليزي وشوف كود ASCII بتاعها","ch":"الحرف","notAscii":"فيه حروف مش موجودة في ASCII (زي الحروف العربية) فبتتمثل بـ Unicode.","asciiTip":"لاحظ: الحرف الكبير A = 41 والصغير a = 61 (الفرق 20 في Hex = 32 في العشري).","addT":"آلة جمع وطرح الأعداد الثنائية","calc":"احسب","carry":"الحمل (Carry)","check":"تأكيد بالعشري","negNote":"الناتج سالب؛ في المنهج بنطرح الأصغر من الأكبر أو نستخدم المكملات.","borrowTip":"لما الخانة متكفيش بنستلف 1 من اللي جنبها فيبقى عندنا (10)₂ = 2.","compT":"المكمل لـ 1 والمكمل لـ 2","orig":"العدد الأصلي","invert":"اعكس كل bit","plus1":"زوّد 1","subT":"الطرح باستخدام المكمل لـ 2","ignore":"تجاهل الخانة الزيادة على الشمال","negNote2":"الناتج سالب فالنتيجة هنا بصيغة مكمل.","tenT":"المكمل لـ 9 والمكمل لـ 10 (عشري)","imgT":"حاسبة حجم الصورة","w":"العرض (pixels):","h":"الارتفاع (pixels):","bpp":"bits لكل بكسل:","levels":"عدد التدرجات (الألوان)","pixT":"جرّب أثر الدقة والتدرج على الصورة","res":"الدقة:","grad":"التدرج:","pixHint":"كل ما زادت الدقة والتدرج الصورة تبقى أنعم، بس حجم البيانات يزيد.","rgbT":"خلط الألوان الجمعي (RGB) – 24-bit","gateT":"محاكي البوابات المنطقية: دوس على المدخلات","gateTip":{"AND":"AND زي الضرب: يطلع 1 بس لو كل المدخلات 1.","OR":"OR زي الجمع: يطلع 1 لو مدخل واحد على الأقل = 1.","NOT":"NOT بيعكس: 0 ← 1 و 1 ← 0.","HA":"نصف الجامع: S (المجموع) = A XOR B (يطلع 1 لو المدخلين مختلفين)، C (الحمل) = A AND B."},"sortHint":"صنّف كل عنصر في المجموعة الصحيحة.","sortDone":"خلصت! نتيجتك:","nextQ":"التالي ←","invalidBin":"اكتب عدد ثنائي (0 و 1 بس، لحد 12 خانة)."}};
+const S={"brand":"🫒 ملخصات البرمجة · أولى ثانوي","subject":"البرمجة والذكاء الاصطناعي","footer":"ملخص مبني على كتاب الوزارة «البرمجة والذكاء الاصطناعي» أولى ثانوي 2025/2026 وأنماط أسئلة الكتب الخارجية وامتحانات المحافظات. علامة «فهمت الدرس» بتتحفظ على جهازك.","t":{"minute":"⚡ الوحدة في دقيقة","bigZeit":"الزيتونة الكبرى للوحدة","openAll":"📖 افتح كل الشرح","closeAll":"📕 اقفل كل الشرح","print":"اطبع الملخص","read":"قراية {m} دقايق","explain":"اشرحهالي بالراحة","explainHint":"دوس على أي نقطة عشان تفتحها، خد واحدة واحدة.","keys":"أهم النقاط","zeit":"الزيتونة","tips":"Tips & Tricks","mist":"غلطات بيقع فيها أغلب الطلاب","terms":"المصطلحات (اقلب الكارت)","flipHint":"دوس على الكارت يتقلب ويوريك التعريف.","lab":"جرّبها بإيدك (معمل تفاعلي)","doneOff":"☐ فهمت الدرس ده","doneOn":"✅ فهمت الدرس ده","bigHint":"لو معاك 10 دقايق قبل الامتحان، دي الصفحة اللي تراجعها.","concept":"المفهوم","remember":"افتكر كده","patterns":"أسئلة بتتكرر وإزاي تجاوبها","plan":"خطة مذاكرة الوحدة"},"lessons":{"3-1":{"hook":"أمن المعلومات = CIA: محدش يشوف غير المسموح له، محدش يعدّل، وتلاقيها وقت ما تحتاجها.","zeit":["<b>Confidentiality<\/b> شاف؟ – <b>Integrity<\/b> عدّل؟ – <b>Availability<\/b> واقع؟","Cracking = دخول غير قانوني للعبث أو المسح أو السرقة، واللي بيعمله Cracker.","طروادة = متنكر. دودة = بتنسخ نفسها. تجسس = بيجمع سرًا (منه Keylogger و Adware). فدية = ادفع.","العدوى: مواقع، مرفقات إيميل، فلاشات، شبكات."],"mist":[["حد غيّر الدرجات = انتهاك السرية","التعديل = انتهاك <b>السلامة Integrity<\/b>"],["الدودة متنكرة في برنامج سليم","ده <b>حصان طروادة<\/b>، الدودة بتنسخ نفسها"],["Adware نوع لوحده بعيد عن التجسس","في كتاب الوزارة Adware و Keylogger تحت <b>Spyware<\/b>"]]},"3-2":{"hook":"باسورد طويل ومتلخبط + عامل تاني من نوع مختلف = حسابك في أمان.","zeit":["الباسورد: طويل + كبير وصغير وأرقام ورموز + مش بياناتك + مش متكرر.","المصادقة: <b>معرفة<\/b> (بتعرفه) – <b>بيومترية<\/b> (فيك) – <b>حيازة<\/b> (معاك).","<b>ثنائية<\/b> = نوعين مختلفين. <b>خطوتين<\/b> = نفس النوع مرتين.","Firewall بيمنع الدخول من برة وتسريب البيانات من جوه.","ضد الفيروسات: Antivirus متحدث + تحديثات + Backup."],"mist":[["OTP ورسالة SMS مصادقة معرفة","دول <b>حيازة<\/b> (على الموبايل اللي معاك)"],["باسورد + سؤال سري = مصادقة ثنائية","الاتنين معرفة ← <b>بخطوتين<\/b>"],["تاريخ ميلادي باسورد كويس عشان مبنساهوش","<b>ممنوع<\/b> أي بيانات شخصية"],["الـ Firewall بيمسح الفيروسات","ده شغل <b>الـ Antivirus<\/b>، الـ Firewall بيمنع الوصول"]]},"3-3":{"hook":"أخطر ثغرة مش في الكمبيوتر، دي في الإنسان اللي قدامه.","zeit":["فاتورة احتيالية = خدمة وهمية. نقرة واحدة = لينك ← «تم التعاقد» ← ادفع.","Phishing = موقع <b>مزيف<\/b> شبه البنك.","هندسة اجتماعية: انتحال – تلصص من فوق الكتف – تقليب في الزبالة.","Skimming = نسخ بيانات الكارت ← كارت مزور.","سياسة الأمن: أساسية ← معايير ← إجراءات تنفيذ."],"mist":[["حد اتصل وقال أنا من البنك = Phishing","ده <b>انتحال شخصية<\/b>، الـ Phishing بموقع مزيف"],["Shoulder surfing يعني اختراق بالبرامج","ده <b>تلصص بعينك<\/b> من فوق كتف الشخص"],["قطّعت الورق السري بالـ Shredder ورميته = غلط","ده <b>تصرف صح<\/b>"],["ترتيب السياسة: إجراءات ثم معايير ثم أساسية","العكس: <b>أساسية ← معايير ← إجراءات<\/b>"]]}},"units":{"u3":{"intro":"وحدة أمن المعلومات أكتر وحدة فيها مصطلحات إنجليزي. الحل إنك تربط كل مصطلح بموقف من حياتك.","minute":["CIA: السرية، السلامة، التوافرية.","البرمجيات الخبيثة: فيروس، طروادة، دودة، تجسس، فدية.","الباسورد والمصادقة (معرفة، بيومترية، حيازة) والثنائية مقابل الخطوتين.","Firewall و Antivirus و Backup.","Phishing والهندسة الاجتماعية و Skimming وسياسة الأمن."],"cheat":[["Confidentiality","المسموح لهم بس يشوفوا"],["Integrity","محدش يعدّل أو يمسح"],["Availability","متاحة وقت الحاجة"],["Trojan","متنكر"],["Worm","بينسخ نفسه"],["Spyware","بيجمع سرًا (Keylogger, Adware)"],["Ransomware","بيقفل ويطلب فدية"],["معرفة / بيومترية / حيازة","PIN / بصمة / OTP-SMS-كارت"],["ثنائية / خطوتين","نوعين مختلفين / نفس النوع"],["Firewall","يمنع الدخول من برة والتسريب من جوه"],["Phishing","موقع مزيف"],["Shoulder surfing / Dumpster diving","بص من فوق الكتف / زبالة"],["Skimming","كارت مزور"]],"patterns":[["موقف: «حد غيّر الدرجات» أي عنصر اتنتهك؟","غيّر ← Integrity. شاف ← Confidentiality. الموقع واقع ← Availability."],["حدد نوع البرنامج الخبيث من وصفه.","دوّر على الكلمة المفتاح: متنكر / ينسخ / سرًا / فدية."],["حدد نوع المصادقة (PIN، بصمة، IC card، OTP).","بتعرفه / فيك / معاك."],["باسورد + SMS ثنائية ولا خطوتين؟","نوعين مختلفين ← ثنائية."],["موقف احتيال: حدد اسمه.","موقع مزيف ← Phishing، مكالمة ← انتحال، ATM ← Skimming."]],"plan":["ابدأ بـ CIA واعمل لكل عنصر مثال من عندك.","العب ألعاب التصنيف الثلاثة (البرامج الخبيثة، المصادقة، الاحتيال).","اكتب المصطلحات الإنجليزي في ورقة واقلب الكروت لحد ما تحفظها.","حل أسئلة المواقف من الزيتونة الكبرى."]}}};
+const UNIT={"id":"u3","tag":"الوحدة 3","name":"أمن المعلومات"};
+const LESSONS=[{"id":"3-1","unit":"u3","title":"تهديدات وإجراءات مواجهة أمن المعلومات (1)","en":"Threats and Countermeasures in Information Security 1","sum":"العناصر الثلاثة لأمن المعلومات (CIA)، الوصول غير المصرح به، الاختراق، البرمجيات الخبيثة وأنواعها، والجرائم الإلكترونية.","intro":"أمن المعلومات يعني نحافظ على المعلومات بأمان. هنتعلم العناصر الثلاثة الأساسية، وأشهر أنواع البرمجيات الخبيثة وإزاي نفرق بينها.","steps":[{"h":"أمن المعلومات وعناصره الثلاثة (CIA)","b":"<p><b>أمن المعلومات:<\/b> إدارة المعلومات بشكل صحيح والحفاظ عليها آمنة.<\/p><div class=\"scroll\"><table class=\"tbl\"><tr><th>العنصر<\/th><th>معناه<\/th><th>مثال على انتهاكه<\/th><\/tr><tr><td><b>السرية (Confidentiality)<\/b><\/td><td>فقط المصرح لهم يقدروا يوصلوا للمعلومة<\/td><td>حد غريب شاف درجاتك<\/td><\/tr><tr><td><b>السلامة / التكامل (Integrity)<\/b><\/td><td>المعلومة متدمرتش ولا اتعدلت ولا اتمسحت<\/td><td>حد غيّر درجاتك في السيستم<\/td><\/tr><tr><td><b>التوافرية (Availability)<\/b><\/td><td>المعلومة متاحة في أي وقت عند الحاجة<\/td><td>موقع النتيجة واقع يوم النتيجة<\/td><\/tr><\/table><\/div>"},{"h":"الوصول غير المصرح به والاختراق","b":"<ul><li><b>الوصول غير المصرح به (Unauthorized access):<\/b> شخص مش مسموح له يدخل على نظام كمبيوتر.<\/li><li><b>الاختراق (Cracking):<\/b> الدخول غير القانوني لنظام للتلاعب بالبيانات أو مسحها أو سرقتها. والشخص اسمه <b>المخترق (Cracker)<\/b>.<\/li><\/ul>"},{"h":"البرمجيات الخبيثة (Malware)","b":"<p>مصطلح عام لأي برنامج ضار. العدوى بتحصل عن طريق: مواقع الويب، مرفقات الإيميل، الفلاشات USB، الشبكات.<\/p><ul><li><b>فيروس الكمبيوتر:<\/b> مصمم عمدًا لإحداث ضرر زي تدمير البيانات والبرامج.<\/li><li><b>حصان طروادة (Trojan horse):<\/b> <u>متنكر<\/u> في شكل برنامج سليم، يدخل ويبدأ الهجوم بهدوء.<\/li><li><b>الدودة (Worm):<\/b> <u>بتنسخ نفسها<\/u> وتنتشر عبر الإنترنت.<\/li><li><b>برنامج التجسس (Spyware):<\/b> يجمع معلوماتك <u>بدون علمك<\/u> ويبعتها لطرف تالت. ومنه: <b>مسجل لوحة المفاتيح (Keylogger)<\/b> يسجل ضغطات الكيبورد، و<b>برنامج الإعلانات (Adware)<\/b> يعرض إعلانات غير مرغوبة.<\/li><li><b>برنامج الفدية (Ransomware):<\/b> يقفل بياناتك ويطلب <u>فدية<\/u> علشان يرجعهالك.<\/li><\/ul>"},{"h":"الجرائم الإلكترونية (Cybercrime)","b":"<p>أفعال إجرامية تُرتكب عبر شبكات الكمبيوتر، ومنها:<\/p><ol><li><b>انتهاك قانون الوصول غير المصرح به:<\/b> الدخول باستخدام ID أو كلمة مرور شخص تاني.<\/li><li><b>جرائم الكمبيوتر والسجلات الإلكترونية:<\/b> العبث بالبيانات المخزنة أو التلاعب بالأجهزة.<\/li><li><b>جرائم قائمة على الشبكة:<\/b> الاحتيال، التشهير، انتهاك حقوق المؤلف عبر الشبكات.<\/li><\/ol>"}],"keys":["CIA: <b>السرية<\/b> (مين يشوف) – <b>السلامة<\/b> (محدش يعدل) – <b>التوافرية<\/b> (متاحة وقت الحاجة).","Cracking = دخول غير قانوني للتلاعب/المسح/السرقة، والفاعل Cracker.","Malware = اسم عام لكل البرامج الضارة.","حصان طروادة = <b>متنكر<\/b>. الدودة = <b>تنسخ نفسها<\/b>. التجسس = <b>يجمع بياناتك سرًا<\/b>. الفدية = <b>يطلب فلوس<\/b>.","Keylogger و Adware من أنواع برامج التجسس.","مصادر العدوى: المواقع، مرفقات الإيميل، USB، الشبكات."],"terms":[["السرية Confidentiality","حالة لا يمكن فيها الوصول إلى المعلومات إلا للأفراد المصرح لهم."],["السلامة Integrity","حالة لم يتم فيها تدمير المعلومات أو العبث بها أو محوها."],["التوافرية Availability","حالة يمكن فيها الوصول للمعلومات في أي وقت عند الحاجة."],["Cracking","الوصول غير القانوني لنظام للتلاعب بالبيانات أو محوها أو سرقتها."],["حصان طروادة Trojan","برنامج متنكر في شكل برنامج شرعي يتسلل ويبدأ الهجوم بهدوء."],["الدودة Worm","برنامج ينسخ نفسه وينتشر عبر الإنترنت."],["Keylogger","برنامج يراقب ويسجل ضغطات المفاتيح."],["Ransomware","برنامج يجعل البيانات غير قابلة للوصول ويطلب فدية."]],"tips":["ربط بالأسماء: <b>طروادة<\/b> = الحصان الخشب اللي جواه جنود (تنكر). <b>دودة<\/b> = بتتكاثر. <b>فدية<\/b> = خطف وطلب فلوس.","!فخ: الفرق بين السرية والسلامة: لو حد <b>شاف<\/b> المعلومة ← سرية. لو حد <b>غيّر<\/b> المعلومة ← سلامة.","لو السؤال فيه «الموقع مش شغال / مش قادر أوصل» ← <b>التوافرية<\/b>.","!فخ: Keylogger و Adware تحت مظلة <b>Spyware<\/b> في كتاب الوزارة."],"examples":[{"q":"هاكر دخل على موقع المدرسة وعدّل درجات الطلاب. أي عنصر من عناصر أمن المعلومات اتنتهك؟","a":"<b>السلامة (Integrity)<\/b> لأن المعلومات اتعدلت (اتعبث بيها)."},{"q":"برنامج ظهر كأنه لعبة مجانية، ولما نزلته بدأ يسرق ملفاتك بهدوء. ما نوعه؟","a":"<b>حصان طروادة (Trojan horse)<\/b>."},{"q":"رسالة ظهرت: «ملفاتك اتشفرت، ادفع 100 دولار علشان ترجعها». ما نوع البرنامج؟","a":"<b>برنامج الفدية (Ransomware)<\/b>."}],"lab":"sort","sort":{"title":"حدد نوع البرنامج الخبيث","cats":["فيروس","حصان طروادة","دودة","برنامج تجسس","برنامج فدية"],"items":[["يقفل ملفاتك ويطلب فلوس",4],["ينسخ نفسه وينتشر عبر الشبكة",2],["متنكر كبرنامج مفيد",1],["يسجل كل حرف بتكتبه على الكيبورد",3,"ده Keylogger وهو نوع من التجسس."],["يدمر البيانات والبرامج عمدًا",0],["يجمع بياناتك سرًا ويبعتها لطرف تالت",3]]},"practice":[{"t":"mcq","q":"حالة يمكن فيها الوصول إلى المعلومات في أي وقت عند الحاجة:","o":["السرية","السلامة","التوافرية","الاختراق"],"a":2},{"t":"fill","q":"برنامج يراقب ويسجل ضغطات المفاتيح يسمى ……","a":["keylogger","مسجل لوحة المفاتيح","مسجل ضغطات المفاتيح"]},{"t":"tf","q":"الدودة برنامج ينسخ نفسه وينتشر عبر الإنترنت.","a":true},{"t":"mcq","q":"الشخص الذي يدخل الأنظمة بشكل غير قانوني لسرقة البيانات يسمى:","o":["Hacker أخلاقي","Cracker","Admin","User"],"a":1}],"quiz":[{"t":"mcq","q":"عنصر أمن المعلومات الذي يعني عدم تدمير المعلومات أو العبث بها:","o":["السرية","السلامة","التوافرية","المصادقة"],"a":1},{"t":"mcq","q":"مصطلح عام للبرامج الضارة المصممة لإلحاق الضرر بأجهزة الكمبيوتر:","o":["Malware","Firmware","Freeware","Hardware"],"a":0},{"t":"mcq","q":"برنامج يعرض إعلانات غير مرغوب فيها دون موافقة المستخدم:","o":["Adware","Worm","Ransomware","Trojan"],"a":0},{"t":"mcq","q":"الدخول إلى كمبيوتر باستخدام كلمة مرور شخص آخر يعتبر:","o":["جريمة قائمة على الشبكة","انتهاك قانون الوصول غير المصرح به","تحقق متبادل","نسخ احتياطي"],"a":1},{"t":"tf","q":"برنامج التجسس يجمع المعلومات الشخصية بعلم المستخدم وموافقته.","a":false},{"t":"tf","q":"يمكن أن تحدث الإصابة بالبرمجيات الخبيثة عبر مرفقات البريد الإلكتروني ومحركات USB.","a":true},{"t":"tf","q":"الاحتيال والتشهير عبر الشبكات من الجرائم القائمة على الشبكة.","a":true},{"t":"fill","q":"برنامج متنكر على أنه برنامج شرعي يتسلل إلى النظام ويبدأ الهجمات بهدوء يسمى ……","a":["حصان طروادة","trojan horse","trojan"]},{"t":"fill","q":"برنامج يجعل البيانات غير قابلة للوصول ويطالب بفدية يسمى ……","a":["برنامج الفدية","ransomware","الفدية"]},{"t":"match","q":"صِل عنصر الأمن بمعناه:","pairs":[["Confidentiality","الوصول للمصرح لهم فقط"],["Integrity","عدم العبث بالمعلومات"],["Availability","الإتاحة عند الحاجة"]],"m":3}]},{"id":"3-2","unit":"u3","title":"تهديدات وإجراءات مواجهة أمن المعلومات (2)","en":"Threats and Countermeasures in Information Security 2","sum":"كلمات المرور القوية، أنواع المصادقة، المصادقة الثنائية والمتعددة الخطوات، التحكم في الوصول، جدار الحماية ومكافحة الفيروسات.","intro":"إزاي تحمي حساباتك؟ هنتعلم نعمل باسورد قوي، ونفرق بين أنواع المصادقة، ونعرف أدوات الحماية زي جدار الحماية ومضاد الفيروسات.","steps":[{"h":"كلمة المرور وإرشادات إنشائها","b":"<p><b>كلمة المرور:<\/b> سلسلة حروف بتتحقق إنك صاحب الحساب الشرعي.<\/p><ul><li>خليها <b>طويلة<\/b> قدر الإمكان.<\/li><li><b>اجمع<\/b> بين حروف كبيرة وصغيرة وأرقام ورموز.<\/li><li>متستخدمش معلومات شخصية (تاريخ ميلادك، إيميلك، اسم المستخدم).<\/li><li>متكررش نفس الباسورد في خدمات تانية.<\/li><\/ul><p><b>كلمة المرور لمرة واحدة (OTP):<\/b> بتتغير على فترات منتظمة ومتستخدمش غير مرة واحدة.<\/p>"},{"h":"المصادقة (Authentication) وأنواعها","b":"<p><b>المصادقة:<\/b> عملية التحقق من هوية المستخدم.<\/p><div class=\"scroll\"><table class=\"tbl\"><tr><th>النوع<\/th><th>بيعتمد على<\/th><th>أمثلة<\/th><\/tr><tr><td>قائمة على <b>المعرفة<\/b><\/td><td>حاجة أنت <b>تعرفها<\/b><\/td><td>ID وكلمة مرور، رمز PIN<\/td><\/tr><tr><td><b>بيومترية<\/b> (Biometrics)<\/td><td>صفات جسدية أو سلوكية <b>فيك<\/b><\/td><td>بصمة الإصبع، قزحية العين، نمط الأوردة، خط اليد<\/td><\/tr><tr><td>قائمة على <b>الحيازة<\/b><\/td><td>حاجة أنت <b>تملكها<\/b><\/td><td>بطاقة ذكية IC، OTP، كود SMS<\/td><\/tr><\/table><\/div>"},{"h":"المصادقة الثنائية مقابل الخطوتين","b":"<ul><li><b>المصادقة الثنائية (Two-factor):<\/b> تجمع <b>نوعين مختلفين<\/b> من العوامل. مثال: PIN (معرفة) + كود SMS (حيازة).<\/li><li><b>المصادقة بخطوتين (Two-step):<\/b> خطوتين من <b>نفس نوع<\/b> العامل. مثال: كلمة مرور + سؤال سري (الاتنين معرفة).<\/li><\/ul>"},{"h":"إجراءات أمن المعلومات","b":"<ul><li><b>التحكم في الوصول (Access control):<\/b> قصر استخدام النظام على مستخدمين محددين اتحققنا منهم بالمصادقة.<\/li><li><b>جدار الحماية (Firewall):<\/b> عند مدخل الشبكة يمنع <b>الوصول غير المصرح به من الخارج<\/b> و<b>تسرب البيانات من الداخل<\/b>.<\/li><\/ul>"},{"h":"مواجهة الفيروسات","b":"<ol><li>ثبّت <b>برنامج مكافحة فيروسات<\/b> وحدّث تعريفات الفيروسات باستمرار.<\/li><li>حدّث نظام التشغيل والتطبيقات لسد <b>الثغرات الأمنية<\/b>.<\/li><li>اعمل <b>نسخ احتياطية (Backup)<\/b> لبياناتك بانتظام.<\/li><\/ol>"}],"keys":["باسورد قوي = طويل + خليط (Aa1#) + مش بيانات شخصية + مش متكرر.","OTP = كلمة مرور لمرة واحدة وتتغير على فترات.","المصادقة: <b>معرفة<\/b> (تعرفه) – <b>بيومترية<\/b> (فيك) – <b>حيازة<\/b> (معاك).","ثنائية = نوعين <b>مختلفين<\/b>. خطوتين = نفس النوع مرتين.","Firewall: يمنع الدخول غير المصرح من بره + تسرب البيانات من جوه.","ضد الفيروسات: Antivirus محدث + تحديث النظام + Backup."],"terms":[["OTP","كلمة مرور تتغير على فترات منتظمة ولا تستخدم إلا مرة واحدة."],["المصادقة Authentication","عملية التحقق من هوية المستخدم على كمبيوتر أو شبكة."],["المصادقة البيومترية","المصادقة باستخدام الخصائص الجسدية أو السلوكية للفرد."],["المصادقة القائمة على الحيازة","المصادقة باستخدام عنصر يمتلكه الفرد."],["المصادقة الثنائية","الجمع بين نوعين مختلفين من العوامل."],["المصادقة بخطوتين","خطوتان باستخدام معلومتين من نفس نوع العامل."],["التحكم في الوصول","الحد من الوصول بحيث يُسمح فقط لمستخدمين محددين بعد المصادقة."],["جدار الحماية Firewall","نظام عند مداخل الشبكة يمنع الوصول غير المصرح من الخارج وتسرب البيانات من الداخل."]],"tips":["<b>أعرف – أنا – أملك<\/b>: أعرف ← معرفة، أنا (جسمي) ← بيومترية، أملك ← حيازة.","!فخ: OTP و SMS = <b>حيازة<\/b> (لأنها على موبايلك اللي معاك)، مش معرفة.","!فخ: باسورد + سؤال سري = <b>خطوتين<\/b> مش ثنائية (الاتنين معرفة).","خط اليد (التوقيع) = <b>بيومترية سلوكية<\/b>.","أقوى باسورد في الاختيارات: الأطول اللي فيه حروف كبيرة وصغيرة وأرقام ورموز، زي <code>K9#mPz!4wQ<\/code>."],"examples":[{"q":"أي كلمة مرور أقوى؟ (أ) <code>ahmed2009<\/code> (ب) <code>12345678<\/code> (ج) <code>Tq7#vL!29xB<\/code> (د) <code>password<\/code>","a":"(ج) طويلة وفيها حروف كبيرة وصغيرة وأرقام ورموز ومش مرتبطة ببيانات شخصية."},{"q":"بتدخل حسابك في البنك بكلمة المرور وبعدين بيوصلك كود على الموبايل. ده أي نوع؟","a":"<b>مصادقة ثنائية<\/b>: كلمة المرور (معرفة) + كود SMS (حيازة) = نوعين مختلفين."},{"q":"فتح الموبايل ببصمة الوش. ما نوع المصادقة؟","a":"<b>مصادقة بيومترية<\/b>."}],"lab":"sort","sort":{"title":"حدد نوع المصادقة","cats":["قائمة على المعرفة","بيومترية","قائمة على الحيازة"],"items":[["رمز PIN",0],["بصمة الإصبع",1],["بطاقة ذكية IC",2],["قزحية العين",1],["كلمة مرور",0],["كود SMS",2],["OTP",2],["خط اليد",1],["نمط الأوردة",1]]},"practice":[{"t":"mcq","q":"بصمة الإصبع وقزحية العين أمثلة على المصادقة:","o":["القائمة على المعرفة","البيومترية","القائمة على الحيازة","بخطوتين"],"a":1},{"t":"tf","q":"يفضل استخدام تاريخ الميلاد في كلمة المرور لسهولة تذكرها.","a":false},{"t":"fill","q":"نظام مثبت عند نقاط دخول الشبكة لمنع الوصول غير المصرح به يسمى ……","a":["جدار الحماية","firewall","الجدار الناري"]},{"t":"mcq","q":"كلمة المرور + سؤال سري:","o":["مصادقة ثنائية","مصادقة بخطوتين","مصادقة بيومترية","مصادقة حيازة"],"a":1}],"quiz":[{"t":"mcq","q":"كلمة مرور تتغير على فترات منتظمة ولا تستخدم إلا مرة واحدة:","o":["PIN","OTP","ID","SMS"],"a":1},{"t":"mcq","q":"البطاقة الذكية IC مثال على المصادقة:","o":["القائمة على المعرفة","البيومترية","القائمة على الحيازة","السلوكية"],"a":2},{"t":"mcq","q":"إدخال رمز PIN ثم رمز يصل عبر SMS:","o":["مصادقة بخطوتين","مصادقة ثنائية","تحكم في الوصول","مصادقة بيومترية"],"a":1},{"t":"mcq","q":"من إجراءات مواجهة الفيروسات:","o":["إيقاف تحديثات النظام","عمل نسخ احتياطية بانتظام","استخدام نفس الباسورد","فتح كل المرفقات"],"a":1},{"t":"tf","q":"جدار الحماية يمنع الوصول غير المصرح به من الخارج وتسرب البيانات من الداخل.","a":true},{"t":"tf","q":"المصادقة بخطوتين تستخدم نوعين مختلفين من العوامل.","a":false,"e":"دي الثنائية؛ الخطوتين من نفس النوع."},{"t":"tf","q":"تحديث نظام التشغيل يساعد في منع الثغرات الأمنية.","a":true},{"t":"fill","q":"عملية التحقق من هوية المستخدم على كمبيوتر أو شبكة تسمى ……","a":["المصادقة","مصادقة","authentication"]},{"t":"fill","q":"طريقة للحد من الوصول إلى الأنظمة بحيث يُسمح فقط لمستخدمين محددين تسمى ……","a":["التحكم في الوصول","access control","التحكم بالوصول"]},{"t":"match","q":"صِل:","pairs":[["كلمة مرور","قائمة على المعرفة"],["بصمة الإصبع","بيومترية"],["OTP","قائمة على الحيازة"]],"m":3}]},{"id":"3-3","unit":"u3","title":"التهديدات والتدابير المضادة في أمن المعلومات (3)","en":"Threats and Countermeasures in Information Security 3","sum":"الفواتير الاحتيالية والاحتيال بنقرة واحدة، التصيد، الهندسة الاجتماعية وأساليبها، التزوير (Skimming)، وسياسة أمن المعلومات.","intro":"مش كل الهجمات بتكون برامج؛ أوقات المحتال بيستغل الإنسان نفسه. هنعرف أشهر أساليب النصب والاحتيال الإلكتروني وإزاي المؤسسات بتحمي نفسها.","steps":[{"h":"الفواتير الاحتيالية والاحتيال بنقرة واحدة","b":"<ul><li><b>الفاتورة الاحتيالية (Fraudulent billing):<\/b> يبعتولك فاتورة لخدمة وهمية عمرك ما استخدمتها علشان ياخدوا فلوس.<\/li><li><b>الاحتيال بنقرة واحدة (One-click fraud):<\/b> تدوس على لينك (URL) في موقع أو إيميل فتظهر رسالة إن «تم إبرام عقد» ويطلب منك مبلغ كبير.<\/li><\/ul>"},{"h":"التصيّد (Phishing)","b":"<p>احتيال بيستخدم <b>مواقع مزيفة<\/b> شكلها زي البنوك أو الجهات الحكومية علشان يسرق بياناتك زي رقم PIN أو بيانات الحساب.<\/p>"},{"h":"الهندسة الاجتماعية (Social engineering)","b":"<p>الحصول على المعلومات بالاحتيال عن طريق استغلال <b>نفسية الإنسان وإهماله وقلة وعيه<\/b> (مش بالبرامج):<\/p><ul><li><b>انتحال الشخصية (Impersonation):<\/b> يتصل ويقول إنه من البنك أو بيتكلم باسم حد تاني.<\/li><li><b>التجسس المباشر / التلصص (Shoulder surfing):<\/b> يبص من فوق كتفك على الشاشة أو الكيبورد وأنت بتكتب الباسورد.<\/li><li><b>البحث في المهملات (Dumpster diving):<\/b> يدوّر في الزبالة على أوراق سرية اترمت.<\/li><\/ul>"},{"h":"التزوير (Skimming)","b":"<p>استخراج بيانات بطاقة الائتمان أو الخصم بشكل غير قانوني (مثلًا بجهاز متركب على ماكينة ATM) واستخدامها لعمل <b>بطاقة مزورة<\/b>.<\/p>"},{"h":"سياسة أمن المعلومات","b":"<p><b>سياسة أمن المعلومات:<\/b> مجموعة القواعد والإرشادات الأساسية اللي بتحطها الشركة أو المؤسسة للحفاظ على أمن المعلومات. بتتكون من 3 مستويات (هرم):<\/p><ol><li><b>السياسة الأساسية:<\/b> المبادئ والإعلانات الأساسية للمؤسسة.<\/li><li><b>معايير الأمان:<\/b> القواعد اللازمة لتطبيق السياسة الأساسية عمليًا.<\/li><li><b>إجراءات التنفيذ وقواعد التشغيل:<\/b> الإجراءات التفصيلية حسب الجمهور المستهدف والغرض.<\/li><\/ol>"}],"keys":["فاتورة احتيالية = خدمة <b>وهمية<\/b>. نقرة واحدة = <b>لينك<\/b> ← «تم التعاقد» ← ادفع.","Phishing = موقع <b>مزيف<\/b> يقلد بنك أو جهة رسمية.","الهندسة الاجتماعية = استغلال <b>الإنسان<\/b>: انتحال – تلصص – بحث في المهملات.","Skimming = نسخ بيانات الكارت ← كارت مزور.","سياسة أمن المعلومات: أساسية ← معايير ← إجراءات تنفيذ."],"terms":[["Fraudulent billing","إصدار فاتورة لشخص مقابل خدمة وهمية لم يستخدمها."],["One-click fraud","النقر على رابط يظهر رسالة بإبرام عقد ثم طلب دفع مبالغ كبيرة."],["التصيّد Phishing","استخدام مواقع ويب مزيفة متنكرة كمؤسسات مالية أو هيئات عامة لسرقة البيانات."],["الهندسة الاجتماعية","الحصول على المعلومات باستغلال علم النفس البشري أو الإهمال أو قلة الوعي."],["Shoulder surfing","التلصص على الشاشة أو لوحة المفاتيح لسرقة كلمات المرور."],["Dumpster diving","البحث في المهملات للحصول على معلومات سرية."],["Skimming","استخراج بيانات بطاقة ائتمان بشكل غير قانوني لإنشاء بطاقة مزورة."]],"tips":["Shoulder = كتف ← بيبص من فوق كتفك. Dumpster = صندوق زبالة ← بيدوّر في الزبالة.","!فخ: Phishing بيعتمد على <b>موقع مزيف<\/b>. لكن «حد اتصل وقال أنا من البنك» = <b>انتحال شخصية<\/b> (هندسة اجتماعية).","الحماية: قطّع الأوراق السرية بالـ Shredder، غطي الكيبورد وأنت بتكتب الـ PIN، اتأكد من رابط الموقع.","!فخ: «رميت كشف الدرجات بعد ما قطعته بالـ Shredder» ← تصرف <b>صحيح<\/b>."],"examples":[{"q":"جالك إيميل فيه لينك لموقع شكله زي موقع البنك بالظبط ويطلب رقم الكارت. ده إيه؟","a":"<b>تصيّد (Phishing)<\/b>."},{"q":"شخص وقف وراك في طابور الـ ATM وبص على الأرقام وأنت بتكتب الـ PIN. ده أي أسلوب؟","a":"<b>التجسس المباشر (Shoulder surfing)<\/b> وهو من الهندسة الاجتماعية."},{"q":"رتّب مستويات سياسة أمن المعلومات من الأعم للأخص.","a":"السياسة الأساسية ← معايير الأمان ← إجراءات التنفيذ وقواعد التشغيل."}],"lab":"sort","sort":{"title":"اكتشف نوع الاحتيال","cats":["تصيّد Phishing","احتيال بنقرة واحدة","انتحال شخصية","تلصص Shoulder surfing","بحث في المهملات","Skimming"],"items":[["موقع مزيف بشكل البنك يطلب الـ PIN",0],["دوست على لينك فظهر «تم الاشتراك، ادفع 5000 جنيه»",1],["مكالمة: «أنا موظف الدعم الفني ابعتلي الباسورد»",2],["شخص يبص على شاشتك في المواصلات",3],["حد بيدور في زبالة شركة على أوراق",4],["جهاز مخفي على ماكينة ATM ينسخ بيانات الكارت",5]]},"practice":[{"t":"mcq","q":"التلصص على شاشة أو لوحة مفاتيح شخص لسرقة كلمة المرور:","o":["Dumpster diving","Shoulder surfing","Skimming","Phishing"],"a":1},{"t":"tf","q":"الهندسة الاجتماعية تعتمد على استغلال نفسية الإنسان وإهماله.","a":true},{"t":"fill","q":"استخراج البيانات بشكل غير قانوني من بطاقة الائتمان لإنشاء بطاقة مزورة يسمى ……","a":["التزوير","skimming","سكيمنج"]},{"t":"mcq","q":"إصدار فاتورة لشخص مقابل خدمة وهمية:","o":["الاحتيال بنقرة واحدة","الفاتورة الاحتيالية","التصيد","الانتحال"],"a":1}],"quiz":[{"t":"mcq","q":"احتيال يستخدم مواقع ويب مزيفة متنكرة على أنها مؤسسات مالية:","o":["Phishing","Worm","Skimming","Firewall"],"a":0},{"t":"mcq","q":"البحث في المهملات للحصول على معلومات سرية:","o":["Shoulder surfing","Dumpster diving","Impersonation","Cracking"],"a":1},{"t":"mcq","q":"مجموعة القواعد والإرشادات الأساسية التي تضعها المؤسسة للحفاظ على أمن المعلومات:","o":["سياسة الخصوصية","سياسة أمن المعلومات","التحكم في الوصول","قانون حماية البيانات"],"a":1},{"t":"mcq","q":"التظاهر بأنك شخص آخر بإجراء مكالمة باسمه للحصول على معلومات:","o":["انتحال الشخصية","التصيد الاحتيالي","الدودة الإلكترونية","برامج الفدية الخبيثة"],"a":0},{"t":"tf","q":"الاحتيال بنقرة واحدة يظهر رسالة بإبرام عقد بعد النقر على رابط ثم يطلب مبلغًا كبيرًا.","a":true},{"t":"tf","q":"التخلص من كشف الدرجات بعد تقطيعه بآلة التقطيع تصرف خاطئ.","a":false},{"t":"tf","q":"معايير الأمان تحدد القواعد اللازمة لتطبيق السياسة الأساسية عمليًا.","a":true},{"t":"fill","q":"طريقة للحصول على المعلومات عن طريق استغلال علم النفس البشري أو الإهمال تسمى ……","a":["الهندسة الاجتماعية","social engineering"]},{"t":"fill","q":"التلصص على الشاشة أو لوحة المفاتيح لسرقة كلمات المرور يسمى ……","a":["التجسس المباشر","shoulder surfing","التلصص"]},{"t":"match","q":"صِل:","pairs":[["Phishing","مواقع مزيفة"],["Skimming","بطاقة مزورة"],["Dumpster diving","البحث في المهملات"],["Fraudulent billing","فاتورة لخدمة وهمية"]],"m":4}]}];
+</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), app=$('#app');
+const LET=T.letters;
+const store={get(k,d){try{const v=localStorage.getItem('ictsum_'+T.lang+'_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ictsum_'+T.lang+'_'+k,JSON.stringify(v))}catch(e){}}};
+const th=store.get('theme',null); if(th) document.documentElement.dataset.theme=th;
+$('#themeBtn').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const n=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=n;store.set('theme',n)};
+$('#brand').textContent=S.brand;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const done=store.get('done_'+UNIT.id,{});
+const U=S.units[UNIT.id];
+let h=`<div class="hero"><div class="wrap" style="position:relative">
+ <span class="uni">${UNIT.tag} · ${S.subject}</span>
+ <h1>${UNIT.name}</h1><p>${U.intro}</p>
+ <div class="minute"><h3>${S.t.minute}</h3><ul>${U.minute.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="lmap">${LESSONS.map(l=>`<a href="#L${l.id}" data-id="${l.id}" class="${done[l.id]?'done':''}"><span class="mono">${l.id}</span><br>${l.title}</a>`).join('')}<a href="#END"><span class="mono">★</span><br>${S.t.bigZeit}</a></div>
+ <div class="coverage">${T.lang==='ar'?'📌 التغطية: الوحدات 1 و2 و3 و6 و7 فقط — الوحدتان 4 و5 ملغيتان وغير موجودتين في هذه الملفات.':'📌 Coverage: Chapters 1, 2, 3, 6 and 7 only — Chapters 4 and 5 are cancelled and not included.'}</div><div class="toolbar"><button id="examJump">${T.lang==='ar'?'📝 امتحان شامل على الوحدة':'📝 Full chapter exam'}</button><button id="openAll">${S.t.openAll}</button><button id="printBtn">🖨️ ${S.t.print}</button></div>
+</div></div>
+<nav class="subnav"><div class="wrap">${LESSONS.map(l=>`<a href="#L${l.id}">${l.id}</a>`).join('')}<a href="#END">★ ${S.t.bigZeit}</a></div></nav>
+<div class="wrap">`;
+LESSONS.forEach(L=>{
+  const X=S.lessons[L.id];
+  const tips=L.tips.filter(t=>!t.startsWith('!')), traps=L.tips.filter(t=>t.startsWith('!')).map(t=>t.slice(1));
+  const mins=Math.max(4,Math.round(L.steps.length*1.6+L.keys.length*.4));
+  h+=`<section class="lsec" id="L${L.id}"><div class="lt"><span class="num">${L.id}</span><h2>${L.title}</h2><span class="rt">⏱ ${S.t.read.replace('{m}',mins)}</span></div>
+  <div class="hook">💬 ${X.hook}</div>
+  <div class="part"><h3>📖 ${S.t.explain}</h3><p class="muted" style="margin-top:-6px">${S.t.explainHint}</p>${L.steps.map((s,i)=>`<details class="st"${i===0?' open':''}><summary><span class="n">${i+1}</span>${s.h}</summary><div class="bd">${s.b}</div></details>`).join('')}</div>
+  <div class="part"><h3>📌 ${S.t.keys}</h3><div class="keys">${L.keys.map(k=>`<div class="key">${k}</div>`).join('')}</div></div>
+  <div class="part zeit"><h3>🫒 ${S.t.zeit}</h3><ol>${X.zeit.map(z=>`<li>${z}</li>`).join('')}</ol></div>
+  <div class="part"><h3>💡 ${S.t.tips}</h3><div class="tips">${tips.concat(X.tips||[]).map(t=>`<div class="tip"><span class="i">💡</span><div>${t}</div></div>`).join('')}</div></div>
+  <div class="part"><h3>🚫 ${S.t.mist}</h3><div class="mist">${X.mist.map(m=>`<div class="mrow2"><div class="w">${m[0]}</div><div class="r">${m[1]}</div></div>`).join('')}${traps.map(t=>`<div class="trap">${t}</div>`).join('')}</div></div>
+  ${L.terms&&L.terms.length?`<div class="part"><h3>🃏 ${S.t.terms}</h3><p class="muted" style="margin:-6px 0 0">${S.t.flipHint}</p><div class="terms">${L.terms.map(t=>`<button class="flip"><div class="in"><div class="f">${t[0]}</div><div class="b">${t[1]}</div></div></button>`).join('')}</div></div>`:''}
+  ${L.lab?`<div class="part"><details class="labwrap"><summary>🧪 ${S.t.lab}</summary>${[].concat(L.lab).map((x,i)=>`<div class="lab" id="lab_${L.id}_${i}" data-lab="${x}" data-l="${L.id}" style="margin-bottom:12px"></div>`).join('')}</details></div>`:''}
+  ${L.examples&&L.examples.length?`<div class="part"><h3>✏️ ${T.lang==='ar'?'أمثلة محلولة (فكّر الأول)':'Worked examples (think first)'}</h3><p class="muted">${T.lang==='ar'?'فكّر الأول… وبعدين افتح الحل وقارن بطريقتك.':'Think first… then open the solution and compare.'}</p>${L.examples.map(x=>`<div class="qcard"><p class="qtext">${x.q}</p><button type="button" class="btn sm ghost exbtn">${T.showSol}</button><div class="exsol" hidden>${x.a}</div></div>`).join('')}</div>`:''}
+  <div class="part"><h3>🎯 ${T.lang==='ar'?'تدريبات الدرس — جاوب وصحّح فورًا':'Lesson practice — answer, then check instantly'}</h3><div data-practice="${L.id}"></div></div>
+  <div class="part"><h3>📝 ${T.lang==='ar'?'امتحان الدرس':'Lesson exam'}</h3><div data-lexam="${L.id}"></div></div>
+  <button class="btn donebtn ${done[L.id]?'on':''}" data-id="${L.id}">${done[L.id]?S.t.doneOn:S.t.doneOff}</button>
+  </section>`;
+});
+h+=`<section class="lsec" id="EXAM"><div class="lt"><span class="num">★</span><h2>${T.lang==='ar'?'امتحان شامل على الوحدة':'Full chapter exam'}</h2></div><p class="muted">${T.lang==='ar'?'أسئلة من كل دروس الوحدة، إجابات مخلوطة ومواضع صحيحة متوازنة، تصحيح فوري وتقرير وتدريب على أخطائك.':'Questions from every lesson in this chapter, shuffled options with balanced correct positions, instant marking, a report, and practice-my-mistakes.'}</p><div id="chapterExam"></div></section>
+<section class="bigend" id="END"><h2>★ ${S.t.bigZeit}</h2><p style="opacity:.9;margin-top:0">${S.t.bigHint}</p>
+ <div class="card" style="overflow-x:auto"><table class="cheat"><tr><th>${S.t.concept}</th><th>${S.t.remember}</th></tr>${U.cheat.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table></div>
+ <h3 style="margin-top:22px;color:#fff">🎯 ${S.t.patterns}</h3><div class="card"><div class="pat">${U.patterns.map(p=>`<div class="p"><div class="q">${p[0]}</div><div class="a">${p[1]}</div></div>`).join('')}</div></div>
+ <h3 style="margin-top:22px;color:#fff">🗓️ ${S.t.plan}</h3><div class="card"><ol class="plan">${U.plan.map(p=>`<li><div>${p}</div></li>`).join('')}</ol></div>
+</section>
+<footer>${S.footer}</footer></div>`;
+app.innerHTML=h;
+app.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+app.querySelectorAll('.donebtn').forEach(b=>b.onclick=()=>{const id=b.dataset.id;done[id]=!done[id];store.set('done_'+UNIT.id,done);b.classList.toggle('on',!!done[id]);b.textContent=done[id]?S.t.doneOn:S.t.doneOff;const a=app.querySelector(`.lmap a[data-id="${id}"]`);if(a)a.classList.toggle('done',!!done[id]);});
+$('#openAll').onclick=()=>{const all=[...app.querySelectorAll('details.st')];const anyClosed=all.some(d=>!d.open);all.forEach(d=>d.open=anyClosed);$('#openAll').textContent=anyClosed?S.t.closeAll:S.t.openAll};
+$('#printBtn').onclick=()=>{app.querySelectorAll('details.st').forEach(d=>d.open=true);window.print()};
+app.querySelectorAll('.labwrap').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open||d.dataset.init)return;d.dataset.init=1;d.querySelectorAll('.lab').forEach(box=>{const L=LESSONS.find(l=>l.id===box.dataset.l);LABS[box.dataset.lab]&&LABS[box.dataset.lab](box,L)})}));
+app.querySelectorAll('.subnav a,.lmap a').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})});
+const ej=$('#examJump');if(ej)ej.onclick=()=>{const t=document.querySelector('#EXAM');if(t)t.scrollIntoView({behavior:'smooth'})};
+/* ===== Question bank engine (practice + exams) ===== */
+const QAR=T.lang==='ar';
+const QS=QAR?{think:'فكّر الأول… وبعدين افتح الحل وقارن بطريقتك.',examples:'أمثلة محلولة (فكّر الأول)',practice:'تدريبات الدرس — جاوب وصحّح فورًا',practiceHint:'اختر/اكتب إجابتك الأول، وبعدين دوس «تحقق». الإجابة الصحيحة مش باينة قبل ما تجاوب.',exam:'امتحان الدرس',chapterExam:'امتحان شامل على الوحدة',start:'ابدأ الامتحان',submit:'سلّم وصحّح',submitAnyway:'سلّم برضه',unanswered:'في أسئلة لسه من غير إجابة:',check:'تحقق',retry:'حاول تاني',pickFirst:'اختار أو اكتب إجابة الأول.',correct:'إجابة صحيحة ✔',wrong:'إجابة خاطئة ✘',partial:'إجابة جزئية ◐',rightIs:'الإجابة الصحيحة:',yourScore:'درجتك',report:'تقرير النتيجة',byLesson:'حسب الدرس',byType:'حسب نوع السؤال',weak:'نقاط تحتاج مراجعة:',allGood:'ممتاز — مفيش نقطة ضعف واضحة في المحاولة دي.',mistakes:'تدرّب على أخطائي',newTry:'محاولة جديدة (أسئلة وإجابات مخلوطة)',best:'أفضل درجة محفوظة على جهازك:',noMistakes:'مفيش أخطاء تتدرّب عليها 🎉',marks:'درجة',q:'سؤال',of:'من',choose:'اختر…',typeAns:'اكتب إجابتك هنا',size:'عدد الأسئلة',all:'الكل',review:'راجع الإجابات تحت — الصح متعلّم بالأخضر وغلطك بالأحمر.',coverage:'التغطية: الوحدات 1 و2 و3 و6 و7 فقط — الوحدتان 4 و5 ملغيتان وغير موجودتين هنا.',examHint:'الإجابات مخلوطة ومواضع الصحيحة متوازنة، والتصحيح فوري بعد التسليم.'}
+:{think:'Think first… then open the solution and compare with your method.',examples:'Worked examples (think first)',practice:'Lesson practice — answer, then check instantly',practiceHint:'Choose/type your answer first, then press Check. The correct answer stays hidden until you answer.',exam:'Lesson exam',chapterExam:'Full chapter exam',start:'Start exam',submit:'Submit & mark',submitAnyway:'Submit anyway',unanswered:'Some questions are still unanswered:',check:'Check',retry:'Try again',pickFirst:'Choose or type an answer first.',correct:'Correct ✔',wrong:'Wrong ✘',partial:'Partially correct ◐',rightIs:'Correct answer:',yourScore:'Your score',report:'Result report',byLesson:'By lesson',byType:'By question type',weak:'Needs revision:',allGood:'Excellent — no clear weak area in this attempt.',mistakes:'Practice my mistakes',newTry:'New attempt (reshuffled)',best:'Best score saved on this device:',noMistakes:'No mistakes to practise 🎉',marks:'marks',q:'Question',of:'of',choose:'Choose…',typeAns:'Type your answer here',size:'Number of questions',all:'All',review:'Review below — correct answers are green, your mistakes are red.',coverage:'Coverage: Chapters 1, 2, 3, 6 and 7 only — Chapters 4 and 5 are cancelled and not included.',examHint:'Options are shuffled with balanced correct-answer positions; marking is instant on submit.'};
+/*QPURE*/
+function qNorm(s){return String(s==null?'':s).replace(/<[^>]+>/g,' ').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[.,;:!?؟،؛"'«»()\[\]{}_\-\/\\|]/g,' ').replace(/\s+/g,' ').trim()}
+function qMarks(q){return q.m||(q.t==='match'?(q.pairs?q.pairs.length:1):1)}
+function qShuffle(a,rnd){a=a.slice();rnd=rnd||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function qPrepare(list,rnd){
+  rnd=rnd||Math.random;
+  const order={mcq:0,tf:1,fill:2,match:3};
+  const sorted=list.slice().sort((a,b)=>(order[a.t]-order[b.t]));
+  let mcqCount=0;const offset=Math.floor(rnd()*4);
+  return sorted.map(src=>{
+    const q=Object.assign({},src);
+    if(q.t==='mcq'){
+      const correct=q.o[q.a];
+      const distractors=qShuffle(q.o.filter((_,i)=>i!==q.a),rnd);
+      const target=(offset+mcqCount)%q.o.length;mcqCount++;
+      const opts=[];let d=0;
+      for(let i=0;i<q.o.length;i++)opts.push(i===target?correct:distractors[d++]);
+      q.opts=opts;q.correctIndex=target;
+    }
+    if(q.t==='match'){q.rights=qShuffle(q.pairs.map(p=>p[1]),rnd)}
+    if(q.t==='fill'&&q.bank){q.bankShuffled=qShuffle(q.bank,rnd)}
+    return q;
+  });
+}
+function qGrade(q,ans){
+  const total=qMarks(q);
+  if(q.t==='mcq'){const ok=ans===q.correctIndex;return{score:ok?total:0,total,ok,answered:ans!=null}}
+  if(q.t==='tf'){const ok=ans===q.a;return{score:ok?total:0,total,ok,answered:ans!=null}}
+  if(q.t==='fill'){
+    const given=qNorm(ans);
+    if(!given)return{score:0,total,ok:false,answered:false};
+    const variants=(Array.isArray(q.a)?q.a:[q.a]).map(qNorm);
+    let ok=variants.indexOf(given)>=0;
+    if(!ok){const num=s=>{const n=Number(String(s).replace(/,/g,''));return isNaN(n)?null:n};const g=num(given);if(g!=null)ok=variants.some(v=>num(v)===g)}
+    return{score:ok?total:0,total,ok,answered:true};
+  }
+  if(q.t==='match'){
+    const arr=Array.isArray(ans)?ans:[];
+    let right=0,answered=0;
+    q.pairs.forEach((p,i)=>{if(arr[i])answered++;if(arr[i]===p[1])right++});
+    const score=Math.round((right/q.pairs.length)*total*100)/100;
+    return{score,total,ok:right===q.pairs.length,partial:right>0&&right<q.pairs.length,answered:answered>0,answeredAll:answered===q.pairs.length};
+  }
+  return{score:0,total,ok:false,answered:false};
+}
+function qRightText(q){
+  if(q.t==='mcq')return q.opts?q.opts[q.correctIndex]:q.o[q.a];
+  if(q.t==='tf')return q.a?(QAR?'صح ✓':'True ✓'):(QAR?'خطأ ✗':'False ✗');
+  if(q.t==='fill')return (Array.isArray(q.a)?q.a[0]:q.a);
+  if(q.t==='match')return q.pairs.map(p=>p[0]+' ← '+p[1]).join(' · ');
+  return '';
+}
+/*/QPURE*/
+function qCardHTML(q,i,totalN){
+  const kind=(T.kinds&&T.kinds[q.t])||q.t;
+  let body='';
+  if(q.t==='mcq'){
+    body='<div class="opts" role="group">'+q.opts.map((o,k)=>'<button type="button" class="opt" data-k="'+k+'"><span class="l">'+LET[k]+'</span><span>'+o+'</span></button>').join('')+'</div>';
+  }else if(q.t==='tf'){
+    body='<div class="opts tf"><button type="button" class="opt" data-k="true"><span>'+(QAR?'صح':'True')+' ✓</span></button><button type="button" class="opt" data-k="false"><span>'+(QAR?'خطأ':'False')+' ✗</span></button></div>';
+  }else if(q.t==='fill'){
+    body='<div class="fillin"><input type="text" autocomplete="off" placeholder="'+QS.typeAns+'" aria-label="'+QS.typeAns+'"></div>'+(q.bankShuffled?'<div class="chips">'+q.bankShuffled.map(b=>'<button type="button" class="chip qchip">'+esc(b)+'</button>').join('')+'</div>':'');
+  }else if(q.t==='match'){
+    body=q.pairs.map((p,r)=>'<div class="mrow"><span>'+p[0]+'</span><select data-r="'+r+'" aria-label="'+esc(p[0])+'"><option value="">'+QS.choose+'</option>'+q.rights.map(x=>'<option value="'+esc(x)+'">'+x+'</option>').join('')+'</select></div>').join('');
+  }
+  return '<article class="qcard" data-i="'+i+'"><div class="qhead"><span class="qnum">'+QS.q+' '+(i+1)+' '+QS.of+' '+totalN+'</span><span class="qkind">'+kind+'</span><span class="qmarks">'+qMarks(q)+' '+QS.marks+'</span>'+(q.lessonTitle?'<span class="qkind">'+esc(q.lessonId+' · '+q.lessonTitle)+'</span>':'')+'</div><p class="qtext">'+q.q+'</p>'+body+'<div class="qfb" aria-live="polite"></div></article>';
+}
+function qReadAnswer(card,q){
+  if(q.t==='mcq'){const s=card.querySelector('.opt.sel');return s?+s.dataset.k:null}
+  if(q.t==='tf'){const s=card.querySelector('.opt.sel');return s?s.dataset.k==='true':null}
+  if(q.t==='fill'){return card.querySelector('input').value}
+  if(q.t==='match'){return q.pairs.map((_,r)=>card.querySelector('select[data-r="'+r+'"]').value)}
+  return null;
+}
+function qMarkCard(card,q,res){
+  card.classList.add(res.ok?'qok':(res.partial?'qpart':'qno'));
+  if(q.t==='mcq'||q.t==='tf'){
+    const correctK=q.t==='mcq'?String(q.correctIndex):String(q.a);
+    card.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.k===correctK)b.classList.add('ok');else if(b.classList.contains('sel'))b.classList.add('no')});
+  }
+  if(q.t==='fill'){const inp=card.querySelector('input');inp.disabled=true;inp.classList.add(res.ok?'ok':'no');card.querySelectorAll('.qchip').forEach(c=>c.disabled=true)}
+  if(q.t==='match'){card.querySelectorAll('select').forEach((s,r)=>{s.disabled=true;s.classList.add(s.value===q.pairs[r][1]?'ok':'no')})}
+  const fb=card.querySelector('.qfb');
+  fb.innerHTML='<div class="fb '+(res.ok?'ok':'no')+'"><b>'+(res.ok?QS.correct:(res.partial?QS.partial:QS.wrong))+'</b> ('+res.score+'/'+res.total+')'+(res.ok?'':'<span class="ex2">'+QS.rightIs+' <b>'+qRightText(q)+'</b></span>')+(q.e?'<span class="ex2">💡 '+q.e+'</span>':'')+'</div>';
+}
+function qWireCard(card,q,onChange){
+  card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{card.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(onChange)onChange()});
+  card.querySelectorAll('.qchip').forEach(c=>c.onclick=()=>{card.querySelector('input').value=c.textContent;if(onChange)onChange()});
+  const inp=card.querySelector('input');if(inp)inp.oninput=()=>{if(onChange)onChange()};
+  card.querySelectorAll('select').forEach(s=>s.onchange=()=>{if(onChange)onChange()});
+}
+function initPractice(box,lesson){
+  const list=qPrepare((lesson.practice||[]).map(q=>Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title})));
+  box.innerHTML='<p class="muted">'+QS.practiceHint+'</p>'+list.map((q,i)=>qCardHTML(q,i,list.length)+'<div class="qctl"><button type="button" class="btn sm qcheck" data-i="'+i+'">'+QS.check+'</button><button type="button" class="btn sm ghost qretry" data-i="'+i+'" hidden>'+QS.retry+'</button></div>').join('');
+  list.forEach((q,i)=>{
+    const card=box.querySelector('.qcard[data-i="'+i+'"]');
+    qWireCard(card,q);
+    const checkBtn=box.querySelector('.qcheck[data-i="'+i+'"]'),retryBtn=box.querySelector('.qretry[data-i="'+i+'"]');
+    checkBtn.onclick=()=>{
+      const ans=qReadAnswer(card,q);const res=qGrade(q,ans);
+      if(!res.answered){card.querySelector('.qfb').innerHTML='<div class="fb no">'+QS.pickFirst+'</div>';return}
+      qMarkCard(card,q,res);checkBtn.hidden=true;retryBtn.hidden=false;
+    };
+    retryBtn.onclick=()=>initPractice(box,lesson);
+  });
+}
+function initExam(box,pool,examId,title,allowSize){
+  const best=store.get('best_'+examId,null);
+  box.innerHTML='<div class="examhead"><div><b>'+title+'</b><div class="muted">'+pool.length+' '+QS.q+' · '+QS.examHint+'</div>'+(best?'<div class="muted">'+QS.best+' '+best+'</div>':'')+'</div>'
+    +(allowSize?'<label>'+QS.size+' <select class="qsize"><option value="10">10</option><option value="20" selected>20</option><option value="0">'+QS.all+' ('+pool.length+')</option></select></label>':'')
+    +'<button type="button" class="btn qstart">'+QS.start+'</button></div><div class="qbody"></div>';
+  box.querySelector('.qstart').onclick=()=>{
+    let chosen=pool;
+    if(allowSize){
+      const n=+box.querySelector('.qsize').value;
+      if(n>0&&n<pool.length){
+        const byLesson={};pool.forEach(q=>{(byLesson[q.lessonId]=byLesson[q.lessonId]||[]).push(q)});
+        Object.keys(byLesson).forEach(k=>byLesson[k]=qShuffle(byLesson[k]));
+        chosen=[];let added=true;
+        while(chosen.length<n&&added){added=false;for(const k of Object.keys(byLesson)){if(byLesson[k].length&&chosen.length<n){chosen.push(byLesson[k].pop());added=true}}}
+      }
+    }
+    runExam(box,chosen,examId,title,allowSize,pool);
+  };
+}
+function runExam(box,pool,examId,title,allowSize,fullPool){
+  const list=qPrepare(pool);
+  const body=box.querySelector('.qbody')||box;
+  body.innerHTML=list.map((q,i)=>qCardHTML(q,i,list.length)).join('')
+    +'<div class="qctl stickyctl"><span class="qprog muted"></span><button type="button" class="btn qsubmit">'+QS.submit+'</button></div><div class="qreport" aria-live="polite"></div>';
+  const cards=list.map((q,i)=>body.querySelector('.qcard[data-i="'+i+'"]'));
+  const prog=body.querySelector('.qprog');
+  const updateProg=()=>{const done=list.filter((q,i)=>qGrade(q,qReadAnswer(cards[i],q)).answered).length;prog.textContent=done+'/'+list.length};
+  list.forEach((q,i)=>qWireCard(cards[i],q,updateProg));updateProg();
+  body.scrollIntoView({behavior:'smooth',block:'start'});
+  let warned=false;
+  body.querySelector('.qsubmit').onclick=()=>{
+    const results=list.map((q,i)=>qGrade(q,qReadAnswer(cards[i],q)));
+    const unanswered=results.filter(r=>!r.answered).length;
+    const btn=body.querySelector('.qsubmit');
+    if(unanswered&&!warned){warned=true;prog.textContent=QS.unanswered+' '+unanswered;btn.textContent=QS.submitAnyway;return}
+    btn.disabled=true;
+    list.forEach((q,i)=>qMarkCard(cards[i],q,results[i]));
+    const score=Math.round(results.reduce((s,r)=>s+r.score,0)*100)/100;
+    const total=results.reduce((s,r)=>s+r.total,0);
+    const pct=total?Math.round(score/total*100):0;
+    const grade=pct>=90?T.g1:pct>=75?T.g2:pct>=50?T.g3:T.g4;
+    const prevBest=store.get('best_'+examId,null);
+    const bestText=score+'/'+total+' ('+pct+'%)';
+    if(!prevBest||pct>parseInt((String(prevBest).match(/\((\d+)%\)/)||[])[1]||-1))store.set('best_'+examId,bestText);
+    const group=keyFn=>{const g={};list.forEach((q,i)=>{const k=keyFn(q);g[k]=g[k]||{s:0,t:0};g[k].s+=results[i].score;g[k].t+=results[i].total});return g};
+    const byLesson=group(q=>q.lessonId+' · '+q.lessonTitle);
+    const byType=group(q=>(T.kinds&&T.kinds[q.t])||q.t);
+    const table=(obj)=>'<div class="scroll"><table class="tbl"><tbody>'+Object.keys(obj).map(k=>{const v=obj[k];const p=v.t?Math.round(v.s/v.t*100):0;return '<tr><td>'+esc(k)+'</td><td class="mono">'+(Math.round(v.s*100)/100)+'/'+v.t+'</td><td><span class="bar"><i style="width:'+p+'%"></i></span> '+p+'%</td></tr>'}).join('')+'</tbody></table></div>';
+    const weak=Object.keys(byLesson).filter(k=>byLesson[k].t&&byLesson[k].s/byLesson[k].t<0.7);
+    const wrong=list.filter((q,i)=>!results[i].ok);
+    const rep=body.querySelector('.qreport');
+    rep.innerHTML='<div class="report"><h3>📊 '+QS.report+'</h3><p class="bigscore">'+QS.yourScore+': <b>'+score+' / '+total+'</b> ('+pct+'%)</p><p>'+(grade||'')+'</p>'
+      +'<h4>'+QS.byLesson+'</h4>'+table(byLesson)+'<h4>'+QS.byType+'</h4>'+table(byType)
+      +'<p>'+(weak.length?'<b>'+QS.weak+'</b> '+weak.map(esc).join(' · '):QS.allGood)+'</p><p class="muted">'+QS.review+'</p>'
+      +'<div class="qctl">'+(wrong.length?'<button type="button" class="btn acc qmistakes">'+QS.mistakes+' ('+wrong.length+')</button>':'<span>'+QS.noMistakes+'</span>')
+      +'<button type="button" class="btn ghost qagain">'+QS.newTry+'</button></div></div>';
+    rep.scrollIntoView({behavior:'smooth',block:'start'});
+    const again=rep.querySelector('.qagain');
+    if(again)again.onclick=()=>initExam(box,fullPool||pool,examId,title,allowSize);
+    const mist=rep.querySelector('.qmistakes');
+    if(mist)mist.onclick=()=>{const src=wrong.map(q=>{const c=Object.assign({},q);delete c.opts;delete c.correctIndex;delete c.rights;delete c.bankShuffled;return c});runExam(box,src,examId+'_mistakes',QS.mistakes,false,src)};
+  };
+}
+app.querySelectorAll('.exbtn').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling;const open=d.hidden;d.hidden=!open;b.textContent=open?T.hideSol:T.showSol});
+LESSONS.forEach(lesson=>{
+  const p=app.querySelector('[data-practice="'+lesson.id+'"]');if(p)initPractice(p,lesson);
+  const e=app.querySelector('[data-lexam="'+lesson.id+'"]');
+  if(e)initExam(e,(lesson.quiz||[]).map(q=>Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title})),'lesson_'+UNIT.id+'_'+lesson.id,QS.exam+' — '+lesson.id+' '+lesson.title,false);
+});
+const chapterBox=app.querySelector('#chapterExam');
+if(chapterBox){
+  const pool=[];LESSONS.forEach(lesson=>(lesson.quiz||[]).forEach(q=>pool.push(Object.assign({},q,{lessonId:lesson.id,lessonTitle:lesson.title}))));
+  initExam(chapterBox,pool,'chapter_'+UNIT.id,QS.chapterExam+' — '+UNIT.tag+' '+UNIT.name,true);
+}
+/* ===== /Question bank engine ===== */
+
+const LABS={
+ units(box){
+  box.innerHTML=`<h3>${T.w.unitsT}</h3><div class="row"><label>${T.w.nbits}</label><input id="nb" type="number" min="1" max="64" value="3"></div><div class="out" id="nbo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.convT}</h3><div class="row"><input id="uv" type="number" value="2" min="0"><select id="uf">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='MB'?'selected':''}>${u}</option>`).join('')}</select> → <select id="ut">${['bit','B','KB','MB','GB','TB'].map(u=>`<option ${u==='KB'?'selected':''}>${u}</option>`).join('')}</select></div><div class="out" id="uo"></div>`;
+  const f=()=>{const n=Math.max(1,Math.min(64,+$('#nb',box).value||1));let ex='';if(n<=4){const all=[];for(let i=0;i<2**n;i++)all.push(i.toString(2).padStart(n,'0'));ex=`<div class="mono" style="word-break:break-all">${all.join(', ')}</div>`}
+   $('#nbo',box).innerHTML=`${T.w.possib}: <span class="mono">2<sup>${n}</sup> = ${(2n**BigInt(n)).toLocaleString('en')}</span>${ex}`;
+   const v=+$('#uv',box).value||0, U=['bit','B','KB','MB','GB','TB'];const toBits=(x,u)=>u==='bit'?x:x*8*1024**(U.indexOf(u)-1);
+   const fu=$('#uf',box).value,tu=$('#ut',box).value;const r=toBits(v,fu)/toBits(1,tu);
+   const a=U.indexOf(fu),b=U.indexOf(tu);let how='';
+   if(a>b) how=(a>=1&&b>=1)?`${v} × 1024${a-b>1?'<sup>'+(a-b)+'</sup>':''}`:(b===0?`${v} × ${a>1?'1024'+(a-1>1?'<sup>'+(a-1)+'</sup>':'')+' × ':''}8`:''); else if(a<b) how=(a>=1)?`${v} ÷ 1024${b-a>1?'<sup>'+(b-a)+'</sup>':''}`:`${v} ÷ 8${b>1?' ÷ 1024'+(b-1>1?'<sup>'+(b-1)+'</sup>':''):''}`;
+   $('#uo',box).innerHTML=`<div class="calcrow">${v} ${fu} = ${how?how+' = ':''}${(+r.toPrecision(10)).toLocaleString('en')} ${tu}</div>`};
+  box.querySelectorAll('input,select').forEach(e=>e.oninput=f);f();
+ },
+ bin(box){
+  box.innerHTML=`<h3>${T.w.binT}</h3><p class="muted">${T.w.binHint}</p><div class="bitrow" id="bits"></div><div class="out" id="bo"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.d2bT}</h3><div class="row"><input id="dn" type="number" min="0" max="1023" value="13"><button class="btn sm" id="dgo">${T.w.convert}</button></div><div class="out" id="do"></div>`;
+  const N=8; let st=[0,0,0,0,1,1,0,1];
+  const draw=()=>{$('#bits',box).innerHTML=st.map((b,i)=>`<div class="bitbox"><button class="${b?'on':''}" data-i="${i}">${b}</button><small>2<sup>${N-1-i}</sup>=${2**(N-1-i)}</small></div>`).join('');
+   box.querySelectorAll('#bits button').forEach(x=>x.onclick=()=>{st[+x.dataset.i]^=1;draw()});
+   const terms=st.map((b,i)=>b?2**(N-1-i):0).filter(x=>x);const v=terms.reduce((a,b)=>a+b,0);
+   $('#bo',box).innerHTML=`<div class="calcrow">${st.join('')}<sub>(2)</sub> = ${terms.length?terms.join(' + '):'0'} = <b>${v}</b><sub>(10)</sub></div>`};
+  draw();
+  const go=()=>{let n=Math.max(0,Math.floor(+$('#dn',box).value||0));const rows=[];let x=n;if(x===0)rows.push([0,0,0]);while(x>0){rows.push([x,Math.floor(x/2),x%2]);x=Math.floor(x/2)}
+   const res=rows.map(r=>r[2]).reverse().join('');
+   $('#do',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.num}</th><th>÷ 2</th><th>${T.w.quot}</th><th>${T.w.rem}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>÷ 2</td><td>${r[1]}</td><td><b>${r[2]}</b></td></tr>`).join('')}</table></div><p>${T.w.readUp}</p><div class="calcrow">${n}<sub>(10)</sub> = <b>${res}</b><sub>(2)</sub></div>`};
+  $('#dgo',box).onclick=go;$('#dn',box).oninput=go;go();
+ },
+ hex(box){
+  box.innerHTML=`<h3>${T.w.hexT}</h3><div class="row"><select id="hf"><option value="16">${T.w.fromHex}</option><option value="2">${T.w.fromBin}</option><option value="10">${T.w.fromDec}</option></select><input id="hv" value="C6"><button class="btn sm" id="hg">${T.w.convert}</button></div><div class="out" id="ho"></div>`;
+  const go=()=>{const base=+$('#hf',box).value;const raw=$('#hv',box).value.trim().toUpperCase();const ok={16:/^[0-9A-F]+$/,2:/^[01]+$/,10:/^[0-9]+$/}[base];
+   if(!ok.test(raw)){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalid}</span>`;return}
+   const v=parseInt(raw,base); if(v>65535){$('#ho',box).innerHTML=`<span style="color:var(--bad)">${T.w.tooBig}</span>`;return}
+   let bin=v.toString(2);while(bin.length%4)bin='0'+bin;const groups=bin.match(/.{4}/g);const hex=v.toString(16).toUpperCase();
+   let html=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.group}</th>${groups.map(g=>`<td class="mono">${g}</td>`).join('')}</tr><tr><th>Hex</th>${groups.map(g=>`<td class="mono"><b>${parseInt(g,2).toString(16).toUpperCase()}</b></td>`).join('')}</tr></table></div>`;
+   const terms=[...bin].reverse().map((b,i)=>b==='1'?`2<sup>${i}</sup>`:null).filter(Boolean).reverse();
+   html+=`<div class="calcrow">Binary: ${groups.join(' ')}<sub>(2)</sub>\nHex: <b>${hex}</b><sub>(16)</sub>\nDecimal: ${terms.join(' + ')||'0'} = <b>${v}</b><sub>(10)</sub></div>`;
+   $('#ho',box).innerHTML=html};
+  $('#hg',box).onclick=go;$('#hv',box).oninput=go;$('#hf',box).onchange=go;go();
+ },
+ ascii(box){
+  box.innerHTML=`<h3>${T.w.asciiT}</h3><div class="row"><input id="av" value="Hello" maxlength="12" style="max-width:260px"></div><div class="out" id="ao"></div>`;
+  const go=()=>{const s=[...$('#av',box).value];if(!s.length){$('#ao',box).innerHTML='';return}
+   $('#ao',box).innerHTML=`<div class="scroll"><table class="tbl" style="direction:ltr"><tr><th>${T.w.ch}</th>${s.map(c=>`<td class="mono"><b>${c===' '?'SP':esc(c)}</b></td>`).join('')}</tr><tr><th>Binary</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(2).padStart(8,'0'):'—'}</td>`}).join('')}</tr><tr><th>Hex</th>${s.map(c=>{const n=c.codePointAt(0);return `<td class="mono">${n<128?n.toString(16).toUpperCase().padStart(2,'0'):'U+'+n.toString(16).toUpperCase()}</td>`}).join('')}</tr><tr><th>Dec</th>${s.map(c=>`<td class="mono">${c.codePointAt(0)}</td>`).join('')}</tr></table></div>${s.some(c=>c.codePointAt(0)>127)?`<p style="color:var(--warn)">${T.w.notAscii}</p>`:''}<p class="muted">${T.w.asciiTip}</p>`};
+  $('#av',box).oninput=go;go();
+ },
+ binadd(box){
+  box.innerHTML=`<h3>${T.w.addT}</h3><div class="row"><input id="a1" value="0101"><select id="op"><option>+</option><option>−</option></select><input id="a2" value="1001"><button class="btn sm" id="ag">${T.w.calc}</button></div><div class="out" id="ao2"></div>`;
+  const go=()=>{let a=$('#a1',box).value.trim(),b=$('#a2',box).value.trim(),op=$('#op',box).value;
+   if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#ao2',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');
+   if(op==='+'){let c=0,res='',car=[' '];for(let i=n-1;i>=0;i--){const s=+a[i]+ +b[i]+c;res=(s%2)+res;c=s>1?1:0;car.unshift(c?'1':' ')}if(c)res='1'+res;
+    const W=res.length;const carry=car.join('').slice(-W-1,-1).padStart(W,' ');
+    $('#ao2',box).innerHTML=`<div class="calcrow"><span style="color:var(--warn)">${carry}</span>  ← ${T.w.carry}\n${a.padStart(W,' ')}\n+${b.padStart(W-1,' ')}\n${'—'.repeat(W)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} + ${parseInt(b,2)} = ${parseInt(res,2)}</p>`;
+   } else { const x=parseInt(a,2),y=parseInt(b,2); if(y>x){$('#ao2',box).innerHTML=`<span style="color:var(--warn)">${T.w.negNote}</span>`;return}
+    const res=(x-y).toString(2).padStart(n,'0');
+    $('#ao2',box).innerHTML=`<div class="calcrow">${a}\n−${b.padStart(n-1,' ')}\n${'—'.repeat(n)}\n<b>${res}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${x} − ${y} = ${x-y} · ${T.w.borrowTip}</p>`;}
+  };
+  $('#ag',box).onclick=go;box.querySelectorAll('input,select').forEach(e=>e.oninput=go);go();
+ },
+ comp(box){
+  box.innerHTML=`<h3>${T.w.compT}</h3><div class="row"><input id="cv" value="0101"><button class="btn sm" id="cg">${T.w.calc}</button></div><div class="out" id="co"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.subT}</h3><div class="row"><input id="s1" value="1000"> − <input id="s2" value="0111"><button class="btn sm" id="sg">${T.w.calc}</button></div><div class="out" id="so"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.tenT}</h3><div class="row"><input id="tv" value="635" type="number" min="1"><button class="btn sm" id="tg">${T.w.calc}</button></div><div class="out" id="to"></div>`;
+  const inv=s=>[...s].map(c=>c==='1'?'0':'1').join('');
+  const two=s=>{const n=s.length;return ((parseInt(inv(s),2)+1)%(2**n)).toString(2).padStart(n,'0')};
+  const c=()=>{const v=$('#cv',box).value.trim();if(!/^[01]{1,12}$/.test(v)){$('#co',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   $('#co',box).innerHTML=`<div class="calcrow">${T.w.orig}:   ${v}\n${T.w.invert}:  ${inv(v)}   (1's)\n${T.w.plus1}:  <b>${two(v)}</b>   (2's)</div>`};
+  const s=()=>{let a=$('#s1',box).value.trim(),b=$('#s2',box).value.trim();if(!/^[01]{1,12}$/.test(a)||!/^[01]{1,12}$/.test(b)){$('#so',box).innerHTML=`<span style="color:var(--bad)">${T.w.invalidBin}</span>`;return}
+   const n=Math.max(a.length,b.length);a=a.padStart(n,'0');b=b.padStart(n,'0');const cb=two(b);const sum=(parseInt(a,2)+parseInt(cb,2)).toString(2);
+   const fin=sum.length>n?sum.slice(-n):sum.padStart(n,'0');
+   $('#so',box).innerHTML=`<div class="calcrow">1) 2's(${b}) = ${cb}\n2) ${a} + ${cb} = ${sum}\n3) ${sum.length>n?T.w.ignore+' → ':''}<b>${fin}</b><sub>(2)</sub></div><p class="muted" style="text-align:center">${T.w.check}: ${parseInt(a,2)} − ${parseInt(b,2)} = ${parseInt(a,2)-parseInt(b,2)}${parseInt(a,2)<parseInt(b,2)?' · '+T.w.negNote2:''}</p>`};
+  const t=()=>{const v=String(Math.abs(Math.floor(+$('#tv',box).value||0)));const p=10**v.length;const nine=[...v].map(d=>9-d).join('');
+   $('#to',box).innerHTML=`<div class="calcrow">9's(${v}) = ${nine}\n10's(${v}) = ${nine} + 1 = <b>${p-v}</b>\n${T.w.check}: ${v} + ${p-v} = ${p}</div>`};
+  $('#cg',box).onclick=c;$('#cv',box).oninput=c;$('#sg',box).onclick=s;$('#s1',box).oninput=s;$('#s2',box).oninput=s;$('#tg',box).onclick=t;$('#tv',box).oninput=t;c();s();t();
+ },
+ img(box){
+  box.innerHTML=`<h3>${T.w.imgT}</h3><div class="row"><label>${T.w.w}</label><input id="iw" type="number" value="640"><label>${T.w.h}</label><input id="ih" type="number" value="480"><label>${T.w.bpp}</label><select id="ib">${[1,2,4,8,16,24,32].map(b=>`<option ${b===24?'selected':''}>${b}</option>`).join('')}</select></div><div class="out" id="io"></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.pixT}</h3><div class="row"><label>${T.w.res}</label><select id="pr"><option value="4">4×4</option><option value="8" selected>8×8</option><option value="16">16×16</option></select><label>${T.w.grad}</label><select id="pg"><option value="1">1 bit (2)</option><option value="2" selected>2 bit (4)</option><option value="3">3 bit (8)</option><option value="8">8 bit (256)</option></select></div><div id="pix"></div><p class="muted" style="text-align:center">${T.w.pixHint}</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><h3>${T.w.rgbT}</h3><div class="row"><label style="color:#e33">R</label><input type="range" id="r" min="0" max="255" value="255"><label style="color:#2a2">G</label><input type="range" id="g" min="0" max="255" value="200"><label style="color:#36f">B</label><input type="range" id="b" min="0" max="255" value="0"></div><div class="row" style="justify-content:center"><div id="sw" style="width:90px;height:60px;border-radius:12px;border:1px solid var(--line)"></div><div class="mono" id="rgbo"></div></div>`;
+  const f=()=>{const w=+$('#iw',box).value||0,h=+$('#ih',box).value||0,b=+$('#ib',box).value;const bits=w*h*b,B=bits/8;
+   $('#io',box).innerHTML=`<div class="calcrow">${w} × ${h} × ${b} = ${bits.toLocaleString('en')} bit\n÷ 8 = ${B.toLocaleString('en')} B\n÷ 1024 = ${(+(B/1024).toFixed(2)).toLocaleString('en')} KB\n÷ 1024 = <b>${(+(B/1048576).toFixed(3)).toLocaleString('en')} MB</b></div><p class="muted" style="text-align:center">${T.w.levels}: 2<sup>${b}</sup> = ${(2**b).toLocaleString('en')}</p>`};
+  const p=()=>{const n=+$('#pr',box).value,g=+$('#pg',box).value,L=2**g;let cells='';for(let y=0;y<n;y++)for(let x=0;x<n;x++){const cx=(x+.5)/n-.5,cy=(y+.5)/n-.5;const v=Math.max(0,1-Math.hypot(cx,cy)*1.7);const q=Math.round(v*(L-1))/(L-1);const c=Math.round(q*255);cells+=`<i style="background:rgb(${c},${Math.round(c*.85)},${255-c})"></i>`}
+   const sz=Math.max(8,Math.floor(176/n));$('#pix',box).innerHTML=`<div class="pixgrid" style="grid-template-columns:repeat(${n},${sz}px)">${cells}</div>`;box.querySelectorAll('.pixgrid i').forEach(i=>{i.style.width=sz+'px';i.style.height=sz+'px'})};
+  const c=()=>{const r=+$('#r',box).value,g=+$('#g',box).value,b=+$('#b',box).value;$('#sw',box).style.background=`rgb(${r},${g},${b})`;$('#rgbo',box).innerHTML=`R=${r} G=${g} B=${b}<br>#${[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()} · 24-bit`};
+  box.querySelectorAll('#iw,#ih,#ib').forEach(e=>e.oninput=f);box.querySelectorAll('#pr,#pg').forEach(e=>e.onchange=p);box.querySelectorAll('input[type=range]').forEach(e=>e.oninput=c);f();p();c();
+ },
+ gates(box){
+  box.innerHTML=`<h3>${T.w.gateT}</h3><div class="row"><select id="gt"><option>AND</option><option>OR</option><option>NOT</option><option value="HA">Half Adder</option></select></div><div class="gate" id="gv"></div><div class="out"><div class="scroll" id="tt"></div></div>`;
+  let A=0,B=0;
+  const fn={AND:(a,b)=>[a&b],OR:(a,b)=>[a|b],NOT:a=>[a^1],HA:(a,b)=>[a&b,a^b]};
+  const draw=()=>{const g=$('#gt',box).value;const out=fn[g](A,B);const one=g==='NOT';
+   $('#gv',box).innerHTML=`<div style="display:flex;flex-direction:column;gap:8px"><button class="tog ${A?'on':''}" id="tA">A=${A}</button>${one?'':`<button class="tog ${B?'on':''}" id="tB">B=${B}</button>`}</div>
+   <div style="font:700 20px 'JetBrains Mono',monospace;padding:14px 18px;border:3px solid var(--pri);border-radius:${g==='OR'?'50% 40% 40% 50%':'12px 40px 40px 12px'};min-width:110px;text-align:center">${g==='HA'?'HALF<br>ADDER':g}</div>
+   <div style="display:flex;flex-direction:column;gap:8px;align-items:center">${g==='HA'?`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>C (carry)</small><div class="led ${out[1]?'on':''}">${out[1]}</div><small>S (sum)</small>`:`<div class="led ${out[0]?'on':''}">${out[0]}</div><small>X</small>`}</div>`;
+   $('#tA',box).onclick=()=>{A^=1;draw()}; if(!one) $('#tB',box).onclick=()=>{B^=1;draw()};
+   const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+   $('#tt',box).innerHTML=`<table class="tbl" style="direction:ltr"><tr><th>A</th>${one?'':'<th>B</th>'}${g==='HA'?'<th>C</th><th>S</th>':'<th>X</th>'}</tr>${rows.map(r=>{const o=fn[g](...r);const cur=r[0]===A&&(one||r[1]===B);return `<tr style="${cur?'background:var(--warn2)':''}">${r.map(x=>`<td>${x}</td>`).join('')}${o.map(x=>`<td><b>${x}</b></td>`).join('')}</tr>`}).join('')}</table><p class="muted">${T.w.gateTip[g]}</p>`};
+  $('#gt',box).onchange=draw;draw();
+ },
+ sort(box,L){ const D=L.sort; let i=0,score=0; const order=shuffle(D.items);
+  box.innerHTML=`<h3>${D.title}</h3><p class="muted">${T.w.sortHint}</p><div class="out" id="sq"></div>`;
+  const draw=()=>{ if(i>=order.length){$('#sq',box).innerHTML=`<h3>${T.w.sortDone} ${score}/${order.length}</h3><button class="btn sm" id="again">${T.newTry}</button>`;$('#again',box).onclick=()=>LABS.sort(box,L);return}
+   const it=order[i];
+   $('#sq',box).innerHTML=`<p style="font-weight:700;font-size:18px">${i+1}/${order.length}: ${it[0]}</p><div class="opts">${D.cats.map((c,k)=>`<button class="opt" data-k="${k}"><span class="l">${LET[k]}</span>${c}</button>`).join('')}</div><div id="sf"></div>`;
+   box.querySelectorAll('#sq .opt').forEach(b=>b.onclick=()=>{box.querySelectorAll('#sq .opt').forEach(x=>x.disabled=true);const ok=+b.dataset.k===it[1];if(ok)score++;b.classList.add(ok?'ok':'no');box.querySelectorAll('#sq .opt')[it[1]].classList.add('ok');
+     $('#sf',box).innerHTML=`${it[2]?`<div class="fb ${ok?'ok':'no'}"><span class="ex2">💡 ${it[2]}</span></div>`:''}<button class="btn sm" style="margin-top:10px">${T.w.nextQ}</button>`;$('#sf button',box).onclick=()=>{i++;draw()}})};
+  draw();
+ }
+};
+
+})();
+</script>
+</body>
+</html>
