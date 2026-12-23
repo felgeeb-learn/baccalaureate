@@ -1465,12 +1465,12 @@ M("l3","t","يقول ابن تيمية: «الصبر واليقين من الع�
   "الغاية",
   "الدليل"
 ],0,"العبادات وعلاقة الإنسان بالله = موضوع الدين.");
-M("l3","h","«الفلسفة عمل إنساني يتناول قضايا الإنسان، أما الدين فوحي إلهي حقائقه مطلقة ولا يملك الإنسان إلا الطاعة». يشير إلى التمييز بينهما من حيث:",[
+M("l3","h","«يعتمد الفيلسوف على العقل والحُجّة، بينما ينطلق المفكر الديني من الإيمان بالوحي ويستعين بالعقل في فهمه». يوضح ذلك الفرق بين الفلسفة والدين من حيث:",[
   "الموضوع",
   "المنهج",
   "الغاية",
   "الوسيلة"
-],1,"مصدر المعرفة: عقل إنساني مقابل وحي = المنهج.");
+],1,"المقارنة هنا عن طريقة الوصول إلى المعرفة وفهمها: الاستدلال العقلي في الفلسفة، والإيمان بالوحي مع الاستعانة بالعقل في الدين. إذن المقصود المنهج، لا موضوع الدراسة.");
 M("l3","f","الكتاب الذي ألفه ابن رشد للتوفيق بين الفلسفة والدين هو:",[
   "المنقذ من الضلال",
   "فصل المقال فيما بين الحكمة والشريعة من الاتصال",
@@ -3010,7 +3010,8 @@ const ar = n => String(n).replace(/\.5$/, "٫5");
 function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2200); }
 /* pick n questions for lessons, balanced across lessons, type 'm' | 'e' */
 function draw(lessons, n, type, exclude = new Set()) {
-const pools = lessons.map(l => shuffle(QB.filter(q => q.l === l && q.t === type && !exclude.has(q.id))));
+const originalPools = lessons.map(l => shuffle(QB.filter(q => q.l === l && q.t === type && !exclude.has(q.id))));
+const pools = lessons.every(l => LMAP[l]?.u === 1) ? shuffle(originalPools) : originalPools;
 const out = []; let i = 0;
 while (out.length < n && pools.some(p => p.length)) { const p = pools[i % pools.length]; if (p.length) out.push(p.pop()); i++; }
 return shuffle(out).map(q => q.id);
@@ -3051,7 +3052,7 @@ const b = e.target.closest(".opt"); if (b && !b.disabled) { const id = +b.datase
 const m = e.target.closest("[data-model]"); if (m) { const id = +m.dataset.model; RUN.es[id] = {...(RUN.es[id] || {}), shown: 1}; showModel(id); upd(); persist(); return; }
 const g = e.target.closest("[data-g]"); if (g) { const id = +g.dataset.q; RUN.es[id] = {...(RUN.es[id] || {}), self: +g.dataset.g}; g.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === g)); persist(); }
 };
-root.oninput = e => { if (!RUN) return; const ta = e.target.closest("textarea[data-q]"); if (ta) { const id = +ta.dataset.q; RUN.es[id] = {...(RUN.es[id] || {}), text: ta.value}; upd(); persist(); } };
+root.oninput = e => { if (!RUN) return; const ta = e.target.closest("textarea[data-q]"); if (ta) { const id = +ta.dataset.q; const previous = RUN.es[id] || {}; RUN.es[id] = {...previous, text: ta.value}; if (manualEssay(QB[id]) && previous.text !== ta.value) { delete RUN.es[id].self; if (previous.shown) showModel(id); } upd(); persist(); } };
 $("#sub").onclick = () => { const left = c.ids.length - answered(); if (left && !$("#sub").dataset.sure) { $("#sub").dataset.sure = 1; $("#sub").textContent = `${left} سؤال بلا إجابة – اضغط مرة أخرى للتسليم`; return; } finish(root); };
 $("#qback").onclick = () => { clearInterval(TICK); RUN = null; persist(); c.back(); };
 const tick = () => {
@@ -3082,7 +3083,15 @@ const fb = document.getElementById("fb" + id); fb.className = "fb show " + (a ==
 fb.innerHTML = (a === q.a ? "<b>إجابة صحيحة.</b> " : `<b>الإجابة الصحيحة: (${LET[q.a]})</b> `) + q.e;
 }
 }
+const manualEssay = q => q.t === "e" && LMAP[q.l]?.u === 1;
+const pendingEssay = (r, id) => manualEssay(QB[id]) && r.es[id]?.self == null;
+const pendingCount = r => r.cfg.ids.filter(id => pendingEssay(r, id)).length;
 function modelHTML(q, text, self) {
+if (manualEssay(q)) {
+const rules = `١: إجابة صحيحة تغطي المطلوب · ٠٫٥: إجابة صحيحة جزئيًا · ٠: إجابة خاطئة أو غير مكتوبة`;
+return `<b>نموذج الإجابة:</b><div>${q.m}</div><p class="muted">قارن المعنى وترتيب الأفكار بالنموذج. الصياغة المختلفة مقبولة إذا كانت الفكرة صحيحة.</p>
+<p>${rules}</p><div class="rub"><span class="muted">${self == null ? "قيّم إجابتك لاكتمال الدرجة:" : "تقييمك لإجابتك:"}</span>${[0, .5, 1].map(g => `<button data-q="${q.id}" data-g="${g}" class="${g === self ? "on" : ""}" aria-pressed="${g === self}">${ar(g)}</button>`).join("")}</div>`;
+}
 const au = essayAuto(text, q.k);
 const cur = self ?? au.s;
 return `<b>نموذج الإجابة:</b><div>${q.m}</div>
@@ -3095,17 +3104,26 @@ function finish(root) {
 clearInterval(TICK);
 const r = RUN; r.done = true; r.t1 = Date.now();
 const c = r.cfg;
-c.ids.forEach(id => { const q = QB[id]; if (q.t === "e") { const e = r.es[id] || {}; if (e.self == null) e.self = essayAuto(e.text, q.k).s; r.es[id] = e; } });
-const hist = store.get("felgeeb_phil26_hist", []);
-const sc = score(r); hist.unshift({d: new Date().toLocaleDateString("ar-EG"), kind: c.kind, title: c.title, pct: sc.pct, s: sc.s, max: sc.max, lessons: [...new Set(c.ids.map(id => QB[id].l))]});
-store.set("felgeeb_phil26_hist", hist.slice(0, 40));
-if (c.kind === "lesson") { const p = store.get("felgeeb_phil26_prog", {}); const L = c.ids.length && QB[c.ids[0]].l; p[L] = Math.max(p[L] || 0, sc.pct); store.set("felgeeb_phil26_prog", p); }
+c.ids.forEach(id => { const q = QB[id]; if (q.t === "e") { const e = r.es[id] || {}; if (e.self == null) { if (!manualEssay(q)) e.self = essayAuto(e.text, q.k).s; else if (!(e.text || "").trim()) e.self = 0; } r.es[id] = e; } });
+recordAttempt(r);
 updErr(r);
 RUN = null; persist();
 report(root, r);
 }
-const missed = r => r.cfg.ids.filter(id => { const q = QB[id]; return q.t === "m" ? r.ans[id] !== q.a : (r.es[id]?.self || 0) < 1; });
-function updErr(r) { const m = new Set(missed(r)); const s = new Set(store.get("felgeeb_phil26_err", [])); r.cfg.ids.forEach(id => m.has(id) ? s.add(id) : s.delete(id)); store.set("felgeeb_phil26_err", [...s]); }
+function recordAttempt(r) {
+if (pendingCount(r)) return;
+const c = r.cfg, sc = score(r), attemptId = `${r.t0}:${r.t1}:${c.kind}:${c.ids.join(",")}`;
+const hist = store.get("felgeeb_phil26_hist", []).filter(h => h.attemptId !== attemptId);
+const entry = {attemptId, d: new Date().toLocaleDateString("ar-EG"), kind: c.kind, title: c.title, pct: sc.pct, s: sc.s, max: sc.max, lessons: [...new Set(c.ids.map(id => QB[id].l))]};
+store.set("felgeeb_phil26_hist", [entry, ...hist].slice(0,40));
+if (c.kind === "lesson" && c.ids.length) {
+const p = store.get("felgeeb_phil26_prog", {}), l = QB[c.ids[0]].l;
+r.priorBest ??= p[l] || 0;
+p[l] = Math.max(r.priorBest, sc.pct); store.set("felgeeb_phil26_prog",p);
+}
+}
+const missed = r => r.cfg.ids.filter(id => !pendingEssay(r,id)).filter(id => { const q = QB[id]; return q.t === "m" ? r.ans[id] !== q.a : (r.es[id]?.self || 0) < 1; });
+function updErr(r) { const m = new Set(missed(r)); const s = new Set(store.get("felgeeb_phil26_err", [])); r.cfg.ids.filter(id => !pendingEssay(r,id)).forEach(id => m.has(id) ? s.add(id) : s.delete(id)); store.set("felgeeb_phil26_err", [...s]); }
 function score(r) {
 let s = 0, max = 0; const by = {}, lv = {}, ty = {m: [0, 0], e: [0, 0]};
 r.cfg.ids.forEach(id => {
@@ -3123,7 +3141,7 @@ function report(root, r) {
 root.onclick = null; root.oninput = null;
 const c = r.cfg;
 const draw1 = () => {
-const sc = score(r), [g, gc] = grade(sc.pct), used = (r.t1 - r.t0) / 1000;
+const sc = score(r), [g, gc] = grade(sc.pct), used = (r.t1 - r.t0) / 1000, pending = pendingCount(r), hasManual = c.ids.some(id=>manualEssay(QB[id]));
 const mock = c.kind === "mock";
 const weak = Object.entries(sc.by).map(([l, [a, b]]) => [l, Math.round(a / b * 100)]).filter(x => x[1] < 60).sort((a, b) => a[1] - b[1]);
 const lvTxt = {f: "راجع التعريفات والمصطلحات الأساسية في الشرح وأعد قراءة جداول المقارنة.", t: "تدرّب على ربط المواقف الحياتية بالمفاهيم، وحدد العبارة الدالة في السؤال قبل قراءة الاختيارات.", h: "في أسئلة المقولات والتحليل: حدد الفكرة المحورية في المقولة، ثم استبعد الاختيارات غير المرتبطة بها."};
@@ -3133,19 +3151,19 @@ const miss = missed(r);
 const hist = store.get("felgeeb_phil26_hist", []).slice(0, 6);
 root.innerHTML = `<div class="wrap report">
 <div class="panel"><div class="big">
-<div><div class="muted">${esc(c.title)}</div><div class="score" dir="ltr" style="text-align:end">${ar(sc.s)} / ${sc.max}</div>
-${mock ? `<div style="font-weight:700">الدرجة النهائية بعد المضاعفة: <span dir="ltr">${ar(sc.s * 2)} / ${sc.max * 2}</span></div>` : ""}</div>
-<div class="ring" style="--p:${sc.pct};background:conic-gradient(${gc} calc(${sc.pct}*1%),var(--soft) 0)"><b style="background:var(--card)">${sc.pct}%</b></div>
-<span class="grade" style="background:${gc};color:#fff">${g}</span></div>
+<div><div class="muted">${esc(c.title)}</div>${pending ? `<p class="score" role="status" dir="rtl">النتيجة غير مكتملة</p><p>قيّم ${pending} من الإجابات المقالية المتبقية لحساب الدرجة النهائية.</p>` : `<div class="score" dir="ltr" style="text-align:end">${ar(sc.s)} / ${sc.max}</div>`}
+${mock && !pending ? `<div style="font-weight:700">الدرجة النهائية بعد المضاعفة: <span dir="ltr">${ar(sc.s * 2)} / ${sc.max * 2}</span></div>` : ""}</div>
+${pending ? "" : `<div class="ring" style="--p:${sc.pct};background:conic-gradient(${gc} calc(${sc.pct}*1%),var(--soft) 0)"><b style="background:var(--card)">${sc.pct}%</b></div>
+<span class="grade" style="background:${gc};color:#fff">${g}</span>`}</div>
 <div class="stats">
 <div class="stat"><b>${sc.ty.m[1] ? sc.ty.m[0] + "/" + sc.ty.m[1] : "—"}</b><span>اختيار من متعدد</span></div>
-<div class="stat"><b>${sc.ty.e[1] ? ar(sc.ty.e[0]) + "/" + sc.ty.e[1] : "—"}</b><span>أسئلة مقالية</span></div>
+<div class="stat"><b>${pending ? "قيد التقييم" : sc.ty.e[1] ? ar(sc.ty.e[0]) + "/" + sc.ty.e[1] : "—"}</b><span>أسئلة مقالية</span></div>
 <div class="stat"><b>${fmt(used)}</b><span>الوقت المستخدم${c.minutes ? " من " + c.minutes + " دقيقة" : ""}</span></div>
 <div class="stat"><b>${Math.round(used / c.ids.length)} ث</b><span>متوسط الوقت لكل سؤال</span></div>
 </div>
-<div class="row" style="display:flex;gap:10px;flex-wrap:wrap">${miss.length && c.redo ? `<button class="btn hot" id="redo">امتحان في أخطائي (${ar(miss.length)})</button>` : ""}<button class="btn sun" id="again">امتحان جديد</button><button class="btn ghost" id="copy">نسخ التقرير</button><button class="btn ghost" id="rback">${esc(c.backLabel || "رجوع")}</button></div>
+<div class="row" style="display:flex;gap:10px;flex-wrap:wrap">${!pending && miss.length && c.redo ? `<button class="btn hot" id="redo">امتحان في أخطائي (${ar(miss.length)})</button>` : ""}<button class="btn sun" id="again">امتحان جديد</button>${pending ? "" : `<button class="btn ghost" id="copy">نسخ التقرير</button>`}<button class="btn ghost" id="rback">${esc(c.backLabel || "رجوع")}</button></div>
 </div>
-<div class="grid2">
+<div class="grid2"${pending ? ' style="display:none"' : ""}>
 <div class="panel"><h3 style="margin-top:0">الأداء حسب الدرس</h3>${Object.entries(sc.by).sort((a, b) => LMAP[a[0]].n - LMAP[b[0]].n).map(([l, [a, b]]) => { const p = Math.round(a / b * 100); return `<div class="hb"><span>د${LMAP[l].n}: ${esc(LMAP[l].t)}</span><div class="tr"><i style="width:${p}%;background:${barColor(p)}"></i></div><b>${ar(a)}/${b}</b></div>`; }).join("")}</div>
 <div class="panel"><h3 style="margin-top:0">الأداء حسب مستوى التفكير</h3>${["f", "t", "h"].filter(k => sc.lv[k]).map(k => { const [a, b] = sc.lv[k], p = Math.round(a / b * 100); return `<div class="hb"><span>${LV[k]}</span><div class="tr"><i style="width:${p}%;background:${barColor(p)}"></i></div><b>${p}%</b></div>`; }).join("")}
 <h3>توصيات المذاكرة</h3>
@@ -3154,7 +3172,7 @@ ${["f", "t", "h"].filter(k => sc.lv[k] && sc.lv[k][0] / sc.lv[k][1] < .6).map(k 
 ${used / c.ids.length < 25 && sc.pct < 70 ? `<div class="rec"><b>السرعة:</b> متوسط زمن الإجابة قصير مع كثرة الأخطاء؛ اقرأ السؤال كاملًا قبل الاختيار.</div>` : ""}
 </div>
 </div>
-${essays.length ? `<div class="panel"><h3 style="margin-top:0">الأسئلة المقالية وتوزيع الدرجات</h3><p class="muted">الدرجة مقترحة وفق النقاط الأساسية الواردة في الإجابة. قارن إجابتك بالنموذج وعدّل التقدير عند الحاجة، ويتحدث المجموع تلقائيًا.</p>
+${essays.length ? `<div class="panel"><h3 style="margin-top:0">الأسئلة المقالية وتوزيع الدرجات</h3><p class="muted">${hasManual ? "تقييم مقالي الفلسفة يدوي. قارن إجابتك بالنموذج واختر الدرجة؛ لا تُحسب النتيجة النهائية قبل اكتمال التقييم." : "الدرجة مقترحة وفق النقاط الأساسية الواردة في الإجابة. قارن إجابتك بالنموذج وعدّل التقدير عند الحاجة، ويتحدث المجموع تلقائيًا."}</p>
 ${essays.map(id => { const q = QB[id], e = r.es[id] || {}; return `<div class="q"><div class="qt">${q.q}</div><div class="def" style="white-space:pre-wrap"><b>إجابتك:</b> ${e.text ? esc(e.text) : "<i>لا توجد إجابة</i>"}</div><div class="model show">${modelHTML(q, e.text, e.self)}</div></div>`; }).join("")}</div>` : ""}
 <div class="panel"><h3 style="margin-top:0">مراجعة الأخطاء (${wrong.length})</h3>
 ${wrong.length ? wrong.map(id => { const q = QB[id], a = r.ans[id]; return `<div class="q"><div class="meta"><span class="tag ${q.v}">${LV[q.v]}</span><span class="tag">د${LMAP[q.l].n}</span></div><div class="qt">${q.q}</div>
@@ -3165,12 +3183,12 @@ ${wrong.length ? wrong.map(id => { const q = QB[id], a = r.ans[id]; return `<div
 $("#again").onclick = () => c.again();
 const rd = $("#redo"); if (rd) rd.onclick = () => c.redo(missed(r));
 $("#rback").onclick = () => c.back();
-$("#copy").onclick = () => {
+if ($("#copy")) $("#copy").onclick = () => {
 const t = [`تقرير: ${c.title}`, `الدرجة: ${sc.s}/${sc.max} (${sc.pct}%) – ${g}`, mock ? `بعد المضاعفة: ${sc.s * 2}/${sc.max * 2}` : "", `الوقت: ${fmt(used)}`,
 ...Object.entries(sc.by).map(([l, [a, b]]) => `د${LMAP[l].n} ${LMAP[l].t}: ${a}/${b}`), weak.length ? "يحتاج مراجعة: " + weak.map(w => LMAP[w[0]].t).join("، ") : ""].filter(Boolean).join("\n");
 navigator.clipboard.writeText(t).then(() => toast("تم نسخ التقرير"), () => toast("النسخ غير متاح في هذا المتصفح"));
 };
-root.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const id = +b.dataset.q; r.es[id].self = +b.dataset.g; updErr(r); const h = store.get("felgeeb_phil26_hist", []); const s2 = score(r); if (h[0] && h[0].title === c.title) { h[0].pct = s2.pct; h[0].s = s2.s; store.set("felgeeb_phil26_hist", h); } if (c.kind === "lesson") { const p = store.get("felgeeb_phil26_prog", {}); const L = QB[c.ids[0]].l; p[L] = Math.max(p[L] || 0, s2.pct); store.set("felgeeb_phil26_prog", p); } const y = scrollY; draw1(); scrollTo(0, y); });
+root.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const id = +b.dataset.q; r.es[id].self = +b.dataset.g; updErr(r); recordAttempt(r); const g = b.dataset.g, y = scrollY; draw1(); scrollTo(0, y); root.querySelector(`[data-q="${id}"][data-g="${g}"]`)?.focus({preventScroll:true}); });
 };
 draw1(); window.scrollTo(0, 0);
 }

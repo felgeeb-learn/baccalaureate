@@ -544,7 +544,7 @@ bank:[
 {l:'7-3',t:'tf',q:'في الجامع النصفي عندما A=1 و B=1 يكون S=0 و C=1.',a:true,e:'`1 + 1 = 10`',v:3},
 {l:'7-3',t:'tf',q:'جدول الصواب يوضح جميع المجموعات الممكنة للمدخلات والمخرجات.',a:true,e:'صحيح.',v:1},
 /* ===== match sets (static) ===== */
-{l:'1-1',t:'match',q:'صل كل وسيط من العمود (أ) بنوعه في العمود (ب):',p:[['الفيديو','وسائط تعبيرية'],['الراديو','وسائط نقل/إرسال'],['قرص DVD','وسائط تسجيل'],['قيم درجة الحرارة','بيانات']]},
+{l:'1-1',t:'match',q:'صل كل مثال من العمود (أ) بالتصنيف المناسب في العمود (ب):',p:[['الفيديو','وسائط تعبيرية'],['الراديو','وسائط نقل/إرسال'],['قرص DVD','وسائط تسجيل'],['قيم درجة الحرارة','بيانات']]},
 {l:'3-1',t:'match',q:'صل كل موقف بعنصر أمن المعلومات المعرّض للخطر:',p:[['تعطل موقع بسبب هجوم','التوافرية'],['تسريب بيانات العملاء','السرية'],['تعديل درجات الطلاب بدون إذن','السلامة'],['سرقة كلمة مرور بواسطة Keylogger','برنامج تجسس']]},
 {l:'7-1',t:'match',q:'صل كل جهاز بالمكون الذي ينتمي إليه:',p:[['لوحة المفاتيح','وحدة إدخال'],['الطابعة','وحدة إخراج'],['RAM','الذاكرة الرئيسية'],['القرص الصلب HDD','الذاكرة الثانوية']]},
 {l:'6-8',t:'match',q:'صل كل خطوة من خطوات رقمنة الصورة بوصفها:',p:[['أخذ العينات','تقسيم الصورة إلى بكسلات'],['التكميم','تحويل السطوع لمستويات رقمية'],['الترميز','التعبير عن القيم بـ 0 و 1'],['الدقة','وحدتها dpi']]},
@@ -556,7 +556,7 @@ ui:{
  heroTitle:'اختبر نفسك زي الامتحان بالظبط 🎯', heroText:'بنك أسئلة تفاعلي مبني على كتاب الوزارة ونماذج امتحانات الإدارات والكتب الخارجية: اختار الدروس، أو ادخل امتحان تجريبي عشوائي، وبعد كل امتحان هتلاقي نموذج الإجابة وتقرير تحليل لمستواك.',
  lessonsW:'درس', qW:'سؤال', qW1:'سؤال', genW:'أسئلة حسابية متجددة بلا حدود', mockMins:'امتحان 40 دقيقة',
  m1:'تدريب على دروس محددة', m1d:'اختار درس أو أكثر، عدد الأسئلة ونوعها، مع تصحيح فوري.',
- m2:'امتحان تجريبي شامل (Mock)', m2d:'أسئلة عشوائية بنظام امتحان آخر الترم: 40 درجة في 40 دقيقة.',
+ m2:'امتحان تجريبي شامل (Mock)', m2d:'أسئلة عشوائية بنظام امتحان آخر الترم. نموذج الترم الكامل: 40 درجة في 40 دقيقة؛ ويختلف التوزيع عند اختيار وحدة.',
  m3:'امتحان على وحدة / شهري', m3d:'اختار وحدة أو أكثر لاختبار بنظام الامتحان الشهري والتصحيح في النهاية.',
  m4:'سجل النتائج والتقدم', m4d:'تابع تطور درجاتك ومستواك في كل درس.', lastScore:'آخر نتيجة:',
  howTitle:'إزاي تستخدم البنك؟',
@@ -917,7 +917,7 @@ function setup(mode){
   let body = '';
   if (mode === 'mock'){
     body = `<h2>📝 ${T.m2}</h2><p class="muted">${T.mockInfo}</p>
-    <div class="blue">${T.blueprint.map(b=>'<div><b>'+b[0]+'</b><span>'+b[1]+'</span></div>').join('')}</div>
+    <div class="blue" id="mockBlueprint">${T.blueprint.map(b=>'<div><b>'+b[0]+'</b><span>'+b[1]+'</span></div>').join('')}</div>
     <div class="opts"><label>${T.scope}<select id="mscope"><option value="all">${T.scopeAll}</option>${Object.keys(UNITS).map(u=>`<option value="${u}">${UNITS[u]}</option>`).join('')}</select></label>
     <label>${T.timeLimit}<select id="mtime"><option value="40">40 ${T.min}</option><option value="60">60 ${T.min}</option><option value="30">30 ${T.min}</option><option value="0">${T.noTimer}</option></select></label></div>
     <button class="primary big" onclick="BANKAPP.startMock()">🚀 ${T.startMock}</button>`;
@@ -935,6 +935,15 @@ function setup(mode){
   }
   app.innerHTML = header() + `<section class="card setup">${body}</section>`;
   if (mode === 'units') { /* preselect unit 1 */ const c=$('.uchk'); if(c){ c.checked=true; unitToggle(c);} }
+  if (mode === 'mock') {
+    const scope = $('#mscope'), box = $('#mockBlueprint');
+    const full = box.innerHTML;
+    scope.onchange = () => {
+      box.innerHTML = scope.value === '1'
+        ? T.blueprint.slice(0, 4).map(b => '<div><b>'+b[0]+'</b><span>'+b[1]+'</span></div>').join('') + '<div><b>المجموع</b><span>32 درجة</span></div>'
+        : full;
+    };
+  }
   window.scrollTo(0,0);
 }
 function unitToggle(el){ $$('.lchk[data-u="'+el.dataset.u+'"]').forEach(c => c.checked = el.checked); }
