@@ -165,13 +165,26 @@ function card(x,i,mode){
 }
 function score1(x){const st=S[x.id]||{};if(x.t==='essay')return Math.min(x.m,(st.pts||[]).length);if(x.t==='mcq')return st.a===x.a?1:0;return st.a===x.a?1:0}
 function bindCards(root,mode,rerender){
-  root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=byId[b.dataset.q];const st=S[x.id];st.a=+b.dataset.a;if(mode==='practice'){st.done=true;track(x)}rerender(x)});
-  root.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const x=byId[b.dataset.q];const st=S[x.id];st.a=b.dataset.tf==='true';if(mode==='practice'){st.done=true;track(x)}rerender(x)});
+  root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const x=byId[b.dataset.q];const st=S[x.id];st.a=+b.dataset.a;if(mode==='practice'){st.done=true;track(x);updateMistakes([x])}rerender(x)});
+  root.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const x=byId[b.dataset.q];const st=S[x.id];st.a=b.dataset.tf==='true';if(mode==='practice'){st.done=true;track(x);updateMistakes([x])}rerender(x)});
   root.querySelectorAll('[data-txt]').forEach(t=>t.oninput=()=>{S[t.dataset.txt].txt=t.value});
   root.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{const x=byId[b.dataset.show];S[x.id].done=true;rerender(x)});
   root.querySelectorAll('[data-pt]').forEach(c=>c.onchange=()=>{const x=byId[c.dataset.pt];const st=S[x.id];st.pts=st.pts||[];const k=+c.dataset.k;if(c.checked){if(!st.pts.includes(k))st.pts.push(k)}else st.pts=st.pts.filter(v=>v!==k);if(mode==='practice')track(x);rerender(x)});
 }
 const byId=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const MISTAKE_KEY='objective-mistakes-v1';
+const storedMistakes=store.get(MISTAKE_KEY,null);
+const isObjective=x=>x&&(x.t==='mcq'||x.t==='tf');
+const mistakes=new Set(Array.isArray(storedMistakes)?storedMistakes.filter(id=>isObjective(byId[id])):[]);
+function updateMistakes(questions){
+  for(const x of questions){
+    if(!isObjective(x))continue;
+    const a=S[x.id]?.a;
+    if(x.t==='mcq'?(!Number.isInteger(a)||a<0||a>=x.o.length):typeof a!=='boolean')continue;
+    if(score1(x))mistakes.delete(x.id);else mistakes.add(x.id);
+  }
+  store.set(MISTAKE_KEY,[...mistakes]);
+}
 let hist=store.get('hist',{});
 function track(x){hist[x.id]=score1(x)>=x.m?1:(x.t==='essay'&&score1(x)>0?0.5:0);store.set('hist',hist)}
 // ---------- practice ----------
@@ -237,7 +250,7 @@ function restoreMockReport(){
     }else if(q.t==='mcq'?Number.isInteger(v.a)&&v.a>=0&&v.a<q.o.length:typeof v.a==='boolean')state.a=v.a;
     S[id]=state;
   }
-  X={obj:r.obj.map(id=>byId[id]),es:r.es.map(id=>byId[id]),mins:r.mins,start:r.start,end:r.end,done:true};
+  X={obj:r.obj.map(id=>byId[id]),es:r.es.map(id=>byId[id]),mins:r.mins,start:r.start,end:r.end,kind:r.kind==='mistakes'?'mistakes':'regular',done:true};
 }
 function saveMockReport(){
   const questions=X.obj.concat(X.es);
@@ -245,17 +258,38 @@ function saveMockReport(){
     const a=S[q.id]||{};
     return [q.id,q.t==='essay'?{txt:a.txt,pts:a.pts}:{a:a.a}];
   }));
-  store.set(REPORT_KEY,{obj:X.obj.map(q=>q.id),es:X.es.map(q=>q.id),mins:X.mins,start:X.start,end:X.end,states});
+  store.set(REPORT_KEY,{obj:X.obj.map(q=>q.id),es:X.es.map(q=>q.id),mins:X.mins,start:X.start,end:X.end,kind:X.kind,states});
 }
 restoreMockReport();
+if(!Array.isArray(storedMistakes))updateMistakes(X?.obj||[]);
+const MISTAKE_LIMIT=20;
+function mistakesPanel(){
+  const n=mistakes.size,k=Math.min(n,MISTAKE_LIMIT);
+  return `<div class="panel" aria-labelledby="mistake-title"><h3 id="mistake-title">امتحان من أخطائي</h3>
+  <p class="muted">${n?`عدد الأخطاء المحفوظة: <bdi dir="ltr">${n}</bdi>. الجولة تضم <bdi dir="ltr">${k}</bdi> من الأسئلة اللي جاوبتها غلط.`:'مفيش أخطاء محفوظة دلوقتي. جاوب على أسئلة في التدريب أو في امتحان عشان تتكوّن القائمة.'}</p>
+  <p class="muted">من كل الدروس: اختيار من متعدد وصح أو خطأ. الإجابة الصح تشيل السؤال من القائمة. الحفظ على نفس المتصفح.</p>
+  <div class="bar"><button class="btn pri" id="go-mistakes" ${n?'':'disabled'}>ابدأ امتحان من أخطائي</button></div></div>`;
+}
+function bindMistakes(){
+  const b=document.getElementById('go-mistakes');
+  if(b)b.onclick=()=>{
+    const obj=shuffle([...mistakes].map(id=>byId[id]).filter(isObjective)).slice(0,MISTAKE_LIMIT);
+    if(obj.length)beginMock(obj,[],Math.max(5,obj.length),'mistakes');
+  };
+}
+function beginMock(obj,es,mins,kind='regular'){
+  obj.concat(es).forEach(x=>S[x.id]={});
+  X={obj,es,mins,kind,start:Date.now(),done:false};examDraw();window.scrollTo(0,0);
+}
 function mockView(){
   if(X){examDraw();return}
-  app.innerHTML=`<h2>${esc(T.tabMock)}</h2><p class="muted">${esc(T.mockHelp)}</p>
+  app.innerHTML=`<h2>${esc(T.tabMock)}</h2><p class="muted">${esc(T.mockHelp)}</p>${mistakesPanel()}
   <details class="panel" open><summary><b>${esc(T.chooseLessons)}</b> <span class="muted" id="pc"></span></summary>${picker()}</details>
   <h3>${esc(T.format)}</h3>
   <div class="bar">${PRE.map(([k,o,e,m],i)=>`<label class="chip"><input type="radio" name="pre" value="${k}" ${i===1?'checked':''}>${esc(T['pre_'+k])} · ${o} ${esc(T.objShort)} + ${e} ${esc(T.esShort)} · ${m} ${esc(T.min)}</label>`).join('')}</div>
   <div class="bar"><button class="btn pri" id="go">${esc(T.start)}</button><span class="muted" id="warn"></span></div>
   <p class="muted">${esc(T.mockNote)}</p>`;
+  bindMistakes();
   bindPicker(()=>{document.getElementById('pc').textContent=`(${sel.size} ${T.selected})`});
   document.getElementById('pc').textContent=`(${sel.size} ${T.selected})`;
   document.getElementById('go').onclick=()=>{
@@ -267,15 +301,14 @@ function mockView(){
       while(out.length<n&&ks.some(k=>by[k].length)){const q=by[ks[i%ks.length]].pop();if(q)out.push(q);i++}return out};
     let objPool=pool.filter(x=>x.t!=='essay'),esPool=pool.filter(x=>x.t==='essay');
     const obj=draw2(objPool,o),es=draw2(esPool,e);
-    obj.concat(es).forEach(x=>S[x.id]={});
-    X={obj,es,mins:m,start:Date.now(),done:false};examDraw();
+    beginMock(obj,es,m);
   };
 }
 function examDraw(){
   const tot=X.obj.length+X.es.reduce((s,x)=>s+x.m,0);
   app.innerHTML=`<div class="score"><b class="timer" id="tm"></b><span class="muted">${esc(T.total)}: ${tot}</span><div class="meter"><i id="em"></i></div>${X.done?'':`<button class="btn pri" id="sub">${esc(T.submit)}</button>`}<button class="btn red" id="quit">${esc(X.done?T.newExam:T.quit)}</button></div>
-  <div class="sheet"><div id="resbox"></div><h3>${esc(T.secA)} <span class="muted">(${X.obj.length} × 1)</span></h3><div id="A">${X.obj.map((x,i)=>card(x,i+1,'exam')).join('')}</div>
-  <h3>${esc(T.secB)}</h3><div id="Bq">${X.es.map((x,i)=>card(x,X.obj.length+i+1,'exam')).join('')}</div></div>`;
+  <div class="sheet"><div id="resbox"></div>${X.kind==='mistakes'?'<h2>امتحان من أخطائي</h2>':''}<h3>${esc(T.secA)} <span class="muted">(${X.obj.length} × 1)</span></h3><div id="A">${X.obj.map((x,i)=>card(x,i+1,'exam')).join('')}</div>
+  ${X.es.length?`<h3>${esc(T.secB)}</h3><div id="Bq">${X.es.map((x,i)=>card(x,X.obj.length+i+1,'exam')).join('')}</div>`:''}</div>`;
   const re=x=>{const el=document.getElementById('q-'+x.id);const n=X.obj.concat(X.es).indexOf(x)+1;el.outerHTML=card(x,n,'exam');bindCards(document.getElementById('q-'+x.id).parentNode,'exam',re);prog();if(X.done)results()};
   bindCards(app,'exam',re);
   const sb=document.getElementById('sub');if(sb)sb.onclick=finish;
@@ -285,14 +318,15 @@ function examDraw(){
 }
 function prog(){const all=X.obj.concat(X.es);const a=all.filter(x=>{const s=S[x.id];return s&&(s.a!==undefined||(s.txt||'').trim())}).length;document.getElementById('em').style.width=a/all.length*100+'%'}
 function timer(){const el=document.getElementById('tm');if(!el||!X)return;const left=X.mins*60-Math.floor(((X.end||Date.now())-X.start)/1000);const t=Math.max(0,left);el.textContent=(X.done?T.time+' ':'⏱ ')+String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');if(left<=0&&!X.done)finish()}
-function finish(){X.done=true;X.end=Date.now();clearInterval(tick);X.obj.concat(X.es).forEach(x=>{S[x.id].marked=true});examDraw();document.getElementById('resbox').scrollIntoView({behavior:'smooth'})}
+function finish(){updateMistakes(X.obj);X.done=true;X.end=Date.now();clearInterval(tick);X.obj.concat(X.es).forEach(x=>{S[x.id].marked=true});examDraw();document.getElementById('resbox').scrollIntoView({behavior:'smooth'})}
 function results(){
   const all=X.obj.concat(X.es);const objGot=X.obj.reduce((s,x)=>s+score1(x),0);const esGot=X.es.reduce((s,x)=>s+score1(x),0);const esMax=X.es.reduce((s,x)=>s+x.m,0);const tot=X.obj.length+esMax;const got=objGot+esGot;
   const per={};all.forEach(x=>{const p=per[x.lid]||(per[x.lid]={g:0,m:0});p.g+=score1(x);p.m+=x.m});
   document.getElementById('resbox').innerHTML=`<div class="panel"><h2>${esc(T.result)}: <bdi dir="ltr" id="mock-total-score">${got} / ${tot}</bdi> <bdi dir="ltr">(${Math.round(got/tot*100)}%)</bdi></h2>
-  <div class="res"><div><b>${objGot}/${X.obj.length}</b>${esc(T.secA)}</div><div><b>${esGot}/${esMax}</b>${esc(T.secB)}</div></div>
-  <p class="muted">${esc(T.markEssays)}</p>
-  <div class="rows">${Object.entries(per).sort().map(([k,p])=>`<div class="r"><span>${k} ${esc(LES[k].title)}</span><span><i style="width:${p.m?p.g/p.m*100:0}%"></i></span><span><bdi dir="ltr">${p.g}/${p.m}</bdi></span></div>`).join('')}</div></div>`;
+  <div class="res"><div><b>${objGot}/${X.obj.length}</b>${esc(T.secA)}</div>${X.es.length?`<div><b>${esGot}/${esMax}</b>${esc(T.secB)}</div>`:''}</div>
+  ${X.es.length?`<p class="muted">${esc(T.markEssays)}</p>`:''}
+  <div class="rows">${Object.entries(per).sort().map(([k,p])=>`<div class="r"><span>${k} ${esc(LES[k].title)}</span><span><i style="width:${p.m?p.g/p.m*100:0}%"></i></span><span><bdi dir="ltr">${p.g}/${p.m}</bdi></span></div>`).join('')}</div></div>${mistakesPanel()}`;
+  bindMistakes();
   all.forEach(x=>track(x));
   saveMockReport();
 }
