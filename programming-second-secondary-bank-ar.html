@@ -220,6 +220,34 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 // ---------- mock exam ----------
 const PRE=[['quick',10,2,20],['weekly',8,4,30],['full',30,6,75]];
 let X=null,tick=null;
+const REPORT_KEY='mock-report-v1';
+function restoreMockReport(){
+  const r=store.get(REPORT_KEY,null);
+  if(!r||!Array.isArray(r.obj)||!Array.isArray(r.es)||!r.states||
+     ![r.mins,r.start,r.end].every(Number.isFinite)||r.mins<=0||r.end<r.start)return;
+  const ids=r.obj.concat(r.es);
+  if(!ids.length||new Set(ids).size!==ids.length||
+     r.obj.some(id=>!byId[id]||!['mcq','tf'].includes(byId[id].t))||
+     r.es.some(id=>!byId[id]||byId[id].t!=='essay'))return;
+  for(const id of ids){
+    const q=byId[id],v=r.states[id]||{},state={marked:true};
+    if(q.t==='essay'){
+      if(typeof v.txt==='string')state.txt=v.txt;
+      if(Array.isArray(v.pts))state.pts=[...new Set(v.pts.filter(k=>Number.isInteger(k)&&k>=0&&k<q.ms.length))];
+    }else if(q.t==='mcq'?Number.isInteger(v.a)&&v.a>=0&&v.a<q.o.length:typeof v.a==='boolean')state.a=v.a;
+    S[id]=state;
+  }
+  X={obj:r.obj.map(id=>byId[id]),es:r.es.map(id=>byId[id]),mins:r.mins,start:r.start,end:r.end,done:true};
+}
+function saveMockReport(){
+  const questions=X.obj.concat(X.es);
+  const states=Object.fromEntries(questions.map(q=>{
+    const a=S[q.id]||{};
+    return [q.id,q.t==='essay'?{txt:a.txt,pts:a.pts}:{a:a.a}];
+  }));
+  store.set(REPORT_KEY,{obj:X.obj.map(q=>q.id),es:X.es.map(q=>q.id),mins:X.mins,start:X.start,end:X.end,states});
+}
+restoreMockReport();
 function mockView(){
   if(X){examDraw();return}
   app.innerHTML=`<h2>${esc(T.tabMock)}</h2><p class="muted">${esc(T.mockHelp)}</p>
@@ -251,7 +279,7 @@ function examDraw(){
   const re=x=>{const el=document.getElementById('q-'+x.id);const n=X.obj.concat(X.es).indexOf(x)+1;el.outerHTML=card(x,n,'exam');bindCards(document.getElementById('q-'+x.id).parentNode,'exam',re);prog();if(X.done)results()};
   bindCards(app,'exam',re);
   const sb=document.getElementById('sub');if(sb)sb.onclick=finish;
-  document.getElementById('quit').onclick=()=>{clearInterval(tick);X=null;mockView()};
+  document.getElementById('quit').onclick=()=>{clearInterval(tick);if(X.done)store.set(REPORT_KEY,null);X=null;mockView()};
   prog();if(X.done)results();
   clearInterval(tick);if(!X.done){tick=setInterval(timer,1000)}timer();
 }
@@ -261,11 +289,12 @@ function finish(){X.done=true;X.end=Date.now();clearInterval(tick);X.obj.concat(
 function results(){
   const all=X.obj.concat(X.es);const objGot=X.obj.reduce((s,x)=>s+score1(x),0);const esGot=X.es.reduce((s,x)=>s+score1(x),0);const esMax=X.es.reduce((s,x)=>s+x.m,0);const tot=X.obj.length+esMax;const got=objGot+esGot;
   const per={};all.forEach(x=>{const p=per[x.lid]||(per[x.lid]={g:0,m:0});p.g+=score1(x);p.m+=x.m});
-  document.getElementById('resbox').innerHTML=`<div class="panel"><h2>${esc(T.result)}: ${got} / ${tot} (${Math.round(got/tot*100)}%)</h2>
+  document.getElementById('resbox').innerHTML=`<div class="panel"><h2>${esc(T.result)}: <bdi dir="ltr" id="mock-total-score">${got} / ${tot}</bdi> <bdi dir="ltr">(${Math.round(got/tot*100)}%)</bdi></h2>
   <div class="res"><div><b>${objGot}/${X.obj.length}</b>${esc(T.secA)}</div><div><b>${esGot}/${esMax}</b>${esc(T.secB)}</div></div>
   <p class="muted">${esc(T.markEssays)}</p>
-  <div class="rows">${Object.entries(per).sort().map(([k,p])=>`<div class="r"><span>${k} ${esc(LES[k].title)}</span><span><i style="width:${p.m?p.g/p.m*100:0}%"></i></span><span>${p.g}/${p.m}</span></div>`).join('')}</div></div>`;
+  <div class="rows">${Object.entries(per).sort().map(([k,p])=>`<div class="r"><span>${k} ${esc(LES[k].title)}</span><span><i style="width:${p.m?p.g/p.m*100:0}%"></i></span><span><bdi dir="ltr">${p.g}/${p.m}</bdi></span></div>`).join('')}</div></div>`;
   all.forEach(x=>track(x));
+  saveMockReport();
 }
 // ---------- router ----------
 function render(){const v=(location.hash||'#lessons').slice(1);const k=VIEWS.some(w=>w[0]===v)?v:'lessons';tabs(k);if(k==='lessons')lessonsView();else if(k==='practice')practiceView();else mockView()}
