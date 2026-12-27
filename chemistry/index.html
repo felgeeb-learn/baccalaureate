@@ -1,1 +1,37 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>في الجيب | Chemistry</title><style>*{box-sizing:border-box}body{margin:0;font:1rem/1.65 system-ui,sans-serif;color:#eaf1fc;background:#081527}main{max-width:970px;margin:auto;padding:clamp(16px,5vw,48px)}h1{line-height:1.2;color:#8cebd9;font-size:clamp(2rem,6vw,3rem);margin:.7rem 0 1.2rem}h2{font-size:1.3rem;color:#dcecff}h3{color:#a5c7ee}a{color:#8cebd9}a:focus-visible,summary:focus-visible{outline:2px solid #ffd391}section,article,.tile{display:block;margin:1rem 0;padding:clamp(14px,4vw,26px);border:1px solid #355068;border-radius:16px;background:#0f233b}article{background:#0a1b31}.tile{font-weight:700}.hint,footer{color:#b7c8de}details{margin:.7em 0;padding:.65em .8em;background:#142e48;border-radius:10px}summary{cursor:pointer;font-weight:700}button{font:inherit}bdi{unicode-bidi:isolate}nav a{margin-inline-end:1rem}ol,ul{padding-inline-start:1.6rem}</style></head><body><main><p class="hint">في الجيب · البكالوريا المصرية · الصف الثاني الثانوي</p><h1>الكيمياء <bdi>Chemistry</bdi></h1><section><h2>المنهج العربي</h2><a class="tile" href="lessons-ar.html">شرح الكيمياء التفاعلي</a></section><section dir="ltr" lang="en"><h2>Languages curriculum</h2><a class="tile" href="lessons-en.html">Interactive Chemistry lessons</a></section></main></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>في الجيب | Chemistry</title><style>*{box-sizing:border-box}body{margin:0;font:1rem/1.65 system-ui,sans-serif;color:#eaf1fc;background:#081527}main{max-width:970px;margin:auto;padding:clamp(16px,5vw,48px)}h1{line-height:1.2;color:#8cebd9;font-size:clamp(2rem,6vw,3rem);margin:.7rem 0 1.2rem}h2{font-size:1.3rem;color:#dcecff}h3{color:#a5c7ee}a{color:#8cebd9}a:focus-visible,summary:focus-visible{outline:2px solid #ffd391}section,article,.tile{display:block;margin:1rem 0;padding:clamp(14px,4vw,26px);border:1px solid #355068;border-radius:16px;background:#0f233b}article{background:#0a1b31}.tile{font-weight:700}.hint,footer{color:#b7c8de}details{margin:.7em 0;padding:.65em .8em;background:#142e48;border-radius:10px}summary{cursor:pointer;font-weight:700}button{font:inherit}bdi{unicode-bidi:isolate}nav a{margin-inline-end:1rem}ol,ul{padding-inline-start:1.6rem}</style></head><body><main><p class="hint">في الجيب · البكالوريا المصرية · الصف الثاني الثانوي</p><h1>الكيمياء <bdi>Chemistry</bdi></h1><section><h2>المنهج العربي</h2><a class="tile" href="lessons-ar.html">شرح الكيمياء التفاعلي</a></section><section dir="ltr" lang="en"><h2>Languages curriculum</h2><a class="tile" href="lessons-en.html">Interactive Chemistry lessons</a></section></main><!-- page counter: felgeeb -->
+<script>
+(function(){
+  var q=[], ready=false;
+  function send(name){
+    var p=location.pathname.replace(/index\.html$/,'')+' | '+name;
+    if(ready && window.goatcounter && window.goatcounter.count){
+      try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){}
+    } else { q.push(p); }
+  }
+  function flush(){ ready=true; while(q.length){ var p=q.shift(); try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){} } }
+  window.addEventListener('load', function(){ setTimeout(flush, 600); });
+  var used=false, answered=false, graded=false;
+  document.addEventListener('click', function(e){
+    var t=e.target; if(!t || !t.closest) return;
+    var el=t.closest('button,input,label,select,[role=button],[onclick]');
+    if(!el) return;
+    if(!used){ used=true; send('used'); }
+    if(!answered && (el.matches('input[type=radio],input[type=checkbox],label') || /opt|choice|mcq|answer/i.test((el.className||'')+' '+(el.id||'')))){ answered=true; send('answered'); }
+  }, true);
+  var base=new WeakMap();
+  function scan(){
+    if(graded) return;
+    var els=document.querySelectorAll('[id*=score i],[id*=mark i],[id*=result i],[id*=bres i],[id*=rep i],[class*=score i],[class*=result i]');
+    for(var i=0;i<els.length;i++){ var el=els[i], t=(el.textContent||'').trim();
+      if(!base.has(el)){ base.set(el,t); continue; }
+      if(t && t!==base.get(el)){ graded=true; send('graded'); return; }
+    }
+  }
+  try{ new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  ['grade','finish','check','checkAnswers','showResult','calcScore','addXp'].forEach(function(n){
+    try{ var f=window[n]; if(typeof f==='function' && !f.__gc){ var w=function(){ try{ if(!graded){graded=true; send('graded');} }catch(e){} return f.apply(this,arguments); }; w.__gc=1; window[n]=w; } }catch(e){}
+  });
+})();
+</script>
+<script data-goatcounter="https://felgeeb.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
