@@ -1386,7 +1386,7 @@ aAuMnIffv4MXZYMxME80tGJB2qOzY0UB+HoJ+jKIoIMv8HJ7NLqN4hs9InhfpqbiyJmaVQ1CMcySYbp9
       try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){}
     } else { q.push(p); }
   }
-  function flush(){ ready=true; while(q.length){ var p=q.shift(); try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){} } }
+  function flush(){ ready=true; try{ scan(); }catch(e){} while(q.length){ var p=q.shift(); try{ window.goatcounter.count({path:p, title:document.title, event:true}); }catch(e){} } }
   window.addEventListener('load', function(){ setTimeout(flush, 600); });
   var used=false, answered=false, graded=false;
   document.addEventListener('click', function(e){
