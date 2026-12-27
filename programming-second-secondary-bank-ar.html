@@ -245,12 +245,12 @@ function mockView(){
 }
 function examDraw(){
   const tot=X.obj.length+X.es.reduce((s,x)=>s+x.m,0);
-  app.innerHTML=`<div class="score"><b class="timer" id="tm"></b><span class="muted">${esc(T.total)}: ${tot}</span><div class="meter"><i id="em"></i></div>${X.done?'':`<button class="btn pri" id="sub">${esc(T.submit)}</button>`}<button class="btn red" id="quit">${esc(X.done?T.newExam:T.quit)}</button></div>
+  app.innerHTML=`<div class="score"><b class="timer" id="tm"></b><span class="muted">${esc(T.total)}: ${tot}</span><div class="meter"><i id="em"></i></div>${X.done?'':`<button class="btn pri" id="subb">${esc(T.submit)}</button>`}<button class="btn red" id="quit">${esc(X.done?T.newExam:T.quit)}</button></div>
   <div class="sheet"><div id="resbox"></div><h3>${esc(T.secA)} <span class="muted">(${X.obj.length} × 1)</span></h3><div id="A">${X.obj.map((x,i)=>card(x,i+1,'exam')).join('')}</div>
   <h3>${esc(T.secB)}</h3><div id="Bq">${X.es.map((x,i)=>card(x,X.obj.length+i+1,'exam')).join('')}</div></div>`;
   const re=x=>{const el=document.getElementById('q-'+x.id);const n=X.obj.concat(X.es).indexOf(x)+1;el.outerHTML=card(x,n,'exam');bindCards(document.getElementById('q-'+x.id).parentNode,'exam',re);prog();if(X.done)results()};
   bindCards(app,'exam',re);
-  const sb=document.getElementById('sub');if(sb)sb.onclick=finish;
+  const sb=document.getElementById('subb');if(sb)sb.onclick=finish;
   document.getElementById('quit').onclick=()=>{clearInterval(tick);X=null;mockView()};
   prog();if(X.done)results();
   clearInterval(tick);if(!X.done){tick=setInterval(timer,1000)}timer();
