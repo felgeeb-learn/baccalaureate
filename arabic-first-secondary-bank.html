@@ -1521,7 +1521,8 @@ const LEN = [
 LEN.forEach(([l, c, d, ch]) => { const qs = QB.filter(q => q.t === "m" && q.l === l && q.o[0] === c && q.o.includes(d)); if (qs.length !== 1) throw new Error("LEN " + l + " " + c + " " + qs.length); qs[0].o = qs[0].o.map(x => ch[x] ?? x); });
 
 { let s = 0; try { s = Math.abs(parseInt(localStorage.getItem("arabic_seed") || "0", 10)) || 0; } catch (e) {}
-  if (!s) { s = 1 + Math.floor(Math.random() * 2147483646); try { localStorage.setItem("arabic_seed", String(s)); } catch (e) {} }
+  if (!s) { try { s = localStorage.getItem("arabic_active_b") ? 20261 : 1 + Math.floor(Math.random() * 2147483646); } catch (e) { s = 1 + Math.floor(Math.random() * 2147483646); }
+    try { localStorage.setItem("arabic_seed", String(s)); } catch (e) {} }
   const rnd = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
   const mix = q => { const o = q.o.map((x,i) => [x,i]); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [o[i],o[j]] = [o[j],o[i]]; } q.o = o.map(x => x[0]); q.a = o.findIndex(x => x[1] === 0); };
   QB.filter(q => q.t === "m").forEach(mix); LESSONS.forEach(l => l.pr.forEach(mix)); }
